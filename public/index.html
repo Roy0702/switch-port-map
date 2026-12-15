@@ -98,16 +98,16 @@ body.dragr .gcell{display:block}body.dragr .racks>.gk{display:none}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .ub{display:block;height:6px;border-radius:3px;background:var(--line);margin:4px 0;overflow:hidden}
 .ub i{display:block;height:100%;background:var(--up)}
-#cab{position:absolute;top:0;left:0;overflow:visible;pointer-events:none;z-index:5}
-#cab path{fill:none;stroke-width:4;stroke-linecap:round;opacity:.75;transition:opacity .15s,stroke-width .15s}
+#cab,#cabhl{position:absolute;top:0;left:0;overflow:visible;pointer-events:none;z-index:5}
+#cab{will-change:opacity}#cab.focus{opacity:.16}
+#cabhl path{fill:none;stroke-width:7;stroke-linecap:round}#cabhl path.cx{stroke-dasharray:16 8}
+#cab path{fill:none;stroke-width:4;stroke-linecap:round;opacity:.75}
 #cab path.hit{stroke:transparent!important;stroke-width:22;opacity:1;pointer-events:stroke;cursor:pointer;stroke-dasharray:none}
 #cab path.cx{stroke-width:5;stroke-dasharray:16 8}
-#cab.focus path{opacity:.12}
 #cab path.dim:not(.on){opacity:.06}
 .port.dim:not(.sel):not(.hot){opacity:.25}
 .vk .vi.act{border-color:var(--acc);background:var(--pale);color:var(--ink)}
-#cab.focus path.on{opacity:1;stroke-width:7}
-#cab #tmp{opacity:1;stroke:#fff;stroke-width:3;stroke-dasharray:7 6}
+#cabhl #tmp{opacity:1;stroke:#fff;stroke-width:3;stroke-dasharray:7 6}
 .rk{position:relative;flex:none}
 .rk::after{content:'';position:absolute;left:0;right:-30px;bottom:-26px;height:26px;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);pointer-events:none}
 .rh{display:flex;align-items:center;gap:12px;margin-bottom:40px;color:#dfe5f5}
@@ -279,11 +279,11 @@ body.dragr .gcell{display:block}body.dragr .racks>.gk{display:none}
 .cml button{border:0;background:none;color:var(--acc);font-weight:600;font-size:12px;cursor:pointer;padding:2px 4px;min-height:22px;border-radius:4px}
 .cml button:hover{background:var(--pale)}
 .end .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--pale);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--acc)}
-#cab text{font:700 44px Inter,"Noto Sans TC",sans-serif;fill:#fff;paint-order:stroke;stroke:#0b1020;stroke-width:12px;stroke-linejoin:round;pointer-events:none}
+#cabhl text{font:700 44px Inter,"Noto Sans TC",sans-serif;fill:#fff;paint-order:stroke;stroke:#0b1020;stroke-width:12px;stroke-linejoin:round;pointer-events:none}
 .how{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0c0f1a;color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100% - 32px);font-size:15px}
 #toast button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer;font-weight:600}
-@media(prefers-reduced-motion:reduce){#cab path,.zone{transition:none}}
+@media(prefers-reduced-motion:reduce){.zone{transition:none}}
 
 .dual{display:grid;gap:4px;outline:4px solid #ffb347;outline-offset:8px;border-radius:6px;margin:12px 0}
 .dual .row.de{display:none}body.dragu .dual .row.de{display:flex}
@@ -577,7 +577,7 @@ function world(){
     return `<section class="zone${ui.view===a.id?' cur':''}" data-area="${a.id}">
       <header class="zh"><h2>${esc(a.name)}</h2><span>${s.racks} 座機櫃 · Switch port ${s.used}/${s.tot} 使用中${s.bad?` · <em>${s.bad} 故障</em>`:''}</span><button type="button" class="zo" data-zone="${a.id}">區域設定</button></header>
       <div class="racks" data-racks="${a.id}">${racks.map(r=>rackHTML(r)).join('')}${cells}<button type="button" class="gk" data-newrack="${a.id}" style="grid-column:${mc+2};grid-row:1">＋ 新增機櫃</button></div>
-    </section>`}).join('')+`<button type="button" class="gz" data-act="newarea">＋ 新增區域</button><svg id="cab"></svg><div id="cm" role="dialog" aria-labelledby="cm-h" hidden></div><div id="cmxs"></div><div id="dropbox" hidden></div><div id="dropbox2" hidden></div>`;
+    </section>`}).join('')+`<button type="button" class="gz" data-act="newarea">＋ 新增區域</button><svg id="cab"></svg><svg id="cabhl"><g id="hlg"></g><path id="tmp" d=""/></svg><div id="cm" role="dialog" aria-labelledby="cm-h" hidden></div><div id="cmxs"></div><div id="dropbox" hidden></div><div id="dropbox2" hidden></div>`;
 }
 function rackHTML(r){
   const all=S.devs.filter(d=>d.rack===r.id),devs=all.filter(d=>!d.shelf),F={},B={};devs.forEach(d=>{const m=FB(d)==='b'?B:F;for(let k=d.u-H(d)+1;k<=d.u;k++)m[k]=d});
@@ -616,7 +616,7 @@ function devHTML(d,lay,rg){
 }
 function fixPos(){return false}
 function layoutRacks(){}
-function sizeSvg(){const i=$('#inner'),svg=$('#cab');if(svg){svg.setAttribute('width',i.offsetWidth);svg.setAttribute('height',i.offsetHeight)}}
+function sizeSvg(){const i=$('#inner');['#cab','#cabhl'].forEach(q=>{const svg=$(q);if(svg){svg.setAttribute('width',i.offsetWidth);svg.setAttribute('height',i.offsetHeight)}})}
 function pc(el){const r=el.getBoundingClientRect(),b=$('#inner').getBoundingClientRect();return{x:(r.left+r.width/2-b.left)/cam.z,y:(r.top+r.height/2-b.top)/cam.z}}
 const pel=(d,p)=>document.querySelector(`.port[data-d="${d}"][data-p="${p}"]`);
 function curve(a,b,cross){
@@ -656,7 +656,7 @@ function drawCables(){
     out+=`<path class="${cross?'cx':''}" d="${dd}" stroke="${cross?cxCol(r):vcol(r.vlan)}" data-a="${k}" data-b="${k2}"/>`;
     hits+=`<path class="hit" d="${dd}" data-h="${k}"/>`;
   }
-  svg.innerHTML=out+hits+'<path id="tmp" d=""/>';
+  svg.innerHTML=out+hits;
   applyFlt();
 }
 function paint(){
@@ -682,18 +682,18 @@ function paint(){
     const k=x.d+':'+x.p;svg.querySelectorAll(`path[data-a="${k}"],path[data-b="${k}"]`).forEach(p=>{p.classList.add('on');any=true});
   });
   svg.classList.toggle('focus',any);
-  svg.querySelectorAll('path[data-a]').forEach(p=>{if(p.style.stroke)p.style.stroke=''});
-  const mc=ui.xc&&ui.xc.length,mainS=cabSel(),mainOn=mainS&&ui.cmOff!==mainS.d+':'+mainS.p;
-  if(mc){[mainOn?mainS:null,...ui.xc].forEach((x,i)=>{if(!x)return;const k=x.d+':'+x.p;svg.querySelectorAll(`path[data-a="${k}"],path[data-b="${k}"]`).forEach(p=>p.style.stroke=XCOL[i%XCOL.length])})}
+  const mc=ui.xc&&ui.xc.length,mainS=cabSel(),mainOn=mainS&&ui.cmOff!==mainS.d+':'+mainS.p,xcol={};
+  if(mc){[mainOn?mainS:null,...ui.xc].forEach((x,i)=>{if(!x)return;const k=x.d+':'+x.p;svg.querySelectorAll(`path[data-a="${k}"],path[data-b="${k}"]`).forEach(p=>xcol[p.dataset.a]=XCOL[i%XCOL.length])})}
+  const hlg=$('#hlg');if(hlg)hlg.innerHTML=[...svg.querySelectorAll('path.on[data-a]')].map(p=>`<path class="${p.classList.contains('cx')?'cx':''}" d="${p.getAttribute('d')}" stroke="${xcol[p.dataset.a]||p.getAttribute('stroke')}"/>`).join('');
   const cmEl=$('#cm');if(cmEl&&mainS){const r0=rec(mainS.d,mainS.p);cmEl.style.setProperty('--vc',mc?XCOL[0]:vcol(r0&&r0.vlan))}
-  svg.querySelectorAll('text').forEach(t=>t.remove());
+  const hl=$('#cabhl');if(hl)hl.querySelectorAll('text').forEach(t=>t.remove());
   document.querySelectorAll('.port.lagm').forEach(e=>e.classList.remove('lagm'));
   document.querySelectorAll('.port.msel').forEach(e=>e.classList.remove('msel'));
   if(ui.multi)ui.multi.ps.forEach(p=>{const el=pel(ui.multi.d,p);if(el)el.classList.add('msel')});
   if(cabSel()){const r=rec(ui.sel.d,ui.sel.p);if(r&&r.peer)[[ui.sel.d,ui.sel.p],[r.peer.d,r.peer.p]].forEach(([d,p])=>lagMates(d,p).forEach(x=>{if(x!==p){const el=pel(d,x);if(el)el.classList.add('lagm')}}))}
   if(cabSel()){const r=rec(ui.sel.d,ui.sel.p);if(r&&r.peer)[[ui.sel.d,ui.sel.p,'A'],[r.peer.d,r.peer.p,'B']].forEach(([d,p,t])=>{
     const el=pel(d,p);if(!el)return;const c=pc(el),x=document.createElementNS('http://www.w3.org/2000/svg','text');
-    x.setAttribute('x',c.x+26);x.setAttribute('y',c.y-30);x.textContent=`${t} 端 · ${dv(d).label} ${pn(dv(d),p)}`;svg.appendChild(x)})}
+    x.setAttribute('x',c.x+26);x.setAttribute('y',c.y-30);x.textContent=`${t} 端 · ${dv(d).label} ${pn(dv(d),p)}`;if(hl)hl.appendChild(x)})}
 }
 
 /* ---------- side panel ---------- */
@@ -1016,8 +1016,8 @@ function moveDev(){['#dropbox','#dropbox2'].forEach(q=>{const e=$(q);if(e)e.hidd
 const tol=e=>e&&e.pointerType==='touch'?12:6;
 function portUnder(x,y){return document.elementsFromPoint(x,y).find(n=>n.classList&&n.classList.contains('port'))||null}
 const hitOf=t=>t&&t.closest?t.closest('path.hit'):null;
-let hovT=0;
-function setHover(h){clearTimeout(hovT);if(!h){if(ui.hover)hovT=setTimeout(()=>{ui.hover=null;paint()},180);return}const k=h.d+':'+h.p,k0=ui.hover?ui.hover.d+':'+ui.hover.p:'';ui.hover=h;if(k!==k0)paint()}
+let hovT=0,hovF=0;const paintSoon=()=>{if(!hovF)hovF=requestAnimationFrame(()=>{hovF=0;paint()})};
+function setHover(h){clearTimeout(hovT);if(!h){if(ui.hover)hovT=setTimeout(()=>{ui.hover=null;paintSoon()},180);return}const k=h.d+':'+h.p,k0=ui.hover?ui.hover.d+':'+ui.hover.p:'';ui.hover=h;if(k!==k0)paintSoon()}
 cv.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch'||drag||pan||pinch)return;
   let el=e.target.closest('.port');const hit=hitOf(e.target);

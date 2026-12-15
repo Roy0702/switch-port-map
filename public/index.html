@@ -24,20 +24,17 @@ button,input,select{font:inherit;color:inherit}
 .btn:disabled{opacity:.45;cursor:default}
 input,select{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 
-.top{background:var(--co);color:#fff;display:flex;align-items:center;gap:10px 16px;padding:6px 14px;min-height:52px}
-.top h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.top h1 small{font:400 13px Inter,"Noto Sans TC",sans-serif;opacity:.8;margin-left:10px}
-.sr{position:relative;margin-left:auto;flex:none}
-.sbtn{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
-.sbtn:hover,.sbtn[aria-expanded=true]{background:rgba(255,255,255,.28)}
+.sr{position:relative;flex:none}
+.sbtn{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.sbtn:hover,.sbtn[aria-expanded=true]{border-color:var(--acc)}
 .sbtn svg{width:22px;height:22px}
+#savest{font-size:13px;opacity:.7;white-space:nowrap}
 .srp{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:min(360px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.3);padding:8px}
 .srp input{min-height:42px}
 #qr{position:static;margin-top:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.25);list-style:none;margin:0;padding:6px;max-height:60vh;overflow:auto}
 #qr button{display:grid;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:8px 10px;cursor:pointer;min-height:44px}
 #qr button:hover,#qr button:focus-visible{background:var(--pale)}
 #qr small{color:var(--mut)}
-@media(max-width:700px){.top h1 small{display:none}}
 
 .cvw{position:relative}
 .sideopen{position:absolute;top:12px;right:12px;z-index:25;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
@@ -74,7 +71,7 @@ input,select{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(
 #linkbar .btn{min-height:36px;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
 
 /* area canvas */
-#cv{position:relative;height:calc(100vh - 120px);height:calc(100dvh - 120px);min-height:420px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 50% 0%,#17203a,var(--room) 70%)}
+#cv{position:relative;height:calc(100vh - 62px);height:calc(100dvh - 62px);min-height:420px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 50% 0%,#17203a,var(--room) 70%)}
 #cv.grabbing{cursor:grabbing}
 #inner{position:absolute;top:0;left:0;transform-origin:0 0;display:flex;gap:160px;align-items:flex-start;padding:260px 120px 120px 140px;width:max-content;will-change:transform}
 .zone{position:relative;flex:none;padding:30px 60px 70px 220px;border-radius:28px;background:linear-gradient(180deg,rgba(138,166,255,.06),rgba(138,166,255,.02));border:2px solid rgba(138,166,255,.14);transition:border-color .3s,background .3s}
@@ -333,11 +330,8 @@ body.dragr .gcell{display:block}body.dragr .racks>.gk{display:none}
 </style>
 </head>
 <body>
-<header class="top">
-  <h1>Switch 接口地圖<small id="savest" role="status"></small></h1>
-  <div class="sr"><button type="button" class="sbtn" id="sbtn" aria-label="搜尋" aria-expanded="false" aria-controls="srp" title="搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
-    <div class="srp" id="srp" hidden><input id="q" type="search" placeholder="搜尋設備、port、VLAN、牆孔…" autocomplete="off" aria-label="搜尋"><ul id="qr" hidden></ul></div></div>
-</header>
+<div id="keep" hidden><div class="sr"><button type="button" class="sbtn" id="sbtn" aria-label="搜尋" aria-expanded="false" aria-controls="srp" title="搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <div class="srp" id="srp" hidden><input id="q" type="search" placeholder="搜尋設備、port、VLAN、牆孔…" autocomplete="off" aria-label="搜尋"><ul id="qr" hidden></ul></div></div><small id="savest" role="status"></small></div>
 <div class="app">
   <main>
     <div class="bar" id="bar"></div>
@@ -492,12 +486,14 @@ function render(refocus){lagCache=null;
 }
 function chips(){return `<div class="chips" role="group" aria-label="區域"><button type="button" data-view="all" aria-pressed="${ui.view==='all'}">全部</button>${S.areas.map(a=>`<button type="button" data-view="${a.id}" aria-pressed="${ui.view===a.id}">${esc(a.name)}</button>`).join('')}<button type="button" class="addc" data-act="newarea">＋ 新增區域</button></div>`}
 function renderBar(){
+  {const k=$('#keep'),sr=document.querySelector('.sr'),st=$('#savest');if(sr)k.appendChild(sr);if(st)k.appendChild(st)}
   $('#bar').innerHTML=`${chips()}
   <div class="tools"><label class="tg"><input type="checkbox" id="cbl"${ui.cables?' checked':''}>顯示線路</label>
   <button class="btn" type="button" data-act="arealay" aria-pressed="${S.areasV?'true':'false'}">${S.areasV?'區域：上下排':'區域：左右排'}</button>
   <div class="zm" role="group" aria-label="縮放"><button type="button" data-z="-1" aria-label="縮小">−</button><button type="button" data-z="0">符合畫面</button><button type="button" data-z="1" aria-label="放大">＋</button></div>
   <button class="btn" type="button" data-act="undo"${undo.length?'':' disabled'}>復原</button></div>
   <div class="vk">VLAN：${VLS().list.slice().sort((a,b)=>a.id-b.id).map(e=>`<button type="button" class="vi" data-vl="${e.id}" title="點一下只看 VLAN ${e.id}，長按改名稱或顏色"><i style="background:${e.c}"></i>${e.id} ${esc(e.n)}</button>`).join('')}<button type="button" class="vi" data-vl="trunk" title="點一下只看 Trunk，長按改顏色"><i style="background:${VLS().trunk}"></i>Trunk</button><button type="button" class="vi" data-vl="other" title="點一下只看其他，長按改顏色"><i style="background:${VLS().other}"></i>其他</button><button type="button" class="vadd" data-vl="new">＋ VLAN</button></div><div class="vk">跨區域連線：<button type="button" class="vi" data-vl="cxr" data-flt="cxr" title="點一下只看跨區域 RJ45，長按改顏色"><i class="vx" style="border-top-color:${VLS().cxr}" aria-hidden="true"></i>RJ45</button><button type="button" class="vi" data-vl="cxf" data-flt="cxf" title="點一下只看跨區域光纖，長按改顏色"><i class="vx" style="border-top-color:${VLS().cxf}" aria-hidden="true"></i>光纖</button></div><div class="vk lgrow">Port Trunk：${lagLegend()}</div>`;
+  {const t=$('#bar .tools'),k=$('#keep');t.appendChild(k.querySelector('.sr'));t.appendChild(k.querySelector('#savest'))}
   fltMark();
   $('#vlans').innerHTML=VLS().list.slice().sort((a,b)=>a.id-b.id).map(e=>`<option value="${e.id} ${esc(e.n)}">`).join('')+'<option value="Trunk 全部">';
 }

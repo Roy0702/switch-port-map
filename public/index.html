@@ -661,15 +661,17 @@ function drawCables(){
 }
 function paint(){
   document.querySelectorAll('.port.hot,.port.sel,.port.peer').forEach(e=>e.classList.remove('hot','sel','peer'));
-  document.querySelectorAll('.dv.sel').forEach(e=>e.classList.remove('sel'));
-  if(ui.sel&&ui.sel.k==='dev'){const b=document.querySelector(`[data-dev="${ui.sel.id}"]`);if(b)b.parentElement.classList.add('sel')}
-  document.querySelectorAll('.pin').forEach(b=>b.remove());document.querySelectorAll('.dv.haspin').forEach(e=>e.classList.remove('haspin'));document.querySelectorAll('.dv.unpin').forEach(e=>e.classList.remove('unpin'));
+  {const sb=ui.sel&&ui.sel.k==='dev'?document.querySelector(`[data-dev="${ui.sel.id}"]`):null,sd=sb?sb.parentElement:null;
+   document.querySelectorAll('.dv.sel').forEach(e=>{if(e!==sd)e.classList.remove('sel')});if(sd)sd.classList.add('sel')}
   if(ui.unpin&&!dv(ui.unpin))ui.unpin=null;
-  [...new Set([ui.sel&&ui.sel.k==='dev'?ui.sel.id:null,ui.unpin].filter(Boolean))].forEach(id=>{
-    const el=document.querySelector(`.dv[data-dv="${id}"]`);if(!el)return;const un=ui.unpin===id;
+  {const hp0=[...document.querySelectorAll('.dv.haspin')].map(e=>e.dataset.dv).sort().join();const want=new Map();[ui.sel&&ui.sel.k==='dev'?ui.sel.id:null,ui.unpin].filter(Boolean).forEach(id=>want.set(id,ui.unpin===id));
+   document.querySelectorAll('.pin').forEach(b=>{const id=b.dataset.pin;if(!want.has(id)||b.classList.contains('off')!==want.get(id))b.remove()});
+   document.querySelectorAll('.dv.haspin,.dv.unpin').forEach(e=>{const id=e.dataset.dv;if(!want.has(id))e.classList.remove('haspin','unpin');else if(!want.get(id))e.classList.remove('unpin')});
+   want.forEach((un,id)=>{const el=document.querySelector(`.dv[data-dv="${id}"]`);if(!el)return;
     if(un)el.classList.add('unpin');el.classList.add('haspin');
-    el.insertAdjacentHTML('beforeend',`<button type="button" class="pin${un?' off':''}" data-pin="${id}" aria-pressed="${!un}" aria-label="${un?'已解開，可以拖動這台設備，點一下固定':'固定中，點一下解開'}" title="${un?'已解開，可以拖動；點一下固定':'固定中，點一下解開'}">${un?'🔓':'📌'}</button>`);
-  });
+    if(el.querySelector(':scope>.pin'))return;
+    el.insertAdjacentHTML('beforeend',`<button type="button" class="pin${un?' off':''}" data-pin="${id}" aria-pressed="${!un}" aria-label="${un?'已解開，可以拖動這台設備，點一下固定':'固定中，點一下解開'}" title="${un?'已解開，可以拖動；點一下固定':'固定中，點一下解開'}">${un?'🔓':'📌'}</button>`)})
+   if([...document.querySelectorAll('.dv.haspin')].map(e=>e.dataset.dv).sort().join()!==hp0){sizeSvg();drawCables()}}
   const svg=$('#cab');if(!svg)return;
   svg.querySelectorAll('path.on').forEach(p=>p.classList.remove('on'));
   const s=ui.sel&&(ui.sel.k==='port'||ui.sel.k==='cab')?ui.sel:null,f=[s,ui.hover,...(ui.xc||[])].filter(Boolean);
@@ -1014,7 +1016,8 @@ function moveDev(){['#dropbox','#dropbox2'].forEach(q=>{const e=$(q);if(e)e.hidd
 const tol=e=>e&&e.pointerType==='touch'?12:6;
 function portUnder(x,y){return document.elementsFromPoint(x,y).find(n=>n.classList&&n.classList.contains('port'))||null}
 const hitOf=t=>t&&t.closest?t.closest('path.hit'):null;
-function setHover(h){const k=h?h.d+':'+h.p:'',k0=ui.hover?ui.hover.d+':'+ui.hover.p:'';ui.hover=h;if(k!==k0)paint()}
+let hovT=0;
+function setHover(h){clearTimeout(hovT);if(!h){if(ui.hover)hovT=setTimeout(()=>{ui.hover=null;paint()},180);return}const k=h.d+':'+h.p,k0=ui.hover?ui.hover.d+':'+ui.hover.p:'';ui.hover=h;if(k!==k0)paint()}
 cv.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch'||drag||pan||pinch)return;
   let el=e.target.closest('.port');const hit=hitOf(e.target);
@@ -1023,7 +1026,7 @@ cv.addEventListener('pointermove',e=>{
   if(hit){const [d,p]=hit.dataset.h.split(':');setHover({d,p:+p});tipCable(d,+p,e);return}
   setHover(null);tip(null);
 });
-cv.addEventListener('pointerleave',()=>{if(ui.hover){ui.hover=null;paint()}tip(null)});
+cv.addEventListener('pointerleave',()=>{clearTimeout(hovT);if(ui.hover){ui.hover=null;paint()}tip(null)});
 cv.addEventListener('pointerdown',e=>{
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pts.size===2){

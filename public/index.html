@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch 接口地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&family=Noto+Sans+TC:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0c0f1a,#e7ebf7);--mut:light-dark(#566079,#9ba5bf);--pale:light-dark(#eef2ff,#111733);--line:light-dark(#d8def2,#242c4a);--co:#1240e0;--acc:light-dark(#1240e0,#8aa6ff);--up:#2fbf6e;--bad:#ee4237;--room:#0e1424}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mut{color:var(--mut)}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--co);border-color:var(--co);color:#fff}
+.btn.dng{color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+input,select{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+
+.top{background:var(--co);color:#fff;display:flex;align-items:center;gap:10px 16px;padding:6px 14px;min-height:52px}
+.top h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.top h1 small{font:400 13px Inter,"Noto Sans TC",sans-serif;opacity:.8;margin-left:10px}
+.sr{position:relative;margin-left:auto;flex:none}
+.sbtn{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.sbtn:hover,.sbtn[aria-expanded=true]{background:rgba(255,255,255,.28)}
+.sbtn svg{width:22px;height:22px}
+.srp{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:min(360px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.3);padding:8px}
+.srp input{min-height:42px}
+#qr{position:static;margin-top:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.25);list-style:none;margin:0;padding:6px;max-height:60vh;overflow:auto}
+#qr button{display:grid;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:8px 10px;cursor:pointer;min-height:44px}
+#qr button:hover,#qr button:focus-visible{background:var(--pale)}
+#qr small{color:var(--mut)}
+@media(max-width:700px){.top h1 small{display:none}}
+
+.cvw{position:relative}
+.sideopen{position:absolute;top:12px;right:12px;z-index:25;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.sideopen:hover{border-color:var(--acc)}
+.sidehd{display:flex;justify-content:flex-end;margin:-6px -6px -10px}
+.sidehd button{min-height:36px;padding:0 10px;border:0;background:none;color:var(--mut);font-weight:600;cursor:pointer;border-radius:8px}
+.sidehd button:hover{background:var(--pale);color:var(--ink)}
+@media(max-width:980px){.sideopen,.sidehd{display:none}}
+@media(min-width:981px){
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  .app{flex:1;min-height:0;display:flex;flex-direction:column}
+  main{flex:1;min-height:0;display:flex;flex-direction:column}
+  .cvw{flex:1;min-height:0}
+  #cv{height:100%!important}
+  #side{position:absolute;top:12px;right:12px;width:380px;max-height:calc(100% - 24px)!important;overflow:auto;z-index:25;border:1px solid var(--line)!important;border-radius:14px;background:var(--bg);box-shadow:0 18px 48px rgba(0,0,0,.4)}
+  #side[hidden]{display:none}
+}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 16px;background:var(--pale);border-bottom:1px solid var(--line);min-height:60px}
+.crumb{display:flex;align-items:center;gap:6px;font-weight:600;margin-right:auto}
+.crumb button{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;min-height:44px;padding:0 4px}
+.crumb span{font-size:18px}
+.tg{display:flex;align-items:center;gap:6px;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:20px;height:20px;min-height:0;accent-color:var(--co)}
+.zm{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.zm button{min-width:44px;min-height:42px;border:0;background:none;cursor:pointer;font-weight:600}
+.zm button+button{border-left:1px solid var(--line)}
+.vk{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);align-items:center;width:100%}
+.vk i.lgs{width:16px;height:14px;border-radius:3px}.vk .vnone{color:var(--mut)}
+.vk i.lgk{width:24px;height:12px;border-radius:3px;background:linear-gradient(90deg,hsl(195,55%,30%) 50%,hsl(300,55%,30%) 50%)}
+.vk i.vx{height:0;border-radius:0;border-top:4px dashed #c6d0ee}
+.vk i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:4px;vertical-align:middle}
+#linkbar{background:var(--co);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#linkbar .btn{min-height:36px;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+
+/* area canvas */
+#cv{position:relative;height:calc(100vh - 120px);height:calc(100dvh - 120px);min-height:420px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 50% 0%,#17203a,var(--room) 70%)}
+#cv.grabbing{cursor:grabbing}
+#inner{position:absolute;top:0;left:0;transform-origin:0 0;display:flex;gap:160px;align-items:flex-start;padding:260px 120px 120px 140px;width:max-content;will-change:transform}
+.zone{position:relative;flex:none;padding:30px 60px 70px 220px;border-radius:28px;background:linear-gradient(180deg,rgba(138,166,255,.06),rgba(138,166,255,.02));border:2px solid rgba(138,166,255,.14);transition:border-color .3s,background .3s}
+.zone.cur{border-color:rgba(138,166,255,.6);background:linear-gradient(180deg,rgba(138,166,255,.12),rgba(138,166,255,.03))}
+.zh{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px -40px;color:#dfe5f5}
+.zh h2{font-size:92px;color:#fff}
+.zh span{font-size:34px;color:#9fabcf}
+.zh em{color:#ff8b84;font-style:normal;font-weight:600}
+.zh button{background:none;border:1px solid #4a5786;color:#c6d0ee;border-radius:12px;min-height:72px;padding:0 26px;cursor:pointer;font-size:30px}
+.racks{display:flex;gap:220px;align-items:flex-start;position:relative}
+.racks{display:grid;grid-auto-columns:max-content;grid-auto-rows:max-content;column-gap:220px;row-gap:160px;align-items:start;justify-items:start}
+.racks>.gk{margin-top:0}
+.gcell{display:none;min-width:420px;min-height:320px;border:3px dashed #3a4566;border-radius:10px;background:rgba(138,166,255,.04);align-self:stretch;justify-self:stretch}
+body.dragr .gcell{display:block}body.dragr .racks>.gk{display:none}
+.gcell.on{border-color:#ffd24a;background:rgba(255,210,74,.12)}
+.rk.swap{outline:6px dashed #ffd24a;outline-offset:14px}
+.zone.dropz{border-color:#ffd24a;box-shadow:0 0 0 4px rgba(255,210,74,.25)}
+.gz{flex:none;align-self:stretch;width:320px;min-height:600px;border:3px dashed #3a4566;border-radius:28px;background:rgba(255,255,255,.02);color:#aab4d4;font:600 46px "Space Grotesk","Noto Sans TC",sans-serif;cursor:pointer}
+.gz:hover{border-color:#8aa6ff;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-right:auto}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.chips .addc{border-style:dashed;color:var(--acc)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.ub{display:block;height:6px;border-radius:3px;background:var(--line);margin:4px 0;overflow:hidden}
+.ub i{display:block;height:100%;background:var(--up)}
+#cab{position:absolute;top:0;left:0;overflow:visible;pointer-events:none;z-index:5}
+#cab path{fill:none;stroke-width:4;stroke-linecap:round;opacity:.75;transition:opacity .15s,stroke-width .15s}
+#cab path.hit{stroke:transparent!important;stroke-width:22;opacity:1;pointer-events:stroke;cursor:pointer;stroke-dasharray:none}
+#cab path.cx{stroke-width:5;stroke-dasharray:16 8}
+#cab.focus path{opacity:.12}
+#cab path.dim:not(.on){opacity:.06}
+.port.dim:not(.sel):not(.hot){opacity:.25}
+.vk .vi.act{border-color:var(--acc);background:var(--pale);color:var(--ink)}
+#cab.focus path.on{opacity:1;stroke-width:7}
+#cab #tmp{opacity:1;stroke:#fff;stroke-width:3;stroke-dasharray:7 6}
+.rk{position:relative;flex:none}
+.rk::after{content:'';position:absolute;left:0;right:-30px;bottom:-26px;height:26px;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);pointer-events:none}
+.rh{display:flex;align-items:center;gap:12px;margin-bottom:40px;color:#dfe5f5}
+.rh b{font:600 54px "Space Grotesk","Noto Sans TC",sans-serif}
+.rh small{color:#8f9abb;font-size:26px}
+.rh button{margin-left:auto;background:none;border:1px solid #39446a;color:#c6d0ee;border-radius:10px;min-height:60px;padding:0 20px;cursor:pointer;font-size:26px}
+.rf{position:relative;background:#11151f;border:12px solid #272f45;border-top-width:14px;padding:8px 10px;display:grid;gap:4px}
+.rf::before{content:'';position:absolute;left:-12px;right:-12px;bottom:100%;margin-bottom:14px;height:26px;background:linear-gradient(#46527a,#2f3851);transform:skewX(-45deg);transform-origin:bottom left}
+.rf::after{content:'';position:absolute;top:-14px;bottom:-12px;left:100%;margin-left:12px;width:26px;background:linear-gradient(90deg,#1d2335,#0e121b);transform:skewY(-45deg);transform-origin:top left}
+.ul{position:absolute;right:calc(100% + 24px);font-size:26px;font-weight:600;color:#6d789b;white-space:nowrap}
+.row{position:relative;display:flex;align-items:center}
+.dv{width:1720px;height:calc(96px * var(--h,1) + 4px * (var(--h,1) - 1));border-left:12px solid var(--kc,#4f7cff)!important;display:flex;align-items:center;gap:14px;padding:0 14px;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.45)}
+.dl{width:320px;flex:none;text-align:left;background:none;border:0;cursor:pointer;color:inherit;line-height:1.15;padding:2px 0}
+.dl b{display:block;font:600 34px "Space Grotesk","Noto Sans TC",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl small{display:block;font-size:22px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh .rkg{margin-left:0;min-height:0;flex:none;display:inline-flex;align-items:center;gap:10px;height:72px;padding:0 26px 0 20px;border:2px solid #ffd24a;border-radius:36px;background:#2b2a1a;color:#ffe08a;font:700 28px Inter,"Noto Sans TC",sans-serif;line-height:1;cursor:grab;touch-action:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.rkg i{font-style:normal;font-size:36px}
+.rh .rkg:hover,.rh .rkg:focus-visible{background:#ffd24a;color:#1b2130}
+.rk.moving .rh .rkg{background:#ffd24a;color:#1b2130;cursor:grabbing}
+.rh .ro{margin-left:auto;border-color:#6b7bb5;color:#e7ebf7}
+.rh .ro+button{margin-left:0}
+.rh .su{margin-left:auto;border-color:#6b7bb5;color:#e7ebf7}.rh .su[aria-pressed="true"]{background:#2a3560}.rh .su+button{margin-left:0}
+.rk.hu .row.eu{display:none}body.dragu .rk.hu .row.eu{display:flex}
+.emp{display:none;padding:40px 24px;font-size:26px;color:#8a96bf;border:2px dashed #39446a;border-radius:12px;text-align:center}.rk.hu .emp{display:block}body.dragu .emp{display:none}
+.zh .zo{margin-left:auto}
+.rk.v .rf{display:flex;flex-direction:row;align-items:stretch;gap:4px;padding:10px 8px}
+.rk.v .row{flex-direction:column}
+.rk.v .ul{right:auto;left:50%;top:calc(100% + 24px);transform:translateX(-50%)}
+.rk.v .dv{width:calc(96px * var(--h,1) + 4px * (var(--h,1) - 1));height:1720px;border-left-width:0!important;border-top:12px solid var(--kc,#4f7cff)!important;flex-direction:column;padding:14px 0}
+.rk.v .dl{width:auto;height:320px;writing-mode:vertical-rl;text-align:start;padding:0 2px}
+.rk.v .ports{margin-left:0;margin-top:auto;grid-auto-flow:row;grid-template-columns:36px 36px;grid-template-rows:none;grid-auto-rows:44px}
+.rk.v .ports.r1{grid-template-columns:46px}
+.rk.v .slot{width:96px;height:1720px;writing-mode:vertical-rl}
+.rk.v .gap{width:52px;height:1720px;writing-mode:vertical-rl}
+.rk.v .pin{left:6px;top:6px}
+.rk.v{margin-bottom:150px}
+.zone.v .racks{flex-direction:column;gap:110px}
+.zone.v .rk.insb::before{left:0;right:0;top:-60px;bottom:auto;width:auto;height:8px}
+#inner.v{flex-direction:column}
+#inner.v .gz{align-self:flex-start;width:640px;min-height:220px}
+.kb{display:inline-block;font:700 18px Inter,"Noto Sans TC",sans-serif;background:var(--kc);color:#fff;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.rk.v .kb{margin:0 0 8px;padding:8px 1px}
+.dv.k-shelf{background:repeating-linear-gradient(90deg,#1b2030 0 40px,#1f2537 40px 80px);color:#dfe5f5;align-items:stretch;padding-top:10px;padding-bottom:10px}
+.dv.k-shelf>.dl{align-self:center}
+.shf{flex:1;display:flex;align-items:flex-end;gap:16px;padding:0 10px 10px;border-bottom:10px solid #6b7a99;border-radius:2px;min-width:0;overflow:visible}
+.shf.drop{outline:3px dashed #ffd24a;outline-offset:4px;background:rgba(255,210,74,.08)}
+.dv.dt{width:auto;height:auto;min-height:120px;flex:none;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 14px 12px;border-radius:8px;border-left:0!important;border-top:10px solid var(--kc)!important}
+.dv.dt .dl{width:auto;max-width:360px}
+.dv.dt .ports{margin-left:0}
+.shadd{flex:none;align-self:center;min-height:72px;padding:0 22px;border:2px dashed #5b6a92;border-radius:10px;background:none;color:#c6d0ee;font:600 24px Inter,"Noto Sans TC",sans-serif;cursor:pointer}
+.shadd:hover{border-color:#8aa6ff;color:#fff}
+.rk.v .shf{flex-direction:column;align-items:stretch;border-bottom:0;border-right:10px solid #6b7a99;padding:10px 10px 10px 0}
+.rk.v .dv.k-shelf{padding:14px 10px}
+.rk.v .dv.dt{width:auto;writing-mode:horizontal-tb}
+.rk.v .dv.dt .dl{writing-mode:horizontal-tb;height:auto}
+.rk.v .dv.dt .ports{grid-auto-flow:column;grid-template-columns:none;grid-template-rows:36px 36px;grid-auto-columns:44px;grid-auto-rows:auto;margin-top:0}
+.rk.v .dv.dt .ports.r1{grid-template-rows:46px}
+.nk{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;border:1px dashed var(--line);border-radius:8px;padding:8px 12px 10px;margin:0}
+.nk legend{font-size:14px;font-weight:600;color:var(--acc);padding:0 4px}
+.nk small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.nk input[type=color]{padding:2px;height:44px}
+.rk.moving{z-index:30;opacity:.88;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.rk.insb::before{content:'';position:absolute;left:-114px;top:0;bottom:0;width:8px;border-radius:4px;background:#ffd24a;box-shadow:0 0 18px #ffd24a}
+.gk.insb{border-color:#ffd24a;color:#fff}
+.dv{position:relative}
+.dv.unpin{outline:3px dashed #ffd24a;outline-offset:3px;cursor:move}
+.dv.unpin .port,.dv.unpin .dl{cursor:move}
+.dv.moving{z-index:40;box-shadow:0 14px 34px rgba(0,0,0,.65);opacity:.92}
+.pin{position:absolute;left:6px;top:6px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:8px;border:2px solid #8aa6ff;background:#1a2240;color:#e7ebf7;font:600 22px/1 Inter,"Noto Sans TC",sans-serif;cursor:pointer;z-index:8;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.dv.haspin>.dl{padding-left:46px}
+.rk.v .dv.haspin>.dl,.dv.dt.haspin>.dl{padding-left:0;padding-top:46px}
+.pin.off{background:#ffd24a;color:#1b2130;border-color:#ffd24a}
+.slot.drop,.gap.drop{border:2px solid #ffd24a;background:rgba(255,210,74,.14);color:#fff}
+.dv.sel{outline:2px solid #8aa6ff;outline-offset:2px}
+.ports{margin-left:auto;display:grid;grid-auto-flow:column;grid-auto-columns:44px;grid-template-rows:36px 36px;gap:12px 12px}
+.ports.r1{grid-template-rows:46px}
+.port{position:relative;padding:0;border:1px solid #454f69;border-radius:3px;background:#07090f;color:#8f99b6;font:700 21px Inter,sans-serif;cursor:grab;touch-action:none;display:grid;place-items:center;line-height:1;padding-top:3px}
+.port i{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#262c3d}
+.port.s-up{background:#0f2219;border-color:#2f7a52;color:#b9e8cd}
+.port.s-up i{background:#3ce087;box-shadow:0 0 4px #3ce087}
+.port.s-bad{background:#2a0f0f;border-color:#b23a33;color:#ffb3ad}
+.port.s-bad i{background:#ff4a40;box-shadow:0 0 4px #ff4a40}
+.pp .port{background:#d9dde6;border-color:#9aa3b8;color:#4a5266}
+.pp .port.s-up{background:#cfe9da;border-color:#2f9a61;color:#1b4d33}
+.port.x::after{content:'';position:absolute;left:1px;top:1px;border:4px solid transparent;border-top-color:#8aa6ff;border-left-color:#8aa6ff}
+.port:hover,.port.hot{outline:2px solid #fff;outline-offset:1px;z-index:6}
+.port.sel{outline:3px solid #fff;outline-offset:1px;z-index:6}
+.port.peer{outline:3px solid #8aa6ff;outline-offset:1px;z-index:6}
+.port.drop{outline:3px dashed #fff}
+.port{-webkit-touch-callout:none}
+.port.lp{transform:scale(1.25);transition:transform .12s}
+.port.msel{outline:4px solid #3fe0ff;outline-offset:3px;z-index:7;box-shadow:0 0 0 9px rgba(63,224,255,.25)}
+#mbar{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);z-index:26;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;max-width:calc(100% - 24px);background:var(--bg);color:var(--ink);border:2px solid #3fe0ff;border-radius:14px;box-shadow:0 18px 48px rgba(0,0,0,.45);padding:12px 14px;font-size:16px}
+#mbar b{font-size:18px}
+#mbar label{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--mut)}
+#mbar input{width:120px;min-height:44px}
+@media(min-width:981px){#mbar{max-width:calc(100% - 430px);left:calc(50% - 200px)}}
+.port.lg,.pp .port.lg{background:var(--lgb);color:#fff}
+.port.lagm{outline:3px dashed #ffd24a;outline-offset:2px;z-index:6}
+.slot,.gap{width:1720px;border:1px dashed #333d5a;background:transparent;color:#6d789b;border-radius:3px;font-size:28px}
+.ul.uloc{background:#2c375c;border:2px dashed #6a78a8;border-radius:10px;color:#e3e8f7;font:600 26px Inter,"Noto Sans TC",sans-serif;padding:6px 14px;cursor:pointer;top:50%;transform:translateY(-50%)}
+.ul.uloc:hover,.ul.uloc:focus-visible{border-style:solid;border-color:#8aa6ff;color:#fff;background:#3a4a7c}
+.rk.v .ul.uloc{top:calc(100% + 24px);transform:translateX(-50%)}
+.dv[data-dv]{cursor:pointer}
+.dv.flash{animation:flash 1.5s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 10px #3fe0ff,0 0 60px 20px rgba(63,224,255,.6)}100%{box-shadow:0 0 0 0 rgba(63,224,255,0)}}
+@media(prefers-reduced-motion:reduce){.dv.flash{animation:none;box-shadow:0 0 0 10px #3fe0ff}}
+.ul.uadd{background:rgba(138,166,255,.1);border:2px dashed #4a5680;border-radius:10px;color:#9fb0e0;font:600 26px Inter,"Noto Sans TC",sans-serif;padding:6px 14px;cursor:pointer;top:50%;transform:translateY(-50%)}
+.ul.uadd:hover,.ul.uadd:focus-visible{border-style:solid;border-color:#8aa6ff;color:#fff;background:rgba(138,166,255,.28)}
+.rk.v .ul.uadd{top:calc(100% + 24px);transform:translateX(-50%)}
+.slot{height:96px}
+.gap{height:52px}
+.gap:hover{border-color:#8aa6ff;color:#c6d0ee}
+.gk{flex:none;width:340px;height:400px;margin-top:100px;border:2px dashed #3a4566;border-radius:6px;background:rgba(255,255,255,.02);color:#aab4d4;font-weight:600;cursor:pointer;font-size:30px}
+.gk:hover{border-color:#8aa6ff;color:#fff}
+#tip{position:fixed;pointer-events:none;background:rgba(9,13,28,.96);color:#e7ebf7;border:1px solid #3a4a8c;border-radius:8px;padding:9px 12px;font-size:15px;line-height:1.45;max-width:320px;display:grid;gap:1px;z-index:50}
+#tip b{font-size:16px}
+.hint{position:absolute;left:12px;bottom:10px;margin:0;font-size:15px;color:#aab4d4;pointer-events:none;max-width:calc(100% - 24px);background:rgba(9,13,28,.7);padding:4px 10px;border-radius:6px}
+
+/* side */
+#side{border-left:1px solid var(--line);padding:18px;display:grid;gap:16px;align-content:start}
+@media(max-width:980px){#side{border-left:0;border-top:1px solid var(--line)}}
+#side h2{font-size:28px}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.ph small{width:100%;color:var(--mut);font-size:14px}
+.badge{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;color:#06210f}
+.badge.s-up{background:var(--up)}.badge.s-empty{background:#c7cddb;color:#2a3040}.badge.s-bad{background:var(--bad);color:#fff}
+.to{margin:0;font-size:17px}
+.to small{display:block;color:var(--mut);font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fg label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.fg .full{grid-column:1/-1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--pale);border-radius:8px;padding:8px 10px;display:grid}
+.stats b{font:600 24px "Space Grotesk",Inter,sans-serif}
+.stats span{font-size:13px;color:var(--mut)}
+.ll{list-style:none;margin:0;padding:0;display:grid}
+.ll button{display:grid;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 2px;cursor:pointer;font-size:14px;min-height:44px}
+.ll button:hover{background:var(--pale)}
+.ll small{color:var(--mut)}
+.msg{font-size:14px;color:var(--bad);font-weight:600}
+.ends{display:grid;gap:8px}
+.end{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.end small{color:var(--mut);font-size:13px}
+.end b{font-size:17px}
+.vb{display:inline-block;width:28px;height:6px;border-radius:3px;vertical-align:middle;margin-right:6px}
+#cm,.xbox{position:absolute;z-index:20;transform:scale(4);transform-origin:0 0;width:240px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--vc,#8aa6ff);border-radius:7px;box-shadow:0 6px 18px rgba(0,0,0,.45);padding:5px 7px 5px 9px;display:grid;gap:3px;font-size:12px;line-height:1.35;cursor:default;user-select:text;-webkit-user-select:text}
+.cmh{display:flex;align-items:center;gap:6px}
+.cmh b{flex:1;font-size:12px}
+.cmx{flex:none;width:22px;height:22px;border:0;background:none;border-radius:6px;font-size:14px;cursor:pointer;color:var(--mut)}
+.cmg{flex:none;width:22px;height:22px;border:0;border-radius:5px;background:var(--pale);color:var(--mut);font-size:14px;line-height:1;cursor:move;touch-action:none;padding:0}
+.cmg:hover,.cmg.on{background:var(--acc);color:#fff}
+.cmx:hover{background:var(--pale);color:var(--ink)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:0}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0}
+.cml{display:flex;gap:4px;margin-left:-4px}
+.cme{flex:none;height:22px;border:1px solid var(--line);background:var(--pale);color:var(--acc);border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;padding:0 6px;display:inline-flex;align-items:center;gap:3px}
+.cme:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cmf{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px;margin:0}
+.cmf label{display:grid;gap:1px;font-size:10px;color:var(--mut);min-width:0}
+.cmf label.full{grid-column:1/-1}
+.cmf input,.cmf select{font:inherit;font-size:11px;color:var(--ink);background:var(--bg2,var(--pale));border:1px solid var(--line);border-radius:4px;padding:2px 4px;min-height:20px;width:100%;box-sizing:border-box;min-width:0}
+.cmf input:focus,.cmf select:focus{outline:2px solid var(--acc);outline-offset:0}
+.cmb{display:flex;gap:4px;justify-content:flex-end}
+.cmb button{height:22px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;padding:0 9px;border:1px solid var(--line);background:none;color:var(--ink)}
+.cmb button.sv{background:var(--acc);border-color:var(--acc);color:#fff}
+.cml button{border:0;background:none;color:var(--acc);font-weight:600;font-size:12px;cursor:pointer;padding:2px 4px;min-height:22px;border-radius:4px}
+.cml button:hover{background:var(--pale)}
+.end .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--pale);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--acc)}
+#cab text{font:700 44px Inter,"Noto Sans TC",sans-serif;fill:#fff;paint-order:stroke;stroke:#0b1020;stroke-width:12px;stroke-linejoin:round;pointer-events:none}
+.how{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0c0f1a;color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100% - 32px);font-size:15px}
+#toast button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer;font-weight:600}
+@media(prefers-reduced-motion:reduce){#cab path,.zone{transition:none}}
+
+.dual{display:grid;gap:4px;outline:4px solid #ffb347;outline-offset:8px;border-radius:6px;margin:12px 0}
+.dual .row.de{display:none}body.dragu .dual .row.de{display:flex}
+.dual .ul.uloc{border-color:#ffb347;color:#ffe2b8}
+.lay{display:grid;gap:4px;position:relative}
+.lay.lb{border-top:3px dashed #6a78a8;padding-top:8px}
+.rk.v .dual,.rk.v .lay{display:flex;flex-direction:row;gap:4px}
+.rk.v .lay.lb{border-top:0;padding-top:0;border-left:3px dashed #6a78a8;padding-left:8px}
+.dv.back{filter:saturate(.8) brightness(.9)}
+.slot.back{border-color:#5a4a78;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(199,146,255,.05) 14px 28px)}
+.ul.uadd.ub{border-color:#6a5a90;color:#c9b2f0}
+#dropbox,#dropbox2{position:absolute;z-index:30;pointer-events:none;border:4px dashed #ffd24a;background:rgba(255,210,74,.16);border-radius:6px;color:#fff;font:700 26px Inter,"Noto Sans TC",sans-serif;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-shadow:0 2px 4px #000}
+#dropbox[hidden],#dropbox2[hidden]{display:none}
+#dropbox.bk,#dropbox2.bk{border-color:#c792ff;background:rgba(199,146,255,.2)}
+#dropbox.bad,#dropbox2.bad{border-color:#ff5d5d;background:rgba(255,93,93,.18)}
+#dropbox2.off,#dropbox.off{opacity:.55;border-width:3px;background:transparent}
+#upk{position:fixed;inset:0;z-index:200;background:rgba(5,8,15,.6);display:grid;place-items:center;padding:16px}
+#upk[hidden]{display:none}
+#vlsug{position:fixed;z-index:250;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55);max-height:280px;overflow:auto;padding:4px;min-width:200px}#vlsug[hidden]{display:none}
+#vlsug button{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;border:0;background:none;color:var(--ink);font:500 15px Inter,"Noto Sans TC",sans-serif;text-align:left;padding:0 10px;border-radius:7px;cursor:pointer}
+#vlsug button:hover,#vlsug button.on{background:var(--pale)}#vlsug .vlh{font:500 13px Inter,"Noto Sans TC",sans-serif;color:#aab4d4;padding:6px 10px 4px}#vlsug .ck{width:18px;height:18px;border:1.5px solid var(--line);border-radius:4px;flex:none;display:grid;place-items:center;font-size:13px;line-height:1}#vlsug button.on .ck{border-color:var(--ink)}#vlsug i{width:16px;height:4px;border-radius:2px;flex:none}
+#cxp{position:fixed;inset:0;z-index:200;background:rgba(5,8,15,.6);display:grid;place-items:center;padding:16px}#cxp[hidden]{display:none}
+.cxg{display:grid;grid-template-columns:auto repeat(3,1fr);gap:8px;align-items:center}.cxg b{font-size:15px;display:flex;align-items:center;gap:6px;min-width:70px}.cxi{display:inline-block;width:22px;height:0;border-top:4px dashed var(--cxc)}
+#vlp{position:fixed;inset:0;z-index:200;background:rgba(5,8,15,.6);display:grid;place-items:center;padding:16px}#vlp[hidden]{display:none}
+.vlr{display:grid;gap:4px;font-size:14px;color:var(--mut)}.vlr input{min-height:42px;border-radius:8px;border:1px solid var(--line);background:var(--pale);color:var(--ink);font:500 16px Inter,"Noto Sans TC",sans-serif;padding:0 10px}
+.vlc{display:flex;gap:8px;align-items:center}.vlc input{width:64px;padding:2px}.vlc button{min-height:42px;flex:1}
+#vlp-msg:empty{display:none}#vlp-msg{color:#ff8a8a}
+.upk .vdel{border-color:#ff5d5d;color:#ff8a8a}
+.vk .vi,.vk .vadd{background:none;border:1px solid transparent;border-radius:7px;color:var(--mut);font:inherit;padding:2px 6px;cursor:pointer;display:inline-flex;align-items:center}
+.vk .vi:hover,.vk .vi:focus-visible{border-color:var(--line);color:var(--ink)}
+.vk .vadd{border:1px dashed var(--acc);color:var(--acc)}
+.upk{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;width:min(360px,100%);display:grid;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.upk h3{margin:0;font-size:18px}.upk p{margin:0;color:var(--mut);font-size:14px}
+.upkb{display:grid;gap:8px}
+.upk button{min-height:46px;border-radius:9px;border:1px solid var(--line);background:var(--pale);color:var(--ink);font:600 16px Inter,"Noto Sans TC",sans-serif;cursor:pointer}
+.upkb button{border-color:var(--acc);color:var(--acc)}
+.upk button:hover,.upk button:focus-visible{border-color:#8aa6ff;background:#26315a;color:#fff}
+.upk .upkx{background:none}
+
+.uside{position:absolute;left:calc(100% + 64px);top:50%;transform:translateY(-50%);background:rgba(199,146,255,.12);border:2px dashed #6a5a90;border-radius:10px;color:#c9b2f0;font:600 26px Inter,"Noto Sans TC",sans-serif;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.uside:hover,.uside:focus-visible{border-style:solid;border-color:#c792ff;color:#fff;background:rgba(199,146,255,.28)}
+.rk.v .uside{left:50%;top:calc(100% + 90px);transform:translateX(-50%)}
+.oth{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 12px}.oth small{color:var(--mut);width:100%}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Switch 接口地圖<small id="savest" role="status"></small></h1>
+  <div class="sr"><button type="button" class="sbtn" id="sbtn" aria-label="搜尋" aria-expanded="false" aria-controls="srp" title="搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <div class="srp" id="srp" hidden><input id="q" type="search" placeholder="搜尋設備、port、VLAN、牆孔…" autocomplete="off" aria-label="搜尋"><ul id="qr" hidden></ul></div></div>
+</header>
+<div class="app">
+  <main>
+    <div class="bar" id="bar"></div>
+    <div id="linkbar" hidden></div>
+    <div class="cvw">
+      <div id="cv"><div id="inner"></div><p class="hint">空白處拖曳＝移動畫面 · 滾輪／兩指＝縮放 · 從 port 拖到 port＝接線 · 點線＝看線路資料</p></div>
+      <div id="mbar" hidden role="region" aria-label="多選 port 綁 Trunk"></div>
+      <button type="button" class="sideopen" id="sideopen" hidden>☰ 打開面板</button>
+      <aside id="side"></aside>
+    </div>
+  </main>
+</div>
+<div id="tip" hidden></div>
+<div id="toast" hidden></div>
+<div id="upk" hidden><div class="upk" role="dialog" aria-modal="true" aria-labelledby="upk-h"><h3 id="upk-h"></h3><p id="upk-p"></p><div class="upkb" id="upk-b"></div><button type="button" class="upkx" data-upk="x">取消</button></div></div>
+<datalist id="brands"><option value="Aruba"><option value="Cisco"><option value="UniFi"><option value="HPE"><option value="Juniper"><option value="Fortinet"><option value="TP-Link"><option value="Zyxel"><option value="Panduit"></datalist>
+<datalist id="vlans"></datalist><div id="vlsug" role="listbox" aria-multiselectable="true" hidden></div>
+<div id="vlp" hidden><form class="upk" id="vlf" role="dialog" aria-modal="true" aria-labelledby="vlp-h"><h3 id="vlp-h"></h3>
+<label class="vlr" id="vlp-idr">VLAN 編號<input id="vlp-id" type="number" min="1" max="4094" inputmode="numeric"></label>
+<label class="vlr" id="vlp-nr">名稱<input id="vlp-n" maxlength="20" placeholder="例如 訪客"></label>
+<label class="vlr">顏色<span class="vlc"><input id="vlp-c" type="color"><button type="button" id="vlp-auto">自動選色</button></span></label>
+<p id="vlp-msg"></p>
+<div class="upkb"><button type="submit">儲存</button><button type="button" id="vlp-del" class="vdel">刪除這個 VLAN</button></div>
+<div class="upkb" id="vlp-dq" hidden><button type="button" id="vlp-delc" class="vdel"></button><button type="button" id="vlp-delk"></button></div>
+<button type="button" class="upkx" id="vlp-x">取消</button></form></div>
+<div id="cxp" hidden><div class="upk" role="dialog" aria-modal="true" aria-labelledby="cxp-h"><h3 id="cxp-h">這是跨區域連線，用哪種線？</h3><p id="cxp-s"></p>
+<div class="cxg"><b><i class="cxi" data-m="r"></i>RJ45</b><button type="button" data-ct="RJ45 CAT5e">CAT5e</button><button type="button" data-ct="RJ45 CAT6">CAT6</button><button type="button" data-ct="RJ45 CAT6A">CAT6A</button></div>
+<div class="cxg"><b><i class="cxi" data-m="f"></i>光纖</b><button type="button" data-ct="光纖 多模">多模</button><button type="button" data-ct="光纖 單模">單模</button></div>
+<button type="button" class="upkx" id="cxp-x">取消，不接這條線</button></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={up:'使用中',empty:'空',bad:'故障'};
+/* category: [name, color, default U (null = 桌上型，只能放層板)] */
+const KD0={sw:['Switch','#4f7cff',1],pp:['配線架','#8a93a8',1],fw:['防火牆','#e5533d',1],rt:['路由器','#e59a2b',1],srv:['伺服器','#2fbf84',2],nas:['NAS','#9b6cff',2],wlc:['無線控制器','#2bb5d1',1],ap:['AP','#2bb5d1',null],ws:['工作站','#5aa0e0',null],ups:['UPS','#d6b11f',2],shelf:['機櫃層板','#6b7a99',3],oth:['其他','#8a93a8',1]};
+const KDX=()=>Object.assign({},KD0,...((S&&S.kinds)||[]).map(k=>({[k.id]:[k.name,k.color,k.h]})));
+const kdOf=k=>KDX()[k]||KD0.oth;
+const rackKinds=()=>Object.entries(KDX()).filter(([,v])=>v[2]!=null);
+const deskKinds=()=>Object.entries(KDX()).filter(([k])=>k!=='shelf'&&k!=='pp');
+const TY=()=>({'':'未接',...Object.fromEntries(Object.entries(KDX()).map(([k,v])=>[k,v[0]])),dev:'終端設備'});
+const isRT=t=>!!t&&t!=='dev';
+const kids=id=>S.devs.filter(x=>x.shelf===id);
+const syncKids=d=>kids(d.id).forEach(x=>{x.rack=d.rack;x.u=d.u});
+const H=d=>Math.max(1,d.h||1);const FB=d=>d&&d.face==='b'?'b':'f';const BK=d=>FB(d)==='b'?'（背面）':'';const dL=d=>d.label+BK(d);const shN=d=>`${rk(d.rack)?rk(d.rack).name+' ':''}${uRange(d)} 的層板${BK(d)}`;const dN=d=>d.kind==='shelf'?shN(d):dL(d);
+const uRange=d=>H(d)>1?`U${d.u-H(d)+1}–${d.u}`:`U${d.u}`;
+function fits(rackId,top,h,ex,face){face=face==='b'?'b':'f';const rr=rk(rackId);if(!rr)return '找不到機櫃';if(top>rr.u)return `${rr.name} 只有 ${rr.u}U`;if(top-h+1<1)return `${rr.name} 從 U${top} 往下放不下 ${h}U`;
+  const c=S.devs.find(x=>x.rack===rackId&&x.id!==ex&&!x.shelf&&FB(x)===face&&x.u>=top-h+1&&x.u-H(x)+1<=top);return c?`${rr.name} 的 ${uRange(c)} ${face==='b'?'背面':'正面'}已經放了 ${dN(c)}`:''}
+const BODY={Aruba:['#dfe3ea','#1b2130'],Cisco:['#2f3949','#e9eef6'],UniFi:['#f2f3f6','#1b2130'],Panduit:['#191c23','#d4d9e3'],Fortinet:['#e8e9ec','#1b2130'],Dell:['#23272e','#e3e8f0'],Synology:['#2b2d33','#e7ebf7'],APC:['#15171c','#e7ebf7']};
+const look=d=>BODY[d.brand]||['#2a3040','#e7ebf7'];
+const blank=()=>({t:'',peer:null,name:'',loc:'',vlan:'',st:'empty',note:'',cn:'',ct:'',cl:'',lag:''});
+
+let S;
+const ui={showU:{},view:'all',sel:null,hover:null,cables:true,link:null,del:null};
+const undo=[];
+const dv=id=>S.devs.find(d=>d.id===id);
+const rk=id=>S.racks.find(r=>r.id===id);
+const ar=id=>S.areas.find(a=>a.id===id);
+const areaOf=d=>rk(d.rack)?.area;
+const rec=(d,p)=>S.P[d]?.[p-1];
+const usedN=a=>a.filter(r=>r.st==='up').length;
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const pn=(d,p)=>`${d.kind==='pp'?'孔':'Port'} ${p}`;
+function desc(r){
+  if(!r||!r.t)return '未接';
+  if(r.t==='dev')return r.name||'終端設備（未命名）';
+  const o=r.peer&&dv(r.peer.d);
+  return o?`${o.label} · ${pn(o,r.peer.p)}`:'（尚未指定對端）';
+}
+const XCOL=['#00e5ff','#ff3b3b','#7cff4f','#ffffff','#e040fb','#ff9f1c','#4f6bff','#c0a080'];
+const VL0=()=>({list:[{id:1,n:'預設',c:'#9aa6c4'},{id:10,n:'辦公',c:'#4c8dff'},{id:20,n:'語音',c:'#ff8a3d'},{id:30,n:'訪客',c:'#c86bff'},{id:40,n:'門禁',c:'#2ec4b6'},{id:100,n:'伺服器',c:'#ff5fa2'}],trunk:'#ffd24a',other:'#9aa6c4'});
+const VLS=()=>{if(!S.vl)S.vl=VL0();if(!S.vl.cxr)S.vl.cxr='#e8ecf8';if(!S.vl.cxf)S.vl.cxf='#00d0ff';return S.vl};
+const isFib=ct=>/光纖/.test(ct||'');
+function cxCol(r){return isFib(r.ct)?VLS().cxf:VLS().cxr}
+function vcol(v){v=String(v||'');const V=VLS();if(/trunk/i.test(v))return V.trunk;const n=parseInt(v,10),x=V.list.find(e=>e.id===n);return x?x.c:V.other}
+const VPAL=['#4c8dff','#ff8a3d','#2ec4b6','#ff5fa2','#c86bff','#7cff4f','#00e5ff','#ff3b3b','#e040fb','#ffb347','#4f6bff','#c0a080','#38d39f','#ff7eb6','#a3e635','#f472b6'];
+function autoCol(){const used=new Set(VLS().list.map(e=>e.c.toLowerCase()).concat([VLS().trunk,VLS().other]));const f=VPAL.find(c=>!used.has(c));if(f)return f;const h=(VLS().list.length*137.5)%360;return hsl2hex(h,75,60)}
+function hsl2hex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
+function unlink(d,p){const r=rec(d,p);if(!r||!r.peer)return;const o=rec(r.peer.d,r.peer.p);if(o&&o.peer&&o.peer.d===d&&o.peer.p===p)Object.assign(o,blank());r.peer=null;r.cn=r.ct=r.cl=''}
+function canPeer(d,p,d2,p2){const o=dv(d2);if(!o)return '找不到對端設備';if(!(p2>=1&&p2<=o.ports))return `${o.label} 只有 ${o.ports} 個 port`;if(d2===d&&p2===p)return '不能連到自己';return ''}
+function setPeer(d,p,d2,p2){
+  const o=dv(d2),B=rec(d2,p2),A0=rec(d,p);
+  const note=B.t&&!(B.peer&&B.peer.d===d&&B.peer.p===p)?'，對方原本的線已拔掉':'';
+  unlink(d,p);unlink(d2,p2);
+  const A=rec(d,p);
+  Object.assign(A,{t:o.kind,peer:{d:d2,p:p2},name:'',st:'up',cn:'',ct:'',cl:''});
+  Object.assign(B,{t:dv(d).kind,peer:{d,p},name:'',st:'up',loc:B.loc||A0.loc,vlan:B.vlan||A0.vlan,note:B.note,cn:'',ct:'',cl:''});
+  return `已接好：${dv(d).label} ${pn(dv(d),p)} → ${o.label} ${pn(o,p2)}${note}`;
+}
+let cxPend=null;
+function linkAsk(d,p,d2,p2){
+  if(areaOf(dv(d))===areaOf(dv(d2))){mut(()=>setPeer(d,p,d2,p2));return}
+  cxPend={d,p,d2,p2,f:document.activeElement};
+  $('#cxp-s').textContent=`${dv(d).label} ${pn(dv(d),p)}（${ar(areaOf(dv(d))).name}）→ ${dv(d2).label} ${pn(dv(d2),p2)}（${ar(areaOf(dv(d2))).name}）`;
+  $('#cxp').querySelectorAll('.cxi').forEach(i=>i.style.setProperty('--cxc',i.dataset.m==='f'?VLS().cxf:VLS().cxr));
+  $('#cxp').hidden=false;$('#cxp button[data-ct]').focus();
+}
+function cxClose(){const f=cxPend&&cxPend.f;$('#cxp').hidden=true;cxPend=null;if(f&&f.isConnected)f.focus({preventScroll:true})}
+function mut(fn,fly){
+  const before=JSON.stringify(S);
+  const m=fn();
+  if(m===false)return;
+  undo.push(before);if(undo.length>60)undo.shift();
+  render(fly?true:false);if(m)toast(m,true);
+  save();
+}
+function doUndo(){if(!undo.length)return;S=JSON.parse(undo.pop());if(ui.view!=='all'&&!ar(ui.view))ui.view='all';ui.sel=null;ui.link=null;render(true);toast('已復原上一步',false);save()}
+let tt;
+function toast(m,canUndo){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${canUndo?'<button type="button" data-undo>復原</button>':''}`;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},5000)}
+$('#toast').addEventListener('click',e=>{if(e.target.closest('[data-undo]')){$('#toast').hidden=true;doUndo()}});
+
+/* ---------- camera ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cam={x:0,y:0,z:.3};let anim=0;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function applyCam(){$('#inner').style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.z})`}
+function fitRect(x,y,w,h,pad,max){const cv=$('#cv'),W=cv.clientWidth,H=cv.clientHeight;const z=clamp(Math.min((W-pad*2)/w,(H-pad*2)/h),.08,max);return{z,x:W/2-(x+w/2)*z,y:H/2-(y+h/2)*z}}
+function flyTo(t,instant){
+  cancelAnimationFrame(anim);
+  if(reduce||instant){Object.assign(cam,t);applyCam();return}
+  const s={...cam},t0=performance.now();
+  const step=now=>{let k=Math.min(1,(now-t0)/480);k=1-Math.pow(1-k,3);cam.x=s.x+(t.x-s.x)*k;cam.y=s.y+(t.y-s.y)*k;cam.z=s.z+(t.z-s.z)*k;applyCam();if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+function locateDev(id){
+  const d=dv(id);if(!d)return;ui.sel={k:'dev',id};ui.del=null;ui.link=null;
+  const a=areaOf(d);if(a!==ui.view){ui.view=a;markCur()}renderSide();paint();
+  const el=document.querySelector(`.dv[data-dv="${id}"]`);if(!el)return;
+  const r=el.getBoundingClientRect(),b=$('#inner').getBoundingClientRect();
+  flyTo(fitRect((r.left-b.left)/cam.z,(r.top-b.top)/cam.z,r.width/cam.z,r.height/cam.z,40,.9));
+  el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);
+}
+function focusArea(id,instant){
+  if(id==='all'){const i=$('#inner');flyTo(fitRect(0,0,i.offsetWidth,i.offsetHeight,16,1),instant);return}
+  const z=document.querySelector(`.zone[data-area="${id}"]`);if(!z)return;
+  const t=fitRect(z.offsetLeft,z.offsetTop,z.offsetWidth,z.offsetHeight,20,1.1);
+  if(t.z<.5){t.z=.5;t.x=24-z.offsetLeft*t.z;t.y=24-z.offsetTop*t.z}
+  flyTo(t,instant);
+}
+function focusPort(d,p){const el=pel(d,p);if(!el)return;const c=pc(el),cv=$('#cv'),z=Math.max(cam.z,1);flyTo({z,x:cv.clientWidth/2-c.x*z,y:cv.clientHeight/2-c.y*z})}
+function zoomAt(nz,mx,my){nz=clamp(nz,.08,2.4);cam.x=mx-(mx-cam.x)*nz/cam.z;cam.y=my-(my-cam.y)*nz/cam.z;cam.z=nz;applyCam()}
+
+/* ---------- render ---------- */
+function render(refocus){lagCache=null;
+  const want=ui.view==='all'?'#all':'#area-'+ui.view;
+  if(location.hash!==want)history.replaceState(null,'',want);
+  renderBar();
+  $('#inner').innerHTML=world();$('#inner').classList.toggle('v',!!S.areasV);
+  applyCam();
+  requestAnimationFrame(()=>{if(fixPos())return;layoutRacks();sizeSvg();drawCables();paint();if(refocus)focusArea(ui.view,refocus==='instant')});
+  renderLink();renderSide();
+}
+function chips(){return `<div class="chips" role="group" aria-label="區域"><button type="button" data-view="all" aria-pressed="${ui.view==='all'}">全部</button>${S.areas.map(a=>`<button type="button" data-view="${a.id}" aria-pressed="${ui.view===a.id}">${esc(a.name)}</button>`).join('')}<button type="button" class="addc" data-act="newarea">＋ 新增區域</button></div>`}
+function renderBar(){
+  $('#bar').innerHTML=`${chips()}
+  <div class="tools"><label class="tg"><input type="checkbox" id="cbl"${ui.cables?' checked':''}>顯示線路</label>
+  <button class="btn" type="button" data-act="arealay" aria-pressed="${S.areasV?'true':'false'}">${S.areasV?'區域：上下排':'區域：左右排'}</button>
+  <div class="zm" role="group" aria-label="縮放"><button type="button" data-z="-1" aria-label="縮小">−</button><button type="button" data-z="0">符合畫面</button><button type="button" data-z="1" aria-label="放大">＋</button></div>
+  <button class="btn" type="button" data-act="undo"${undo.length?'':' disabled'}>復原</button></div>
+  <div class="vk">VLAN：${VLS().list.slice().sort((a,b)=>a.id-b.id).map(e=>`<button type="button" class="vi" data-vl="${e.id}" title="點一下只看 VLAN ${e.id}，長按改名稱或顏色"><i style="background:${e.c}"></i>${e.id} ${esc(e.n)}</button>`).join('')}<button type="button" class="vi" data-vl="trunk" title="點一下只看 Trunk，長按改顏色"><i style="background:${VLS().trunk}"></i>Trunk</button><button type="button" class="vi" data-vl="other" title="點一下只看其他，長按改顏色"><i style="background:${VLS().other}"></i>其他</button><button type="button" class="vadd" data-vl="new">＋ VLAN</button></div><div class="vk">跨區域連線：<button type="button" class="vi" data-vl="cxr" data-flt="cxr" title="點一下只看跨區域 RJ45，長按改顏色"><i class="vx" style="border-top-color:${VLS().cxr}" aria-hidden="true"></i>RJ45</button><button type="button" class="vi" data-vl="cxf" data-flt="cxf" title="點一下只看跨區域光纖，長按改顏色"><i class="vx" style="border-top-color:${VLS().cxf}" aria-hidden="true"></i>光纖</button></div><div class="vk lgrow">Port Trunk：${lagLegend()}</div>`;
+  fltMark();
+  $('#vlans').innerHTML=VLS().list.slice().sort((a,b)=>a.id-b.id).map(e=>`<option value="${e.id} ${esc(e.n)}">`).join('')+'<option value="Trunk 全部">';
+}
+function markCur(){
+  document.querySelectorAll('.zone').forEach(z=>z.classList.toggle('cur',z.dataset.area===ui.view));
+  document.querySelectorAll('#bar [data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===ui.view));
+  const want=ui.view==='all'?'#all':'#area-'+ui.view;if(location.hash!==want)history.replaceState(null,'',want);
+}
+/* ---------- Ctrl multi-select -> Trunk ---------- */
+function nextTrk(d){const dev=dv(d),pre=dev.kind==='srv'||dev.kind==='nas'||dev.kind==='ws'?'bond':'Trk';let n=dev.kind==='srv'||dev.kind==='nas'||dev.kind==='ws'?0:1;const used=new Set(S.P[d].map(r=>r.lag).filter(Boolean));while(used.has(pre+n))n++;return pre+n}
+let lpT=0,lpC=0;const LP=500;
+function multiToggle(d,p){
+  if(ui.link){ui.link=null;renderLink()}
+  let m=ui.multi;
+  if(m&&m.d!==d){toast(`Trunk 要在同一台設備上，已改成從 ${dv(d).label} 重新選`,false);m=null}
+  if(!m){m={d,ps:new Set()};ui.mname=null;const s=ui.sel;if(s&&(s.k==='port'||s.k==='cab')&&s.d===d&&s.p!==p)m.ps.add(s.p)}
+  if(m.ps.has(p))m.ps.delete(p);else m.ps.add(p);
+  ui.multi=m.ps.size?m:null;
+  if(ui.multi&&(ui.sel&&(ui.sel.k==='port'||ui.sel.k==='cab'))){ui.sel=null;renderSide()}
+  renderMulti();paint();
+}
+function renderMulti(){
+  const b=$('#mbar');if(!b)return;const m=ui.multi;
+  if(!m||!dv(m.d)){ui.multi=null;b.hidden=true;b.innerHTML='';return}
+  const dev=dv(m.d),ps=[...m.ps].sort((a,b)=>a-b),labs=[...new Set(ps.map(p=>rec(m.d,p).lag).filter(Boolean))];
+  const nm=ui.mname!=null&&ui.mkey===m.d?ui.mname:(labs.length===1?labs[0]:nextTrk(m.d));
+  b.innerHTML=`<span>${ps.length<2?`<b>${esc(dev.label)}</b> 已選 ${pn(dev,ps[0])}，${ui.mTouch?'再長按':'按住 Ctrl 再點'}其他 port 加選`:`要把 <b>${esc(dev.label)}</b> 的 ${ps.map(p=>pn(dev,p)).join('、')} 組成 Trunk 嗎？`}</span>
+  <label>Trunk 名稱<input id="m-name" value="${esc(nm)}" autocomplete="off"></label>
+  <button class="btn pri" type="button" data-act="mbind"${ps.length<2?' disabled title="至少選 2 個 port"':''}>組成 Trunk</button>
+  ${labs.length?'<button class="btn" type="button" data-act="munbind">解除 Trunk</button>':''}
+  <button class="btn" type="button" data-act="mcancel">取消</button>
+  <span class="mut" style="font-size:14px;width:100%">${ui.mTouch?'長按 port 可以加選或取消':'按住 Ctrl（Mac 是 ⌘）點 port 可以加選或取消'}${ps.length<2?'':'；名稱可以改，例如 Trk3、Po2、bond0'}</span>`;
+  b.hidden=false;
+}
+$('#mbar').addEventListener('input',e=>{if(e.target.id==='m-name'&&ui.multi){ui.mname=e.target.value;ui.mkey=ui.multi.d}});
+$('#mbar').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='m-name'){e.preventDefault();const b=$('#mbar [data-act=mbind]');if(b&&!b.disabled)b.click()}if(e.key==='Escape'){e.stopPropagation();ui.multi=null;ui.mname=null;renderMulti();paint()}});
+$('#mbar').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!ui.multi)return;const m=ui.multi,d=m.d,ps=[...m.ps].sort((a,b)=>a-b),dev=dv(d);
+  if(b.dataset.act==='mcancel'){ui.multi=null;ui.mname=null;renderMulti();paint();return}
+  if(b.dataset.act==='mbind'){const nm=$('#m-name').value.trim();if(!nm){toast('請填 Trunk 名稱',false);$('#m-name').focus();return}
+    const others=S.P[d].map((r,i)=>r.lag===nm&&!m.ps.has(i+1)?i+1:0).filter(Boolean);
+    ui.multi=null;ui.mname=null;renderMulti();
+    mut(()=>{ps.forEach(p=>{rec(d,p).lag=nm});ui.sel={k:'port',d,p:ps[0]};const all=ps.concat(others).sort((a,b)=>a-b);return `已把 ${dev.label} 的 ${all.map(p=>pn(dev,p)).join('、')} 組成 Trunk ${nm}（${all.length} 條）`});return}
+  if(b.dataset.act==='munbind'){ui.multi=null;ui.mname=null;renderMulti();
+    mut(()=>{ps.forEach(p=>{rec(d,p).lag=''});return `已解除 ${dev.label} 的 ${ps.map(p=>pn(dev,p)).join('、')} 的 Trunk`});return}
+});
+function renderLink(){
+  const b=$('#linkbar');
+  if(!ui.link){b.hidden=true;return}
+  const d=dv(ui.link.d);
+  b.innerHTML=`<span>正在幫 <b>${esc(d.label)} ${pn(d,ui.link.p)}</b> 接線：請點要接過去的 port，可以是別的區域</span><button class="btn" type="button" data-act="cancellink">取消</button>`;
+  b.hidden=false;
+}
+function areaStats(id){
+  const devs=S.devs.filter(d=>areaOf(d)===id),sw=devs.filter(d=>d.kind==='sw').flatMap(d=>S.P[d.id]);
+  return {racks:S.racks.filter(r=>r.area===id).length,used:usedN(sw),tot:sw.length,bad:devs.flatMap(d=>S.P[d.id]).filter(r=>r.st==='bad').length};
+}
+/* racks sit in a grid per area (r.gc column, r.gr row); dragging drops a rack into a cell */
+function gridNorm(area){const rs=S.racks.filter(r=>r.area===area);
+  const cs=[...new Set(rs.map(r=>r.gc))].sort((a,b)=>a-b),gs=[...new Set(rs.map(r=>r.gr))].sort((a,b)=>a-b);
+  rs.forEach(r=>{r.gc=cs.indexOf(r.gc);r.gr=gs.indexOf(r.gr)})}
+function gridFix(){
+  S.areas.forEach(a=>{const rs=S.racks.filter(r=>r.area===a.id);if(!rs.some(r=>r.gc==null||r.gr==null))return;
+    const have=rs.filter(r=>r.gc!=null&&r.gr!=null),need=rs.filter(r=>r.gc==null||r.gr==null);
+    if(!have.length&&need.some(r=>r.x!=null)){/* old free positions: rows by y, columns by x */
+      const pos=need.filter(r=>r.x!=null).sort((p,q)=>p.y-q.y||p.x-q.x);let row=-1,ry=-1e9;const rows=[];
+      pos.forEach(r=>{if(r.y>ry+250){row++;ry=r.y;rows[row]=[]}rows[row].push(r)});
+      rows.forEach((L,i)=>L.sort((p,q)=>p.x-q.x).forEach((r,j)=>{r.gr=i;r.gc=j}));
+    }
+    const used=new Set(rs.filter(r=>r.gc!=null&&r.gr!=null).map(r=>r.gr+':'+r.gc));
+    rs.filter(r=>r.gc==null||r.gr==null).forEach(r=>{let c=0;while(used.has('0:'+c))c++;r.gr=0;r.gc=c;used.add('0:'+c)});
+    gridNorm(a.id);
+  });
+}
+function world(){
+  gridFix();
+  return S.areas.map(a=>{
+    const s=areaStats(a.id),racks=S.racks.filter(r=>r.area===a.id);
+    const mc=racks.reduce((m,r)=>Math.max(m,r.gc),-1),mr=racks.reduce((m,r)=>Math.max(m,r.gr),-1),occ=new Set(racks.map(r=>r.gr+':'+r.gc));
+    let cells='';for(let y=0;y<=mr+1;y++)for(let x=0;x<=mc+1;x++)if(!occ.has(y+':'+x))cells+=`<div class="gcell" data-gc="${x}" data-gr="${y}" data-ga="${a.id}" style="grid-column:${x+1};grid-row:${y+1}"></div>`;
+    return `<section class="zone${ui.view===a.id?' cur':''}" data-area="${a.id}">
+      <header class="zh"><h2>${esc(a.name)}</h2><span>${s.racks} 座機櫃 · Switch port ${s.used}/${s.tot} 使用中${s.bad?` · <em>${s.bad} 故障</em>`:''}</span><button type="button" class="zo" data-zone="${a.id}">區域設定</button></header>
+      <div class="racks" data-racks="${a.id}">${racks.map(r=>rackHTML(r)).join('')}${cells}<button type="button" class="gk" data-newrack="${a.id}" style="grid-column:${mc+2};grid-row:1">＋ 新增機櫃</button></div>
+    </section>`}).join('')+`<button type="button" class="gz" data-act="newarea">＋ 新增區域</button><svg id="cab"></svg><div id="cm" role="dialog" aria-labelledby="cm-h" hidden></div><div id="cmxs"></div><div id="dropbox" hidden></div><div id="dropbox2" hidden></div>`;
+}
+function rackHTML(r){
+  const all=S.devs.filter(d=>d.rack===r.id),devs=all.filter(d=>!d.shelf),F={},B={};devs.forEach(d=>{const m=FB(d)==='b'?B:F;for(let k=d.u-H(d)+1;k<=d.u;k++)m[k]=d});
+  const er=(k,lay)=>lay!=='s'?`<div class="row eu de" data-rw="${r.id}:${k}:${k}:${lay}"><span class="ul">${lay==='b'?'背面':'正面'} U${k}</span><div class="slot${lay==='b'?' back':''}" data-slot="${r.id}:${k}"></div></div>`:`<div class="row eu" data-rw="${r.id}:${k}:${k}:${lay}"><button type="button" class="ul uadd${lay==='b'?' ub':''}" data-add="${r.id}:${k}${lay==='b'?':b':''}" aria-label="在 ${esc(r.name)} 的 U${k}${lay==='b'?' 背面':''} 加設備" title="在 U${k}${lay==='b'?' 背面':''} 加設備">${lay==='b'?'加背面':lay==='f'?'加正面':'U'+k}</button><div class="slot${lay==='b'?' back':''}" data-slot="${r.id}:${k}"></div></div>`;
+  const span=(m,k)=>{const d=m[k];return d?d.u-H(d)+1:k};
+  let rows='',u=r.u;
+  while(u>=1){
+    let lo=u,ch=true;
+    while(ch){ch=false;for(let k=u;k>=lo;k--){const a=Math.min(span(F,k),span(B,k));if(a<lo){lo=a;ch=true}}}
+    let hasB=false,hasF=false;for(let k=u;k>=lo;k--){if(B[k])hasB=true;if(F[k])hasF=true}
+    if(hasB&&!hasF){let k=u;while(k>=lo){if(B[k]){rows+=devHTML(B[k],'b');k=B[k].u-H(B[k])}else{rows+=er(k,'s');k--}}u=lo-1;continue}
+    if(!hasB){if(F[u])rows+=devHTML(F[u],'s');else rows+=er(u,'s');u=lo-1;continue}
+    const lay=(m,f)=>{let o='',k=u;while(k>=lo){if(m[k]){o+=devHTML(m[k],f,`${f==='b'?'背面':'正面'} ${uRange(m[k])}`);k=m[k].u-H(m[k])}else{o+=er(k,f);k--}}return o};
+    rows+=`<div class="dual"><div class="lay lf">${lay(F,'f')}</div><div class="lay lb">${lay(B,'b')}</div></div>`;
+    u=lo-1;
+  }
+  const hu=!ui.showU[r.id],emp=devs.length?'':'<div class="emp">這座機櫃還沒放設備</div>';
+  return `<div class="rk${hu?' hu':''}" data-r="${r.id}" style="grid-column:${r.gc+1};grid-row:${r.gr+1}"><div class="rh"><button type="button" class="rkg" data-rkg="${r.id}" aria-label="拖動機櫃 ${esc(r.name)}" title="按住拖動整座機櫃"><i aria-hidden="true">✥</i>拖曳</button><b>${esc(r.name)}</b><small>共 ${r.u}U · 已用 ${devs.filter(d=>FB(d)==='f').reduce((a,d)=>a+H(d),0)}U · 剩 ${r.u-devs.filter(d=>FB(d)==='f').reduce((a,d)=>a+H(d),0)}U · ${all.filter(d=>d.kind!=='shelf').length} 台</small><button type="button" class="su" data-showu="${r.id}" aria-pressed="${!hu}" aria-label="${hu?'顯示':'隱藏'} ${esc(r.name)} 未使用的 U">${hu?'顯示未使用 U':'隱藏未使用 U'}</button><button type="button" data-rack="${r.id}">編輯機櫃</button></div><div class="rf">${rows}${emp}</div></div>`;
+}
+function portsHTML(d,rows){return `<div class="ports${rows===1?' r1':''}">${S.P[d.id].map((r,i)=>{const p=i+1;return `<button type="button" class="port s-${r.st}${r.lag?' lg':''}"${r.lag?` style="${lagSty(d.id,r.lag)}" title="Trunk ${esc(r.lag)}"`:''} data-d="${d.id}" data-p="${p}" aria-label="${esc(d.label)} ${pn(d,p)}，${esc(desc(r))}"><i></i>${p}</button>`}).join('')}</div>`}
+function deskHTML(d){
+  const [bg,fg]=look(d),kd=kdOf(d.kind),sel=ui.sel&&ui.sel.k==='dev'&&ui.sel.id===d.id;
+  return `<div data-dv="${d.id}" class="dv dt k-${d.kind}${sel?' sel':''}" style="background:${bg};color:${fg};--kc:${kd[1]}"><button type="button" class="dl" data-dev="${d.id}"><b>${esc(d.label)}</b><small><span class="kb">${kd[0]}</span>${esc(d.brand)} ${esc(d.model)}</small></button>${portsHTML(d,d.ports>6?2:1)}</div>`;
+}
+function shelfHTML(d,lay,rg){
+  const kd=KD0.shelf,sel=ui.sel&&ui.sel.k==='dev'&&ui.sel.id===d.id;
+  return `<div class="row" data-rw="${d.rack}:${d.u}:${d.u-H(d)+1}:${lay||'s'}"><button type="button" class="ul uloc" data-loc="${d.id}" title="定位到這個層板">${rg||uRange(d)}</button><div data-dv="${d.id}" class="dv k-shelf${FB(d)==='b'?' back':''}${sel?' sel':''}" style="--h:${H(d)};--kc:${kd[1]}"><button type="button" class="dl" data-dev="${d.id}" aria-label="${esc(shN(d))}，點這裡改設定"><small><span class="kb">層板 · ${H(d)}U${BK(d)}</span></small></button><div class="shf" data-shelf="${d.id}">${kids(d.id).map(deskHTML).join('')}<button type="button" class="shadd" data-shelfadd="${d.id}">＋ 放設備</button></div></div></div>`;
+}
+function devHTML(d,lay,rg){
+  if(d.kind==='shelf')return shelfHTML(d,lay,rg);
+  const [bg,fg]=look(d),rows=d.kind==='pp'||d.ports<=8?1:2;
+  const ports=S.P[d.id].map((r,i)=>{const p=i+1;return `<button type="button" class="port s-${r.st}${r.lag?' lg':''}"${r.lag?` style="${lagSty(d.id,r.lag)}" title="Trunk ${esc(r.lag)}"`:''} data-d="${d.id}" data-p="${p}" aria-label="${esc(d.label)} ${pn(d,p)}，${esc(desc(r))}"><i></i>${p}</button>`}).join('');
+  const sel=ui.sel&&ui.sel.k==='dev'&&ui.sel.id===d.id;
+  const kd=kdOf(d.kind);
+  return `<div class="row" data-rw="${d.rack}:${d.u}:${d.u-H(d)+1}:${lay||'s'}"><button type="button" class="ul uloc" data-loc="${d.id}" title="定位到 ${esc(dL(d))}">${rg||uRange(d)}</button><div data-dv="${d.id}" class="dv k-${d.kind}${d.kind==='pp'?' pp':''}${FB(d)==='b'?' back':''}${sel?' sel':''}" style="background:${bg};color:${fg};--h:${H(d)};--kc:${kd[1]}"><button type="button" class="dl" data-dev="${d.id}"><b>${esc(dL(d))}</b><small><span class="kb">${kd[0]}${H(d)>1?' · '+H(d)+'U':''}</span>${esc(d.brand)} ${esc(d.model)}</small></button><div class="ports${rows===1?' r1':''}">${ports}</div></div></div>`;
+}
+function fixPos(){return false}
+function layoutRacks(){}
+function sizeSvg(){const i=$('#inner'),svg=$('#cab');if(svg){svg.setAttribute('width',i.offsetWidth);svg.setAttribute('height',i.offsetHeight)}}
+function pc(el){const r=el.getBoundingClientRect(),b=$('#inner').getBoundingClientRect();return{x:(r.left+r.width/2-b.left)/cam.z,y:(r.top+r.height/2-b.top)/cam.z}}
+const pel=(d,p)=>document.querySelector(`.port[data-d="${d}"][data-p="${p}"]`);
+function curve(a,b,cross){
+  if(cross){const up=160+Math.abs(b.x-a.x)*.06;return `M${a.x} ${a.y}C${a.x} ${a.y-up} ${b.x} ${b.y-up} ${b.x} ${b.y}`}
+  const dr=34+Math.abs(b.x-a.x)*.1+Math.abs(b.y-a.y)*.25;return `M${a.x} ${a.y}C${a.x} ${a.y+dr} ${b.x} ${b.y+dr} ${b.x} ${b.y}`;
+}
+/* ---------- legend filter: tap to show only what uses it, tap again to clear, long-press to edit ---------- */
+let vlLpDone=false,vlLpT=0;
+function fltKeys(){if(!Array.isArray(ui.flt))ui.flt=ui.flt?[ui.flt]:[];return ui.flt}
+function setFlt(k){const f=fltKeys(),on=!f.includes(k);ui.flt=on?[...f,k]:f.filter(x=>x!==k);fltMark();applyFlt();const n=ui.flt.length;toast(!n?'已取消過濾':on?`加上${fltName(k)}，目前看 ${n} 個圖例，再點一下取消`:`拿掉${fltName(k)}，目前看 ${n} 個圖例`,false)}
+function fltName(k){if(k==='trunk')return' Trunk';if(k==='other')return'其他 VLAN';if(k==='cxr')return'跨區域 RJ45 連線';if(k==='cxf')return'跨區域光纖連線';if(k==='lag')return'綁成 Trunk 的孔';if(k.startsWith('lg:')){const b=lagBundles().find(x=>'lg:'+x.i===k);return ' Trunk '+(b?[...new Set(b.ks.map(x=>x[1]))].join(' ↔ '):'')}const e=VLS().list.find(x=>String(x.id)===k);return ` VLAN ${k}${e?' '+e.n:''}`}
+function fltMark(){document.querySelectorAll('.vk .vi').forEach(b=>{const k=b.dataset.flt||b.dataset.vl,on=fltKeys().includes(k);b.classList.toggle('act',on);b.setAttribute('aria-pressed',on)})}
+function vlHas(v,k){v=String(v||'');const V=VLS(),tr=/trunk/i.test(v);
+  if(k==='trunk')return tr;
+  if(k==='other'){if(tr)return false;const n=parseInt(v,10);return !V.list.some(e=>e.id===n)}
+  const id=+k;if(/全部/.test(v))return true;const ids=(v.match(/\d+/g)||[]).map(Number);return tr?ids.includes(id):ids[0]===id}
+function portHit(d,p,k){const r=rec(d,p);if(!r)return false;
+  if(k==='lag')return !!r.lag;
+  if(k.startsWith('lg:')){if(!r.lag)return false;if(!lagCache)lagCache=lagGroups();return 'lg:'+lagCache[d+'\u0001'+r.lag]===k}
+  if(k==='cxr'||k==='cxf')return !!(r.peer&&areaOf(dv(d))!==areaOf(dv(r.peer.d)))&&isFib(r.ct)===(k==='cxf');
+  if(!r.vlan&&k==='other')return r.st!=='empty'||!!r.peer;
+  return !!r.vlan&&vlHas(r.vlan,k)}
+function applyFlt(){
+  const ks=fltKeys(),svg=$('#cab'),any=ks.length>0;
+  document.querySelectorAll('.port').forEach(el=>el.classList.toggle('dim',any&&!ks.some(k=>portHit(el.dataset.d,+el.dataset.p,k))));
+  if(svg)svg.querySelectorAll('path[data-a]').forEach(pa=>{let hit=true;if(any){const [d,p]=pa.dataset.a.split(':'),[d2,p2]=pa.dataset.b.split(':');hit=ks.some(k=>(k==='lag'||k.startsWith('lg:'))?portHit(d,+p,k)||portHit(d2,+p2,k):portHit(d,+p,k))}pa.classList.toggle('dim',!hit)});
+}
+function drawCables(){
+  const svg=$('#cab');if(!svg)return;
+  let out='',hits='';
+  if(ui.cables)for(const el of document.querySelectorAll('.port.s-up,.port.s-bad')){
+    const d=el.dataset.d,p=+el.dataset.p,r=rec(d,p);if(!r||!r.peer)continue;
+    const k=d+':'+p,k2=r.peer.d+':'+r.peer.p;if(k>k2)continue;
+    const e2=pel(r.peer.d,r.peer.p);if(!e2)continue;
+    const cross=areaOf(dv(d))!==areaOf(dv(r.peer.d));
+    const dd=curve(pc(el),pc(e2),cross);
+    out+=`<path class="${cross?'cx':''}" d="${dd}" stroke="${cross?cxCol(r):vcol(r.vlan)}" data-a="${k}" data-b="${k2}"/>`;
+    hits+=`<path class="hit" d="${dd}" data-h="${k}"/>`;
+  }
+  svg.innerHTML=out+hits+'<path id="tmp" d=""/>';
+  applyFlt();
+}
+function paint(){
+  document.querySelectorAll('.port.hot,.port.sel,.port.peer').forEach(e=>e.classList.remove('hot','sel','peer'));
+  document.querySelectorAll('.dv.sel').forEach(e=>e.classList.remove('sel'));
+  if(ui.sel&&ui.sel.k==='dev'){const b=document.querySelector(`[data-dev="${ui.sel.id}"]`);if(b)b.parentElement.classList.add('sel')}
+  document.querySelectorAll('.pin').forEach(b=>b.remove());document.querySelectorAll('.dv.haspin').forEach(e=>e.classList.remove('haspin'));document.querySelectorAll('.dv.unpin').forEach(e=>e.classList.remove('unpin'));
+  if(ui.unpin&&!dv(ui.unpin))ui.unpin=null;
+  [...new Set([ui.sel&&ui.sel.k==='dev'?ui.sel.id:null,ui.unpin].filter(Boolean))].forEach(id=>{
+    const el=document.querySelector(`.dv[data-dv="${id}"]`);if(!el)return;const un=ui.unpin===id;
+    if(un)el.classList.add('unpin');el.classList.add('haspin');
+    el.insertAdjacentHTML('beforeend',`<button type="button" class="pin${un?' off':''}" data-pin="${id}" aria-pressed="${!un}" aria-label="${un?'已解開，可以拖動這台設備，點一下固定':'固定中，點一下解開'}" title="${un?'已解開，可以拖動；點一下固定':'固定中，點一下解開'}">${un?'🔓':'📌'}</button>`);
+  });
+  const svg=$('#cab');if(!svg)return;
+  svg.querySelectorAll('path.on').forEach(p=>p.classList.remove('on'));
+  const s=ui.sel&&(ui.sel.k==='port'||ui.sel.k==='cab')?ui.sel:null,f=[s,ui.hover,...(ui.xc||[])].filter(Boolean);
+  let any=false;
+  f.forEach((x,i)=>{
+    const el=pel(x.d,x.p);if(el)el.classList.add(i===0&&s?'sel':'hot');
+    const r=rec(x.d,x.p);if(r&&r.peer){const e2=pel(r.peer.d,r.peer.p);if(e2)e2.classList.add('peer')}
+    const k=x.d+':'+x.p;svg.querySelectorAll(`path[data-a="${k}"],path[data-b="${k}"]`).forEach(p=>{p.classList.add('on');any=true});
+  });
+  svg.classList.toggle('focus',any);
+  svg.querySelectorAll('path[data-a]').forEach(p=>{if(p.style.stroke)p.style.stroke=''});
+  const mc=ui.xc&&ui.xc.length,mainS=cabSel(),mainOn=mainS&&ui.cmOff!==mainS.d+':'+mainS.p;
+  if(mc){[mainOn?mainS:null,...ui.xc].forEach((x,i)=>{if(!x)return;const k=x.d+':'+x.p;svg.querySelectorAll(`path[data-a="${k}"],path[data-b="${k}"]`).forEach(p=>p.style.stroke=XCOL[i%XCOL.length])})}
+  const cmEl=$('#cm');if(cmEl&&mainS){const r0=rec(mainS.d,mainS.p);cmEl.style.setProperty('--vc',mc?XCOL[0]:vcol(r0&&r0.vlan))}
+  svg.querySelectorAll('text').forEach(t=>t.remove());
+  document.querySelectorAll('.port.lagm').forEach(e=>e.classList.remove('lagm'));
+  document.querySelectorAll('.port.msel').forEach(e=>e.classList.remove('msel'));
+  if(ui.multi)ui.multi.ps.forEach(p=>{const el=pel(ui.multi.d,p);if(el)el.classList.add('msel')});
+  if(cabSel()){const r=rec(ui.sel.d,ui.sel.p);if(r&&r.peer)[[ui.sel.d,ui.sel.p],[r.peer.d,r.peer.p]].forEach(([d,p])=>lagMates(d,p).forEach(x=>{if(x!==p){const el=pel(d,x);if(el)el.classList.add('lagm')}}))}
+  if(cabSel()){const r=rec(ui.sel.d,ui.sel.p);if(r&&r.peer)[[ui.sel.d,ui.sel.p,'A'],[r.peer.d,r.peer.p,'B']].forEach(([d,p,t])=>{
+    const el=pel(d,p);if(!el)return;const c=pc(el),x=document.createElementNS('http://www.w3.org/2000/svg','text');
+    x.setAttribute('x',c.x+26);x.setAttribute('y',c.y-30);x.textContent=`${t} 端 · ${dv(d).label} ${pn(dv(d),p)}`;svg.appendChild(x)})}
+}
+
+/* ---------- side panel ---------- */
+const OVERVIEW=new Set(['all','area']);
+function renderSide(){
+  const s=ui.sel,el=$('#side');let kind='area';
+  if(s&&s.k==='cab'&&ui.cmEdit&&rec(s.d,s.p)&&rec(s.d,s.p).peer)kind='cab';
+  else if(s&&s.k==='port'&&rec(s.d,s.p))kind='port';
+  else if(s&&(s.k==='dev'&&dv(s.id)||s.k==='newdev'&&rk(s.r)))kind='dev';
+  else if(s&&(s.k==='rack'&&rk(s.id)||s.k==='newrack'&&ar(s.area)))kind='rack';
+  else if(s&&s.k==='newarea')kind='newarea';
+  const key=kind+':'+JSON.stringify(s&&!OVERVIEW.has(kind)?s:null);
+  if(!OVERVIEW.has(kind)&&key!==ui.sideKey)ui.sideHide=false;ui.sideKey=key;
+  el.hidden=!!ui.sideHide;$('#sideopen').hidden=!ui.sideHide;
+  if(s&&s.k==='cab'&&ui.cmEdit&&rec(s.d,s.p)&&rec(s.d,s.p).peer)el.innerHTML=sideCable(s.d,s.p);
+  else if(s&&s.k==='port'&&rec(s.d,s.p))el.innerHTML=sidePort(s.d,s.p);
+  else if(s&&(s.k==='dev'&&dv(s.id)||s.k==='newdev'&&rk(s.r)))el.innerHTML=sideDev();
+  else if(s&&(s.k==='rack'&&rk(s.id)||s.k==='newrack'&&ar(s.area)))el.innerHTML=sideRack();
+  else if(s&&s.k==='newarea')el.innerHTML=sideNewArea();
+  else el.innerHTML=ui.view==='all'||!ar(ui.view)?sideAll():sideArea();
+  el.insertAdjacentHTML('afterbegin','<div class="sidehd"><button type="button" data-act="sidehide" title="收起面板，讓地圖更大">收起 ›</button></div>');
+  renderCM();
+}
+function faultList(devs){
+  const f=[];devs.forEach(d=>S.P[d.id].forEach((r,i)=>{if(r.st==='bad')f.push({d,p:i+1,r})}));
+  return f.length?`<div><h3 style="font-size:18px">故障中的 port</h3><ul class="ll">${f.map(x=>`<li><button type="button" data-go="${x.d.id}:${x.p}"><b>${esc(x.d.label)} ${pn(x.d,x.p)}</b><small>${esc(x.r.note||x.r.loc||'沒有備註')}</small></button></li>`).join('')}</ul></div>`:'<p class="mut" style="margin:0">目前沒有故障的 port。</p>';
+}
+function sideAll(){
+  const sw=S.devs.filter(d=>d.kind==='sw').flatMap(d=>S.P[d.id]);
+  return `<h2>全部區域</h2>
+  <div class="stats"><div><b>${S.areas.length}</b><span>區域</span></div><div><b>${S.racks.length}</b><span>機櫃</span></div><div><b>${usedN(sw)}<small>/${sw.length}</small></b><span>Switch port 使用中</span></div></div>
+  <ul class="ll">${S.areas.map(a=>{const s=areaStats(a.id),pct=s.tot?Math.round(s.used/s.tot*100):0;return `<li><button type="button" data-view="${a.id}"><b>${esc(a.name)}</b><span class="ub"><i style="width:${pct}%"></i></span><small>${s.racks} 座機櫃 · ${s.used}/${s.tot} 使用中（${pct}%）${s.bad?` · ${s.bad} 故障`:''}</small></button></li>`}).join('')}</ul>
+  ${faultList(S.devs)}`;
+}
+function sideArea(){
+  const a=ar(ui.view),s=areaStats(a.id),devs=S.devs.filter(d=>areaOf(d)===a.id);
+  return `<h2>${esc(a.name)}</h2>
+  <div class="stats"><div><b>${s.racks}</b><span>機櫃</span></div><div><b>${s.used}<small>/${s.tot}</small></b><span>Switch port 使用中</span></div><div><b>${s.bad}</b><span>故障</span></div></div>
+  ${faultList(devs)}
+  <form class="fg" id="farea"><label class="full">區域名稱<input id="ar-name" value="${esc(a.name)}"></label><div class="acts full"><button class="btn" type="submit">改名</button><button class="btn dng" type="button" data-act="delarea">${ui.del==='area:'+a.id?'再按一次確認刪除':'刪除區域'}</button></div><span class="msg full" id="smsg" role="status"></span></form>
+  `;
+}
+function sideNewArea(){
+  return `<h2>新增區域</h2><p class="mut" style="margin:0">例如某層樓的機房、弱電室或分公司。新增後會出現在大畫面最右邊。</p>
+  <form class="fg" id="fna"><label class="full">區域名稱<input id="na" placeholder="例如 1F 機房"></label><div class="acts full"><button class="btn pri" type="submit">新增區域</button><button class="btn" type="button" data-act="close">取消</button></div><span class="msg full" id="smsg" role="status"></span></form>`;
+}
+function endInfo(d,p,tag){
+  const dev=dv(d),r=rec(d,p),rack=rk(dev.rack);
+  return `<div class="end"><small><span class="tag">${tag}</span>${esc(ar(rack.area).name)} · 機櫃 ${esc(rack.name)} · U${dev.u}</small><b>${esc(dev.label)} · ${pn(dev,p)}</b><small>${esc(dev.brand)} ${esc(dev.model)}</small>${r.loc?`<small>位置：${esc(r.loc)}</small>`:''}${r.note?`<small>port 備註：${esc(r.note)}</small>`:''}</div>`;
+}
+const CT=['','RJ45 CAT5e','RJ45 CAT6','RJ45 CAT6A','光纖 多模','光纖 單模','DAC 直連銅纜','其他'];
+function vinfo(v){
+  v=String(v||'').trim();if(!v)return '未設定';
+  const n=v.match(/\d+/g)||[],tr=/trunk/i.test(v);
+  if(/全部/.test(v))return 'Trunk（tagged）：全部 VLAN';
+  if(tr)return `Trunk（tagged）共 ${n.length} 個：${n.map(x=>`<span class="vb" style="background:${vcol(x)};width:10px"></span>${x}`).join('、')}`;
+  return `Access（untagged）：VLAN ${esc(v)}`;
+}
+const LAGH=[195,300,45,265,85,330,20,165];
+let lagCache=null;
+function lagGroups(){/* both ends of one bundle share a colour; every bundle gets its own */
+  const par={},f=k=>{while(par[k]!==k){par[k]=par[par[k]];k=par[k]}return k},add=k=>{if(!(k in par))par[k]=k};
+  for(const d in S.P)S.P[d].forEach(r=>{if(!r.lag)return;const k=d+'\u0001'+r.lag;add(k);if(r.peer){const o=rec(r.peer.d,r.peer.p);if(o&&o.lag){const k2=r.peer.d+'\u0001'+o.lag;add(k2);par[f(k)]=f(k2)}}});
+  const idx={},out={};let n=0;Object.keys(par).sort().forEach(k=>{const root=f(k);if(!(root in idx))idx[root]=n++;out[k]=idx[root]});return out}
+function lagBundles(){if(!lagCache)lagCache=lagGroups();const g={};for(const k in lagCache){const i=lagCache[k];(g[i]=g[i]||[]).push(k.split('\u0001'))}const di=id=>{const n=S.devs.findIndex(x=>x.id===id);return n<0?1e9:n};for(const i in g)g[i].sort((a,b)=>di(a[0])-di(b[0])||a[1].localeCompare(b[1]));return Object.keys(g).map(Number).sort((a,b)=>a-b).map(i=>({i,ks:g[i]}))}
+function lagHue(i){return (LAGH[i%LAGH.length]+Math.floor(i/LAGH.length)*23)%360}
+function lagLegend(){const b=lagBundles();if(!b.length)return '<span class="vnone">還沒有綁 Trunk 的孔</span>';
+  return b.map(({i,ks})=>{const nm=[...new Set(ks.map(k=>k[1]))].join(' ↔ '),tt=ks.map(k=>`${dv(k[0])?dv(k[0]).label:k[0]} ${k[1]}`).join(' ↔ ');
+    return `<button type="button" class="vi" data-flt="lg:${i}" title="點一下只看 ${esc(tt)}"><i class="lgs" style="background:hsl(${lagHue(i)},55%,30%)" aria-hidden="true"></i>${esc(nm)}</button>`}).join('')}
+function lagSty(d,lag){if(!lagCache)lagCache=lagGroups();const i=lagCache[d+'\u0001'+lag]||0,h=lagHue(i);return `--lgb:hsl(${h},55%,30%)`}
+function lagMates(d,p){const r=rec(d,p);if(!r||!r.lag)return [];return S.P[d].map((x,i)=>x.lag===r.lag?i+1:0).filter(Boolean)}
+function lagLine(d,p){const r=rec(d,p),m=lagMates(d,p),dev=dv(d);return r.lag?`${esc(r.lag)}：${m.map(x=>pn(dev,x)).join('、')}（${m.length} 條綁在一起）`:'沒有綁 Trunk'}
+const sp=(d,p)=>`${d.kind==='pp'?'孔':'P'}${p}`;
+function lagShort(d,p){const r=rec(d,p),dev=dv(d);return r.lag?`${esc(r.lag)}（${lagMates(d,p).map(x=>sp(dev,x)).join('、')}）`:'無'}
+function cableHTML(d,p,xi){
+  const r=rec(d,p),o=r.peer,A=dv(d),B=dv(o.d),ra=rk(A.rack),rb=rk(B.rack);
+  const n=(String(r.vlan).match(/\d+/g)||[]),tr=/trunk/i.test(r.vlan||'');
+  const vl=!r.vlan?'未設定':/全部/.test(r.vlan)?'Trunk 全部':tr?`Trunk ${n.join(', ')}`:esc(r.vlan);
+  const lag=r.lag||rec(o.d,o.p).lag;
+  const X=xi!=null,ed=!X&&ui.cmForm===d+':'+p,ro=rec(o.d,o.p);
+  if(X)return `<div class="cmh"><button class="cmg" type="button" data-xi="${xi}" aria-label="拖動小框（也可用方向鍵移動）" title="按住拖動">⠿</button><b>${esc(dL(A))} ${sp(A,p)} ↔ ${esc(dL(B))} ${sp(B,o.p)}</b><button class="cme" type="button" data-act="xpromote" data-xi="${xi}" title="在小框裡直接編輯">✎ 編輯</button><button class="cmx" type="button" data-act="xclose" data-xi="${xi}" aria-label="關閉這條線的資訊">✕</button></div>
+  <dl class="kv"><dt>機櫃</dt><dd>${esc(ra.name)} → ${esc(rb.name)}${ra.area!==rb.area?'（跨區）':''}</dd><dt>VLAN</dt><dd>${vl}</dd><dt>線材</dt><dd>${esc(r.ct||'未填')}</dd>${lag?`<dt>Trunk</dt><dd>${lagShort(d,p)} ↔ ${lagShort(o.d,o.p)}</dd>`:''}<dt>備註</dt><dd>${esc(r.cn||'未填')}</dd>${r.cl?`<dt>線標</dt><dd>${esc(r.cl)}</dd>`:''}</dl>
+  <div class="cml"><button type="button" data-act="xmore" data-xi="${xi}">更多（拔線）</button></div>`;
+  const head=`<div class="cmh"><button class="cmg" type="button" aria-label="拖動小框（也可用方向鍵移動）" title="按住拖動">⠿</button><b id="cm-h">${esc(dL(A))} ${sp(A,p)} ↔ ${esc(dL(B))} ${sp(B,o.p)}</b>${ed?'':'<button class="cme" type="button" data-act="cmform" title="在小框裡直接編輯">✎ 編輯</button>'}<button class="cmx" type="button" data-act="cmclose" aria-label="關閉">✕</button></div>`;
+  if(ed)return head+`<form class="cmf" id="cmf" autocomplete="off">
+    <label class="full">備註<input data-mf="cn" value="${esc(r.cn)}" placeholder="這條線的用途"></label>
+    <label class="full">VLAN<input data-mf="vlan" data-vls autocomplete="off" value="${esc(r.vlan)}" placeholder="例如 10，或 Trunk 10,20,30"></label>
+    <label>線材<select data-mf="ct">${CT.map(v=>`<option value="${v}"${(r.ct||'')===v?' selected':''}>${v||'未填'}</option>`).join('')}</select></label>
+    <label>狀態<select data-mf="st"><option value="up"${r.st!=='bad'?' selected':''}>使用中</option><option value="bad"${r.st==='bad'?' selected':''}>故障</option></select></label>
+    <label>A 端 Trunk<input data-mf="la" value="${esc(r.lag)}" placeholder="例如 Trk1"></label>
+    <label>B 端 Trunk<input data-mf="lb" value="${esc(ro.lag)}" placeholder="例如 Po1"></label>
+    <label class="full">線標<input data-mf="cl" value="${esc(r.cl)}" placeholder="線上貼的編號"></label>
+  </form>
+  <div class="cmb"><button type="button" data-act="cmcancel">取消</button><button type="button" class="sv" data-act="cmsave">儲存</button></div>`;
+  return head+`
+  <dl class="kv"><dt>機櫃</dt><dd>${esc(ra.name)} → ${esc(rb.name)}${ra.area!==rb.area?'（跨區）':''}</dd><dt>VLAN</dt><dd>${vl}</dd><dt>線材</dt><dd>${esc(r.ct||'未填')}</dd>${lag?`<dt>Trunk</dt><dd>${lagShort(d,p)} ↔ ${lagShort(o.d,o.p)}</dd>`:''}<dt>備註</dt><dd>${esc(r.cn||'未填')}</dd>${r.cl?`<dt>線標</dt><dd>${esc(r.cl)}</dd>`:''}</dl>
+  <div class="cml"><button type="button" data-act="cmedit">更多（拔線）</button></div>`;
+}
+function sideCable(d,p){
+  const r=rec(d,p),o=r.peer,A=dv(d),B=dv(o.d);
+  return `<div class="ph"><small>編輯線路</small><h2>${esc(dL(A))} ${sp(A,p)} ↔ ${esc(dL(B))} ${sp(B,o.p)}</h2></div>
+  <div class="ends">${endInfo(d,p,'A 端')}${endInfo(o.d,o.p,'B 端')}</div>
+  <form class="fg" id="fcab">
+    <label class="full">備註（這條線的用途）<input id="c-cn" data-c="cn" value="${esc(r.cn)}" placeholder="例如 3F 核心到 2F 弱電室主幹"></label>
+    <label class="full">VLAN<input id="c-vlan" data-c="vlan" data-vls autocomplete="off" value="${esc(r.vlan)}" placeholder="例如 10 辦公，或 Trunk 10,20,30"></label>
+    <label>線材<select id="c-ct" data-c="ct">${CT.map(v=>`<option value="${v}"${(r.ct||'')===v?' selected':''}>${v||'未填'}</option>`).join('')}</select></label>
+    <label>狀態<select id="c-st" data-c="st"><option value="up"${r.st==='up'?' selected':''}>使用中</option><option value="bad"${r.st==='bad'?' selected':''}>故障</option></select></label>
+    <label>A 端 Trunk 群組<input id="c-la" data-e="a" value="${esc(r.lag)}" placeholder="例如 Trk1"></label>
+    <label>B 端 Trunk 群組<input id="c-lb" data-e="b" value="${esc(rec(o.d,o.p).lag)}" placeholder="例如 Po1"></label>
+    <label class="full">線標<input id="c-cl" data-c="cl" value="${esc(r.cl)}" placeholder="線上貼的編號"></label>
+  </form>
+  <div class="acts"><button class="btn" type="button" data-cgo="${d}:${p}">看 A 端 port</button><button class="btn" type="button" data-cgo="${o.d}:${o.p}">看 B 端 port</button><button class="btn dng" type="button" data-act="unplugc">${ui.del==='cab'?'再按一次確認拔線':'拔掉這條線'}</button><button class="btn" type="button" data-act="cmclose">完成</button></div>`;
+}
+function cabSel(){const s=ui.sel;if(!s||(s.k!=='cab'&&s.k!=='port'))return null;const r=rec(s.d,s.p);return r&&r.peer?s:null}
+const sameCab=(a,b)=>{if(!a||!b)return false;if(a.d===b.d&&a.p===b.p)return true;const r=rec(a.d,a.p);return !!(r&&r.peer&&r.peer.d===b.d&&r.peer.p===b.p)};
+function renderXC(){
+  const box=$('#cmxs');if(!box)return;
+  ui.xc=(ui.xc||[]).filter(x=>{const r=rec(x.d,x.p);return r&&r.peer});
+  box.innerHTML=ui.xc.map((x,i)=>`<div class="xbox" role="dialog" aria-label="線路資訊" style="left:${x.at.x+10}px;top:${x.at.y+10}px;--vc:${XCOL[(i+1)%XCOL.length]}">${cableHTML(x.d,x.p,i)}</div>`).join('');
+}
+function addXC(d,p,pt){
+  const b=$('#inner').getBoundingClientRect(),at=pt?{x:(pt.x-b.left)/cam.z,y:(pt.y-b.top)/cam.z}:null;
+  const main=cabSel();
+  if(!main||(ui.cmOff===main.d+':'+main.p)){ui.xc=(ui.xc||[]).filter(x=>!sameCab(x,{d,p}));selectCable(d,p,pt);return}
+  if(sameCab(main,{d,p}))return;
+  ui.xc=ui.xc||[];const i=ui.xc.findIndex(x=>sameCab(x,{d,p}));
+  if(i>=0)ui.xc.splice(i,1);else{let a=at;if(!a){const el=pel(d,p);const c=el?pc(el):{x:0,y:0};a={x:c.x-6,y:c.y+22}}ui.xc.push({d,p,at:a})}
+  renderXC();paint();
+}
+function boxAt(xi,at){if(xi==null)ui.cmAt=at;else if(ui.xc&&ui.xc[xi])ui.xc[xi].at=at}
+function clearXC(){if(ui.xc&&ui.xc.length){ui.xc=[];renderXC();paint()}}
+function renderCM(){
+  renderXC();
+  const m=$('#cm'),s=cabSel();if(!m)return;
+  if(!s||ui.cmOff===s.d+':'+s.p){m.hidden=true;return}
+  const r=rec(s.d,s.p),first=ui.cmKey!==s.d+':'+s.p;
+  m.innerHTML=cableHTML(s.d,s.p);m.style.setProperty('--vc',vcol(r.vlan));m.hidden=false;
+  let at=ui.cmAt;
+  if(!at){const el=pel(s.d,s.p);if(!el){m.hidden=true;return}const c=pc(el);at={x:c.x-6,y:c.y+22}}
+  m.style.left=(at.x+10)+'px';m.style.top=(at.y+10)+'px';
+  if(first){ui.cmKey=s.d+':'+s.p;const f=m.querySelector('.cmx');if(f)f.focus({preventScroll:true})}
+}
+function cmSave(){
+  const s=cabSel(),f=$('#cmf');if(!s||!f)return;
+  const r=rec(s.d,s.p),o=rec(r.peer.d,r.peer.p),v=k=>{const el=f.querySelector(`[data-mf="${k}"]`);return el?el.value.trim():''};
+  const n={cn:v('cn'),vlan:v('vlan'),ct:v('ct'),st:v('st')||'up',cl:v('cl')},la=v('la'),lb=v('lb');
+  ui.cmForm=null;
+  const same=['cn','vlan','ct','st','cl'].every(k=>(r[k]||'')===n[k]&&(o[k]||'')===n[k])&&(r.lag||'')===la&&(o.lag||'')===lb;
+  if(same){renderCM();toast('沒有變更',false);focusCM('.cme');return}
+  mut(()=>{for(const k in n){r[k]=o[k]=n[k]}r.lag=la;o.lag=lb;return '已儲存這條線的資料'});
+  focusCM('.cme');
+}
+function focusCM(sel){const b=$('#cm')&&$('#cm').querySelector(sel);if(b)b.focus({preventScroll:true})}
+function sidePort(d,p){
+  const dev=dv(d),r=rec(d,p),o=r.peer&&dv(r.peer.d),off=o&&areaOf(o)!==areaOf(dev);
+  const peerF=isRT(r.t)?`<label>對端設備<select id="sp-pd" data-f="pd"><option value="">選擇設備</option>${S.areas.map(a=>`<optgroup label="${esc(a.name)}">${S.devs.filter(x=>areaOf(x)===a.id&&x.id!==d).map(x=>`<option value="${x.id}"${r.peer&&r.peer.d===x.id?' selected':''}>${esc(x.label)}</option>`).join('')}</optgroup>`).join('')}</select></label><label>對端 port<input id="sp-pp" data-f="pp" type="number" min="1" value="${r.peer?r.peer.p:''}"></label>`
+    :r.t==='dev'?`<label class="full">終端設備名稱<input id="sp-name" data-f="name" value="${esc(r.name)}" placeholder="例如 印表機"></label>`:'';
+  return `<div class="ph"><small>${esc(ar(areaOf(dev)).name)} · ${esc(dev.label)} · ${esc(dev.brand)} ${esc(dev.model)}</small><h2>${pn(dev,p)}</h2><span class="badge s-${r.st}">${ST[r.st]}</span></div>
+  <p class="to">→ <b>${esc(desc(r))}</b>${r.peer&&r.cn?`<small>用途：${esc(r.cn)}</small>`:''}${off?`<small>在「${esc(ar(areaOf(o)).name)}」</small>`:''}${r.loc?`<small>${esc(r.loc)}</small>`:''}</p>
+  <div class="acts"><button class="btn pri" type="button" data-act="link">接到另一個 port</button>${r.t?'<button class="btn" type="button" data-act="unplug">拔掉這條線</button>':''}${o?`<button class="btn" type="button" data-cab="${d}:${p}">看這條線</button><button class="btn" type="button" data-go="${o.id}:${r.peer.p}">${off?'移到對端的區域':'看對端'}</button>`:''}</div>
+  <form class="fg" id="fport">
+    <label>狀態<select id="sp-st" data-f="st">${Object.entries(ST).map(([k,l])=>`<option value="${k}"${r.st===k?' selected':''}>${l}</option>`).join('')}</select></label>
+    <label>連接類型<select id="sp-t" data-f="t">${Object.entries(TY()).map(([k,l])=>`<option value="${k}"${r.t===k?' selected':''}>${l}</option>`).join('')}</select></label>
+    ${peerF}
+    <label>位置<input id="sp-loc" data-f="loc" value="${esc(r.loc)}" placeholder="牆孔、樓層"></label>
+    <label>VLAN<input id="sp-vlan" data-f="vlan" data-vls autocomplete="off" value="${esc(r.vlan)}"></label>
+    <label class="full">備註<input id="sp-note" data-f="note" value="${esc(r.note)}"></label>
+    <span class="msg full" id="smsg" role="status"></span>
+  </form>
+  <div class="acts"><button class="btn" type="button" data-dev="${d}">這台設備的設定</button><button class="btn" type="button" data-act="close">關閉</button></div>`;
+}
+function sideDev(){
+  const s=ui.sel,d=s.k==='dev'?dv(s.id):null;
+  const v=d||(s.shelf?{kind:'nas',brand:'',model:'',label:'',ports:2,shelf:s.shelf,rack:dv(s.shelf).rack,u:dv(s.shelf).u}:{kind:'sw',brand:'',model:'',label:'',ports:24,rack:s.r,u:s.u,face:s.face});
+  const std=[1,2,4,8,16,24,48],cus=!std.includes(v.ports),hcus=H(v)>4,desk=!!v.shelf,sh=v.kind==='shelf';
+  const kinds=desk?deskKinds():rackKinds(),newk=`<option value="__new">＋ 新增類別…</option>`,newf=`<fieldset class="full nk" id="nk" hidden><legend>新類別</legend><label>類別名稱<input id="f-kn" placeholder="例如 攝影機主機"></label><label>顏色<input id="f-kc" type="color" value="#4fb3a9"></label>${desk?'':'<label>預設佔幾 U<input id="f-kh" type="number" min="1" max="20" placeholder="空白＝桌上型"></label>'}<small>沒填 U 數就是桌上型，跟一般 NAS 一樣放在機櫃層板上。</small></fieldset>`;
+  if(desk)return `<h2>${d?esc(d.label):'放設備到層板'}</h2>
+  <p class="msg" style="color:var(--mut)">放在 ${esc(shN(dv(v.shelf)))}上</p>
+  <form class="fg" id="fdev">
+    <label>類型<select id="f-kind">${kinds.map(([k,[n]])=>`<option value="${k}"${v.kind===k?' selected':''}>${n}</option>`).join('')}${newk}</select></label>${newf}
+    <label>標籤<input id="f-label" value="${esc(v.label)}" placeholder="例如 NAS-2F"></label>
+    <label>廠牌<input id="f-brand" list="brands" value="${esc(v.brand)}" placeholder="例如 Synology"></label>
+    <label>型號<input id="f-model" value="${esc(v.model)}" placeholder="例如 DS923+"></label>
+    <label>Port 數<select id="f-ports">${std.map(n=>`<option value="${n}"${!cus&&v.ports===n?' selected':''}>${n} 埠</option>`).join('')}<option value="c"${cus?' selected':''}>自訂</option></select></label>
+    <label id="l-pc"${cus?'':' hidden'}>自訂 Port 數<input id="f-pc" type="number" min="1" max="52" value="${v.ports}"></label>
+    <div class="acts full"><button class="btn pri" type="submit">${d?'儲存':'放到層板上'}</button><button class="btn" type="button" data-act="close">取消</button>${d?`<button class="btn dng" type="button" data-act="deldev">${ui.del==='dev:'+d.id?'再按一次確認刪除':'刪除設備'}</button>`:''}</div>
+    <span class="msg full" id="smsg" role="status"></span>
+  </form>`;
+  let other='';if(d){const of=FB(d)==='b'?'f':'b',ol=of==='b'?'背面':'正面',os=S.devs.filter(x=>x.rack===d.rack&&!x.shelf&&x.id!==d.id&&FB(x)===of&&x.u>=d.u-H(d)+1&&x.u-H(x)+1<=d.u);
+    other=`<div class="oth"><small>${ol}（${uRange(d)}）</small>${os.length?os.map(x=>`<button type="button" class="btn" data-dev="${x.id}">${esc(dN(x))} · ${uRange(x)}</button>`).join(''):`<button type="button" class="btn" data-add="${d.rack}:${d.u}:${of}">增加${ol}設備</button>`}</div>`}
+  return `<h2>${d?esc(dN(d)):'加設備到 '+esc(rk(v.rack).name)+' U'+v.u+(FB(v)==='b'?' 背面':'')}</h2>${other}
+  <form class="fg" id="fdev">
+    <label>類型<select id="f-kind">${kinds.map(([k,[n]])=>`<option value="${k}"${v.kind===k?' selected':''}>${n}</option>`).join('')}${newk}</select></label>${newf}
+    <label>高度<select id="f-h">${[1,2,3,4].map(n=>`<option value="${n}"${!hcus&&H(v)===n?' selected':''}>${n}U</option>`).join('')}<option value="c"${hcus?' selected':''}>自訂</option></select></label>
+    <label id="l-hc"${hcus?'':' hidden'}>自訂高度（U）<input id="f-hc" type="number" min="1" max="20" value="${H(v)}"></label>
+    <label>廠牌<input id="f-brand" list="brands" value="${esc(v.brand)}" placeholder="例如 Aruba"></label>
+    <label>型號<input id="f-model" value="${esc(v.model)}" placeholder="例如 CX 6100 24G"></label>
+    <label id="l-label"${sh?' hidden':''}>標籤<input id="f-label" value="${esc(v.label)}" placeholder="例如 ACC-SW03"></label>
+    <label id="l-ports"${sh?' hidden':''}>Port 數<select id="f-ports">${std.map(n=>`<option value="${n}"${!cus&&v.ports===n?' selected':''}>${n} 埠</option>`).join('')}<option value="c"${cus?' selected':''}>自訂</option></select></label>
+    <label id="l-pc"${cus&&!sh?'':' hidden'}>自訂 Port 數<input id="f-pc" type="number" min="1" max="52" value="${v.ports}"></label>
+    <label>機櫃<select id="f-rack">${S.areas.map(a=>`<optgroup label="${esc(a.name)}">${S.racks.filter(r=>r.area===a.id).map(r=>`<option value="${r.id}"${r.id===v.rack?' selected':''}>${esc(r.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    <label>最上面的 U<input id="f-u" type="number" min="1" max="60" value="${v.u}"></label>
+    <label>正面／背面<select id="f-face"><option value="f"${FB(v)==='f'?' selected':''}>正面</option><option value="b"${FB(v)==='b'?' selected':''}>背面</option></select></label>
+    <div class="acts full"><button class="btn pri" type="submit">${d?'儲存':'加進機櫃'}</button><button class="btn" type="button" data-act="close">取消</button>${d?`<button class="btn dng" type="button" data-act="deldev">${ui.del==='dev:'+d.id?'再按一次確認刪除':'刪除設備'}</button>`:''}</div>
+    <span class="msg full" id="smsg" role="status"></span>
+  </form>`;
+}
+function sideRack(){
+  const s=ui.sel,r=s.k==='rack'?rk(s.id):null,v=r||{name:'',area:s.area,u:42};
+  return `<h2>${r?'機櫃 '+esc(r.name):'新增機櫃到 '+esc(ar(v.area).name)}</h2>
+  <form class="fg" id="frack">
+    <label>機櫃名稱<input id="r-name" value="${esc(v.name)}" placeholder="例如 A04"></label>
+    <label>高度（U）<input id="r-u" type="number" min="6" max="60" value="${v.u}"></label>
+    <label class="full">區域<select id="r-area">${S.areas.map(a=>`<option value="${a.id}"${a.id===v.area?' selected':''}>${esc(a.name)}</option>`).join('')}</select></label>
+    <div class="acts full"><button class="btn pri" type="submit">${r?'儲存':'新增機櫃'}</button><button class="btn" type="button" data-act="close">取消</button>${r?`<button class="btn dng" type="button" data-act="delrack">刪除機櫃</button>`:''}</div>
+    <span class="msg full" id="smsg" role="status"></span>
+  </form>`;
+}
+
+/* ---------- interactions ---------- */
+function selectCable(d,p,pt){ui.cmOff=null;ui.cmForm=null;if(pt){const b=$('#inner').getBoundingClientRect();pt={x:(pt.x-b.left)/cam.z,y:(pt.y-b.top)/cam.z}}const same=ui.sel&&ui.sel.k==='cab'&&ui.sel.d===d&&ui.sel.p===p;ui.sel={k:'cab',d,p};if(!same)ui.cmEdit=false;ui.cmAt=pt||null;ui.cmKey=null;ui.del=null;ui.link=null;renderLink();tip(null);renderSide();paint()}
+function closeCM(){ui.cmEdit=false;ui.cmForm=null;if(ui.sel&&ui.sel.k==='port'){ui.cmOff=ui.sel.d+':'+ui.sel.p;renderCM();const el=pel(ui.sel.d,ui.sel.p);if(el)el.focus({preventScroll:true});return}if(ui.sel&&ui.sel.k==='cab'){const k=ui.sel;ui.sel=null;ui.del=null;renderSide();paint();const el=pel(k.d,k.p);if(el)el.focus({preventScroll:true})}}
+function fitCable(){const s=cabSel();if(!s)return;const r=rec(s.d,s.p),a=pel(s.d,s.p),b=r&&r.peer&&pel(r.peer.d,r.peer.p);if(!a||!b)return;
+  const A=pc(a),B=pc(b),x=Math.min(A.x,B.x),y=Math.min(A.y,B.y)-(areaOf(dv(s.d))!==areaOf(dv(r.peer.d))?260:40);
+  flyTo(fitRect(x,y,Math.abs(A.x-B.x)+1,Math.max(A.y,B.y)+120-y,90,1))}
+function setView(id,instant){ui.view=id;ui.del=null;markCur();renderSide();focusArea(id,instant)}
+function go(d,p){
+  const dev=dv(d);if(!dev)return;
+  ui.view=areaOf(dev);ui.sel=p?{k:'port',d,p}:{k:'dev',id:d};ui.link=null;ui.hover=null;
+  markCur();renderLink();renderSide();paint();
+  if(p)focusPort(d,p);else focusArea(ui.view);
+}
+function portClick(d,p){
+  if(ui.multi){ui.multi=null;renderMulti()}
+  if(ui.link){
+    const L=ui.link;ui.link=null;
+    if(L.d===d&&L.p===p){renderLink();return}
+    const err=canPeer(L.d,L.p,d,p);if(err){toast(err,false);renderLink();return}
+    ui.sel={k:'port',d:L.d,p:L.p};
+    linkAsk(L.d,L.p,d,p);return;
+  }
+  ui.sel={k:'port',d,p};ui.cmAt=null;ui.cmKey=null;ui.cmOff=null;ui.cmEdit=false;ui.cmForm=null;
+  const a=areaOf(dv(d));if(a!==ui.view){ui.view=a;markCur()}
+  renderSide();paint();
+}
+function tip(el,e){
+  const t=$('#tip');if(!el){t.hidden=true;return}
+  const d=dv(el.dataset.d),p=+el.dataset.p,r=rec(d.id,p),o=r.peer&&dv(r.peer.d),off=o&&areaOf(o)!==areaOf(d);
+  t.innerHTML=`<b>${esc(dL(d))} · ${pn(d,p)}</b><span>→ ${esc(desc(r))}${off?`（${esc(ar(areaOf(o)).name)}）`:''}</span><span>${ST[r.st]}${r.vlan?' · VLAN '+esc(r.vlan):''}</span>${r.loc?`<span>${esc(r.loc)}</span>`:''}${r.peer&&r.cn?`<span>用途：${esc(r.cn)}</span>`:''}${r.note?`<span style="color:#aab4d4">${esc(r.note)}</span>`:''}`;
+  place(t,e);
+}
+function tipCable(d,p,e){
+  const t=$('#tip'),r=rec(d,p),A=dv(d),B=dv(r.peer.d),ra=rk(A.rack),rb=rk(B.rack);
+  t.innerHTML=`<b>${esc(dL(A))} ${pn(A,p)} ↔ ${esc(dL(B))} ${pn(B,r.peer.p)}</b><span>機櫃 ${esc(ra.name)} → ${esc(rb.name)}${ra.area!==rb.area?'（跨區域）':''}</span><span>VLAN ${esc(r.vlan||'未設定')}</span>${r.cn?`<span>用途：${esc(r.cn)}</span>`:''}<span style="color:#aab4d4">點一下看詳細、寫備註</span>`;
+  place(t,e);
+}
+function place(t,e){
+  t.hidden=false;
+  let x=e.clientX+16,y=e.clientY+16;
+  if(x+t.offsetWidth>innerWidth-8)x=e.clientX-t.offsetWidth-16;
+  if(y+t.offsetHeight>innerHeight-8)y=e.clientY-t.offsetHeight-16;
+  t.style.left=Math.max(8,x)+'px';t.style.top=Math.max(8,y)+'px';
+}
+const cv=$('#cv'),pts=new Map();
+cv.addEventListener('contextmenu',e=>{if(e.target.closest('.port'))e.preventDefault()});
+let drag=null,pan=null,pinch=null,cmDrag=null,rackDrag=null,devDrag=null;
+function edgePan(e){const r=cv.getBoundingClientRect();let mx=0,my=0;if(e.clientX>r.right-40)mx=-16;else if(e.clientX<r.left+40)mx=16;if(e.clientY>r.bottom-40)my=-16;else if(e.clientY<r.top+40)my=16;if(mx||my){cam.x+=mx;cam.y+=my;applyCam()}}
+function slotUnder(x,y,desk){const els=document.elementsFromPoint(x,y);
+  if(desk){const sh=els.find(n=>n.classList&&n.classList.contains('shf'));return sh?{el:sh,shelf:sh.dataset.shelf}:null}
+  const n=els.find(n=>n.classList&&(n.classList.contains('slot')||n.classList.contains('gap')));if(!n)return null;
+  const [r,top]=n.dataset.slot.split(':');let u=+top;if(n.dataset.lo){const lo=+n.dataset.lo,b=n.getBoundingClientRect(),f=n.closest('.rk.v')?clamp((x-b.left)/Math.max(1,b.width),0,.999):clamp((y-b.top)/Math.max(1,b.height),0,.999);u=top-Math.floor(f*(top-lo+1))}return{el:n,r,u}}
+function bandOf(rw,u){
+  const [,top,lo]=rw.dataset.rw.split(':'),T=+top,n=T-(+lo)+1,body=rw.querySelector('.dv,.slot')||rw,b=body.getBoundingClientRect(),v=!!rw.closest('.rk.v'),idx=clamp(T-u,0,n-1);
+  return v?{x:b.left+idx*b.width/n,y:b.top,w:b.width/n,h:b.height,v}:{x:b.left,y:b.top+idx*b.height/n,w:b.width,h:b.height/n,v};
+}
+function rowUnder(x,y,g){
+  let rw=null;for(const n of document.elementsFromPoint(x,y)){const c=n.closest&&n.closest('.row[data-rw]');if(c&&!c.contains(g.el)){rw=c;break}}
+  if(!rw)return null;
+  const [r,top,lo,lay]=rw.dataset.rw.split(':'),T=+top,n=T-(+lo)+1,body=rw.querySelector('.dv,.slot')||rw,b=body.getBoundingClientRect(),v=!!rw.closest('.rk.v');
+  const f=v?clamp((x-b.left)/Math.max(1,b.width),0,.999):clamp((y-b.top)/Math.max(1,b.height),0,.999),idx=Math.floor(f*n),u=T-idx,face=FB(dv(g.id)),bd=bandOf(rw,u),boxes={};
+  if(lay==='s'||lay===face)boxes[face]=bd;
+  else{const dual=rw.closest('.dual'),o=dual&&[...dual.querySelectorAll(`.lay.l${face} .row[data-rw]`)].find(e=>{const q=e.dataset.rw.split(':');return +q[1]>=u&&+q[2]<=u});boxes[face]=o&&!o.contains(g.el)?bandOf(o,u):bd}
+  return{r,u,face,box:boxes[face],boxes};
+}
+function dropCands(d,t){const h=H(d),c=[];for(let k=t.u+h-1;k>=t.u;k--)if(!fits(t.r,k,h,d.id,t.face))c.push(k);return c}
+function showDrop(t,d){
+  const bx=$('#dropbox'),b2=$('#dropbox2');if(!bx)return;if(!t){bx.hidden=true;if(b2)b2.hidden=true;return}
+  const ib=$('#inner').getBoundingClientRect(),h=H(d);
+  const one=(el,face,on)=>{const box=t.boxes[face];if(!el)return;if(!box){el.hidden=true;return}
+    const tt={...t,face},c=dropCands(d,tt),fs=face==='b'?'背面':'正面',occ=S.devs.find(x=>x.rack===t.r&&!x.shelf&&x.id!==d.id&&FB(x)===face&&x.u>=t.u&&x.u-H(x)+1<=t.u);
+    Object.assign(el.style,{left:(box.x-ib.left)/cam.z+'px',top:(box.y-ib.top)/cam.z+'px',width:box.w/cam.z+'px',height:box.h/cam.z+'px'});
+    el.className=(face==='b'?'bk':'')+(c.length?'':' bad')+(on?' on':' off');
+    el.textContent=!c.length?(occ?`${fs} U${t.u} 已有 ${occ.kind==='shelf'?'層板':occ.label}`:`${fs} U${t.u} 放不下`):`新增${fs} U${t.u}${h>1?'（放開後選範圍）':''}`;el.hidden=false};
+  one(bx,t.face,true);if(b2)b2.hidden=true;
+}
+function placeDev(d,rr,top,face){
+  if(rr.id===d.rack&&top===d.u&&FB(d)===face){render();return}
+  ui.unpin=null;ui.sel={k:'dev',id:d.id};
+  mut(()=>{d.rack=rr.id;d.u=top;d.face=face;syncKids(d);ui.view=rr.area;return `已把 ${d.label} 移到 ${rr.name} ${uRange(d)} ${face==='b'?'背面':'正面'}，並重新固定`});
+}
+function showUpk(){
+  const k=ui.upk,w=$('#upk');if(!k){w.hidden=true;return}
+  const d=dv(k.id),rr=rk(k.r),h=H(d);
+  $('#upk-h').textContent=`${d.label} 要占哪幾個 U？`;
+  $('#upk-p').textContent=`${rr.name} ${k.face==='b'?'背面':'正面'}，這台是 ${h}U`;
+  $('#upk-b').innerHTML=k.c.map(t=>`<button type="button" data-upk="${t}">U${t-h+1}–U${t}</button>`).join('');
+  w.hidden=false;const f=w.querySelector('[data-upk]');if(f)f.focus();
+}
+$('#upk').addEventListener('click',e=>{
+  const b=e.target.closest('[data-upk]');if(!b&&e.target.id!=='upk')return;const k=ui.upk;ui.upk=null;$('#upk').hidden=true;
+  if(!k||!b||b.dataset.upk==='x'){toast('沒有移動',false);return}
+  placeDev(dv(k.id),rk(k.r),+b.dataset.upk,k.face);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.upk){ui.upk=null;$('#upk').hidden=true}});
+function moveDev(){['#dropbox','#dropbox2'].forEach(q=>{const e=$(q);if(e)e.hidden=true});
+  const g=devDrag;devDrag=null;g.el.classList.remove('moving');g.el.style.transform='';if(document.body.classList.contains('dragu')){document.body.classList.remove('dragu');cam.x+=g.dx||0;cam.y+=g.dy||0;applyCam();layoutRacks();requestAnimationFrame(()=>{sizeSvg();drawCables();paint()})}
+  document.querySelectorAll('.slot.drop,.gap.drop,.shf.drop').forEach(n=>n.classList.remove('drop'));
+  return g;
+}
+const tol=e=>e&&e.pointerType==='touch'?12:6;
+function portUnder(x,y){return document.elementsFromPoint(x,y).find(n=>n.classList&&n.classList.contains('port'))||null}
+const hitOf=t=>t&&t.closest?t.closest('path.hit'):null;
+function setHover(h){const k=h?h.d+':'+h.p:'',k0=ui.hover?ui.hover.d+':'+ui.hover.p:'';ui.hover=h;if(k!==k0)paint()}
+cv.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||drag||pan||pinch)return;
+  let el=e.target.closest('.port');const hit=hitOf(e.target);
+  if(!el&&hit)el=portUnder(e.clientX,e.clientY);
+  if(el){setHover({d:el.dataset.d,p:+el.dataset.p});tip(el,e);return}
+  if(hit){const [d,p]=hit.dataset.h.split(':');setHover({d,p:+p});tipCable(d,+p,e);return}
+  setHover(null);tip(null);
+});
+cv.addEventListener('pointerleave',()=>{if(ui.hover){ui.hover=null;paint()}tip(null)});
+cv.addEventListener('pointerdown',e=>{
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){
+    drag=null;pan=null;const [a,b]=[...pts.values()];
+    pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z};cancelAnimationFrame(anim);return;
+  }
+  const grip=e.target.closest('.cmg');
+  if(grip){e.preventDefault();const xi=grip.dataset.xi!=null?+grip.dataset.xi:null,m=xi!=null?grip.closest('.xbox'):$('#cm');cmDrag={x:e.clientX,y:e.clientY,l:parseFloat(m.style.left)||0,t:parseFloat(m.style.top)||0,m,xi};grip.classList.add('on');return}
+  if(e.target.closest('#cm,.xbox'))return;
+  const rg=e.target.closest('.rkg');
+  if(rg&&e.button===0){e.preventDefault();const el=rg.closest('.rk');rackDrag={id:rg.dataset.rkg,x:e.clientX,y:e.clientY,el,moved:false,ins:undefined,area:null};return}
+  const ud=e.target.closest('.dv.unpin');
+  if(ud&&!e.target.closest('.pin')&&e.button===0){e.preventDefault();devDrag={id:ud.dataset.dv,x:e.clientX,y:e.clientY,el:ud,moved:false,over:null};tip(null);return}
+  const hit=hitOf(e.target);
+  const port=e.target.closest('.port')||(hit&&portUnder(e.clientX,e.clientY));
+  if(port&&e.button===0){e.preventDefault();drag={d:port.dataset.d,p:+port.dataset.p,x:e.clientX,y:e.clientY,moved:false,el:port,over:null,mod:e.ctrlKey||e.metaKey};const g0=drag;clearTimeout(lpT);if(e.pointerType!=='mouse')lpT=setTimeout(()=>{if(drag!==g0||g0.moved)return;drag=null;port.classList.add('lp');setTimeout(()=>port.classList.remove('lp'),250);if(navigator.vibrate)navigator.vibrate(30);ui.mTouch=true;multiToggle(g0.d,g0.p)},LP);return}
+  if(e.target.closest('button,input,select,label,a'))return;
+  if(e.button!==0&&e.pointerType==='mouse')return;
+  pan={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,mod:e.ctrlKey||e.metaKey,cab:hit?hit.dataset.h:null,dev:!hit&&e.target.closest('.dv[data-dv]')?e.target.closest('.dv[data-dv]').dataset.dv:null};cancelAnimationFrame(anim);cv.classList.add('grabbing');
+  clearTimeout(lpC);if(pan.cab&&e.pointerType!=='mouse'){const p0=pan;lpC=setTimeout(()=>{if(pan!==p0)return;p0.lp=true;if(navigator.vibrate)navigator.vibrate(30);const [d,p]=p0.cab.split(':');addXC(d,+p,{x:p0.x,y:p0.y})},LP)}
+});
+document.addEventListener('pointermove',e=>{
+  if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(cmDrag){const m=cmDrag.m,l=cmDrag.l+(e.clientX-cmDrag.x)/cam.z,t=cmDrag.t+(e.clientY-cmDrag.y)/cam.z;m.style.left=l+'px';m.style.top=t+'px';boxAt(cmDrag.xi,{x:l-10,y:t-10});return}
+  if(pinch&&pts.size===2){
+    const [a,b]=[...pts.values()],r=cv.getBoundingClientRect(),d=Math.hypot(a.x-b.x,a.y-b.y);
+    zoomAt(pinch.z*d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);return;
+  }
+  if(pan){if(pan.cab&&Math.hypot(e.clientX-pan.x,e.clientY-pan.y)>=tol(e))clearTimeout(lpC);cam.x=pan.cx+e.clientX-pan.x;cam.y=pan.cy+e.clientY-pan.y;applyCam();return}
+  if(devDrag){
+    const g=devDrag;if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<tol(e))return;
+    if(!g.moved&&!dv(g.id).shelf){const a=g.el.getBoundingClientRect();document.body.classList.add('dragu');layoutRacks();const b=g.el.getBoundingClientRect();g.dx=b.left-a.left;g.dy=b.top-a.top;cam.x-=g.dx;cam.y-=g.dy;applyCam();sizeSvg();drawCables();paint()}
+    g.moved=true;g.el.classList.add('moving');g.el.style.transform=`translate(${(e.clientX-g.x)/cam.z}px,${(e.clientY-g.y)/cam.z}px)`;
+    document.querySelectorAll('.slot.drop,.gap.drop,.shf.drop').forEach(n=>n.classList.remove('drop'));
+    const desk=!!dv(g.id).shelf;let t;if(desk){t=slotUnder(e.clientX,e.clientY,true);if(t&&t.shelf===dv(g.id).shelf)t.same=true;if(t)t.el.classList.add('drop')}else{t=rowUnder(e.clientX,e.clientY,g);showDrop(t,dv(g.id))}g.over=t;
+    edgePan(e);return;
+  }
+  if(rackDrag){
+    const g=rackDrag;if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<tol(e))return;
+    if(!g.moved){const a=g.el.getBoundingClientRect();document.body.classList.add('dragr');const b=g.el.getBoundingClientRect();g.dx=b.left-a.left;g.dy=b.top-a.top;cam.x-=g.dx;cam.y-=g.dy;applyCam();sizeSvg();drawCables();paint()}
+    g.moved=true;g.el.classList.add('moving');g.el.style.transform=`translate(${(e.clientX-g.x)/cam.z}px,${(e.clientY-g.y)/cam.z}px)`;
+    document.querySelectorAll('.zone.dropz,.gcell.on,.rk.swap').forEach(n=>n.classList.remove('dropz','on','swap'));
+    const under=document.elementsFromPoint(e.clientX,e.clientY),z=under.find(n=>n.classList&&n.classList.contains('zone'));
+    const cell=under.find(n=>n.classList&&n.classList.contains('gcell')),other=under.map(n=>n.closest&&n.closest('.rk')).find(n=>n&&n!==g.el);
+    g.cell=null;g.swap=null;
+    if(cell){cell.classList.add('on');g.cell={a:cell.dataset.ga,c:+cell.dataset.gc,r:+cell.dataset.gr}}
+    else if(other){other.classList.add('swap');g.swap=other.dataset.r}
+    if(z){g.area=z.dataset.area;z.classList.add('dropz')}else{g.area=null}
+    edgePan(e);return;
+  }
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<tol(e))return;
+  drag.moved=true;clearTimeout(lpT);tip(null);
+  const b=$('#inner').getBoundingClientRect(),a=pc(drag.el),pt={x:(e.clientX-b.left)/cam.z,y:(e.clientY-b.top)/cam.z};
+  const tmp=$('#tmp');if(tmp)tmp.setAttribute('d',curve(a,pt,false));
+  const t=portUnder(e.clientX,e.clientY);
+  if(drag.over&&drag.over!==t)drag.over.classList.remove('drop');
+  if(t&&t!==drag.el){t.classList.add('drop');drag.over=t}else drag.over=null;
+  const r=cv.getBoundingClientRect();let mx=0,my=0;
+  if(e.clientX>r.right-40)mx=-16;else if(e.clientX<r.left+40)mx=16;
+  if(e.clientY>r.bottom-40)my=-16;else if(e.clientY<r.top+40)my=16;
+  if(mx||my){cam.x+=mx;cam.y+=my;applyCam()}
+});
+function endPtr(e){
+  pts.delete(e.pointerId);
+  if(cmDrag){cmDrag=null;const g=document.querySelector('.cmg.on');if(g)g.classList.remove('on');return}
+  if(devDrag){
+    const g=moveDev(),t=g.over;
+    if(!g.moved||e.type==='pointercancel'){if(t)render();return}
+    if(!t){render();toast(dv(g.id).shelf?'桌上型設備要放到層板上':'要放到機櫃的某個 U 上',false);return}
+    if(t.shelf){const d=dv(g.id),sf=dv(t.shelf);if(t.same){render();return}ui.unpin=null;ui.sel={k:'dev',id:d.id};
+      mut(()=>{d.shelf=sf.id;d.rack=sf.rack;d.u=sf.u;ui.view=rk(sf.rack).area;return `已把 ${d.label} 移到 ${shN(sf)}，並重新固定`});return}
+    const d=dv(g.id),rr=rk(t.r),c=dropCands(d,t);
+    if(!c.length){render();toast(fits(rr.id,t.u,H(d),d.id,t.face)||'放不下',false);return}
+    if(H(d)===1){placeDev(d,rr,c[0],t.face);return}
+    render();ui.upk={id:d.id,r:rr.id,face:t.face,c};showUpk();return;
+  }
+  if(rackDrag){
+    const g=rackDrag;rackDrag=null;
+    g.el.classList.remove('moving');g.el.style.transform='';
+    document.querySelectorAll('.zone.dropz,.gcell.on,.rk.swap').forEach(n=>n.classList.remove('dropz','on','swap'));
+    if(document.body.classList.contains('dragr')){document.body.classList.remove('dragr');cam.x+=g.dx||0;cam.y+=g.dy||0;applyCam();requestAnimationFrame(()=>{sizeSvg();drawCables();paint()})}
+    if(!g.moved||e.type==='pointercancel')return;
+    const r=rk(g.id),from=r.area;
+    if(g.swap){const o=rk(g.swap);if(!o)return;mut(()=>{const t={a:r.area,c:r.gc,w:r.gr};r.area=o.area;r.gc=o.gc;r.gr=o.gr;o.area=t.a;o.gc=t.c;o.gr=t.w;gridNorm(r.area);if(o.area!==r.area)gridNorm(o.area);return `已把機櫃 ${r.name} 和 ${o.name} 換位置`});return}
+    if(!g.cell){toast('要放到虛線格子裡，或放到另一座機櫃上交換位置',false);return}
+    const c=g.cell;mut(()=>{r.area=c.a;r.gc=c.c;r.gr=c.r;gridNorm(c.a);if(from!==c.a)gridNorm(from);return from===c.a?`已移動機櫃 ${r.name}`:`已移動機櫃 ${r.name} 到「${ar(c.a).name}」`});return;
+  }
+  if(pinch){if(pts.size<2)pinch=null;return}
+  if(pan){clearTimeout(lpC);const g=pan;pan=null;cv.classList.remove('grabbing');
+    const still=e.type!=='pointercancel'&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<tol(e);
+    if(g.cab&&still){if(g.lp)return;const [d,p]=g.cab.split(':');if(g.mod)addXC(d,+p,{x:e.clientX,y:e.clientY});else{ui.xc=[];selectCable(d,+p,{x:e.clientX,y:e.clientY})}}
+    else if(g.dev&&still){if(ui.multi){ui.multi=null;renderMulti()}locateDev(g.dev)}
+    else if(still&&(ui.xc&&ui.xc.length||cabSel()&&$('#cm')&&!$('#cm').hidden)){clearXC();if(cabSel()&&$('#cm')&&!$('#cm').hidden)closeCM()}
+    return}
+  clearTimeout(lpT);if(!drag)return;const g=drag;drag=null;
+  const tmp=$('#tmp');if(tmp)tmp.setAttribute('d','');
+  if(g.over)g.over.classList.remove('drop');
+  if(e.type==='pointercancel')return;
+  if(!g.moved){if(g.mod){ui.mTouch=false;multiToggle(g.d,g.p)}else portClick(g.d,g.p);return}
+  const t=portUnder(e.clientX,e.clientY);
+  if(!t||t===g.el)return;
+  const d2=t.dataset.d,p2=+t.dataset.p,err=canPeer(g.d,g.p,d2,p2);
+  if(err){toast(err,false);return}
+  ui.sel={k:'port',d:g.d,p:g.p};
+  linkAsk(g.d,g.p,d2,p2);
+}
+document.addEventListener('pointerup',endPtr);
+document.addEventListener('pointercancel',endPtr);
+cv.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);const r=cv.getBoundingClientRect();zoomAt(cam.z*Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+cv.addEventListener('click',e=>{
+  const port=e.target.closest('.port');
+  if(port){if(e.detail===0){if(e.ctrlKey||e.metaKey){ui.mTouch=false;multiToggle(port.dataset.d,+port.dataset.p)}else portClick(port.dataset.d,+port.dataset.p)}return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pin){const id=b.dataset.pin;ui.unpin=ui.unpin===id?null:id;paint();toast(ui.unpin?`已解開 ${dv(id).label}，按住它拖到別的 U 或機櫃`:`已固定 ${dv(id).label}`,false);const nb=document.querySelector(`.pin[data-pin="${id}"]`);if(nb)nb.focus({preventScroll:true});return}
+  if(b.dataset.loc){locateDev(b.dataset.loc);return}
+  if(b.dataset.dev){ui.sel={k:'dev',id:b.dataset.dev};ui.del=null;ui.link=null;const a=areaOf(dv(b.dataset.dev));if(a!==ui.view){ui.view=a;markCur()}renderSide();paint();return}
+  if(b.dataset.shelfadd){const sf=dv(b.dataset.shelfadd);ui.sel={k:'newdev',shelf:sf.id,r:sf.rack,u:sf.u};ui.link=null;const a=rk(sf.rack).area;if(a!==ui.view){ui.view=a;markCur()}renderSide();toSide();return}
+  if(b.dataset.add){const [r,u,f]=b.dataset.add.split(':');ui.sel={k:'newdev',r,u:+u,face:f==='b'?'b':'f'};ui.link=null;const a=rk(r).area;if(a!==ui.view){ui.view=a;markCur()}renderSide();toSide();return}
+  if(b.dataset.showu){const id=b.dataset.showu,r=rk(id);ui.showU[id]=!ui.showU[id];render();toast(`${r.name} ${ui.showU[id]?'已顯示':'已隱藏'}未使用的 U`,false);const nb=document.querySelector(`[data-showu="${id}"]`);if(nb)nb.focus({preventScroll:true});return}
+  if(b.dataset.rack){ui.sel={k:'rack',id:b.dataset.rack};ui.del=null;renderSide();toSide();return}
+  if(b.dataset.newrack){ui.sel={k:'newrack',area:b.dataset.newrack};renderSide();toSide();return}
+  if(b.dataset.zone){ui.sel=null;setView(b.dataset.zone);return}
+  if(b.dataset.act==='newarea'){ui.sel={k:'newarea'};renderSide();toSide()}
+});
+$('#sideopen').addEventListener('click',()=>{ui.sideHide=false;renderSide();const b=$('#side .sidehd button');if(b)b.focus()});
+function toSide(){ui.sideHide=false;$('#side').hidden=false;$('#sideopen').hidden=true;if(innerWidth<981)$('#side').scrollIntoView({behavior:reduce?'auto':'smooth'});const f=$('#side input');if(f&&innerWidth>=981)f.focus({preventScroll:true})}
+$('#bar').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.view){ui.sel=null;ui.link=null;renderLink();setView(b.dataset.view);return}
+  if(b.dataset.act==='newarea'){ui.sel={k:'newarea'};renderSide();toSide();return}
+  if(b.dataset.act==='undo'){doUndo();return}
+  if(b.dataset.vl==='new'){openVl('new');return}
+  if(b.dataset.vl||b.dataset.flt){if(vlLpDone){vlLpDone=false;return}setFlt(b.dataset.flt||b.dataset.vl);return}
+  if(b.dataset.act==='arealay'){mut(()=>{S.areasV=!S.areasV;return S.areasV?'區域改成上下排':'區域改成左右排'},true);return}
+  if(b.dataset.z!==undefined){const z=+b.dataset.z;if(z===0)focusArea(ui.view);else{const r=cv.getBoundingClientRect();cancelAnimationFrame(anim);zoomAt(cam.z*(z>0?1.25:.8),r.width/2,r.height/2)}}
+});
+$('#bar').addEventListener('pointerdown',e=>{const b=e.target.closest('.vk .vi[data-vl]');if(!b)return;clearTimeout(vlLpT);vlLpDone=false;vlLpT=setTimeout(()=>{vlLpDone=true;openVl(b.dataset.vl)},550)});
+['pointerup','pointerleave','pointercancel'].forEach(t=>$('#bar').addEventListener(t,()=>clearTimeout(vlLpT)));
+$('#bar').addEventListener('contextmenu',e=>{const b=e.target.closest('.vk .vi[data-vl]');if(!b)return;e.preventDefault();clearTimeout(vlLpT);if(!vlLpDone)openVl(b.dataset.vl);vlLpDone=false});
+$('#bar').addEventListener('change',e=>{if(e.target.id==='cbl'){ui.cables=e.target.checked;drawCables();paint()}});
+$('#linkbar').addEventListener('click',e=>{if(e.target.closest('[data-act=cancellink]')){ui.link=null;renderLink()}});
+$('#side').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.act==='sidehide'){ui.sideHide=true;renderSide();$('#sideopen').focus();return}
+  if(b.dataset.go){const [d,p]=b.dataset.go.split(':');go(d,+p);return}
+  if(b.dataset.cab){const [d,p]=b.dataset.cab.split(':');selectCable(d,+p);return}
+  if(b.dataset.view){setView(b.dataset.view);return}
+  if(b.dataset.dev){ui.sel={k:'dev',id:b.dataset.dev};ui.del=null;renderSide();paint();return}
+  if(b.dataset.add){const [r,u,f]=b.dataset.add.split(':');ui.sel={k:'newdev',r,u:+u,face:f==='b'?'b':'f'};ui.link=null;renderSide();toSide();return}
+  const a=b.dataset.act;if(!a)return;
+  const s=ui.sel;
+  if(a==='close'){ui.sel=null;ui.del=null;renderSide();paint()}
+  else if(a==='link'){ui.link={d:s.d,p:s.p};renderLink();toast('請點要接過去的 port',false)}
+  else if(a==='unplug'){mut(()=>{const r=rec(s.d,s.p);unlink(s.d,s.p);Object.assign(r,{t:'',peer:null,name:'',st:r.st==='bad'?'bad':'empty'});return `已拔掉 ${dv(s.d).label} ${pn(dv(s.d),s.p)} 的線`})}
+  else if(a==='deldev'){
+    if(kids(s.id).length){$('#smsg').textContent='層板上還有設備，請先刪除或移到別的層板';return}
+    if(ui.del!=='dev:'+s.id){ui.del='dev:'+s.id;renderSide();return}
+    const id=s.id,lb=dv(id).label;ui.sel=null;ui.del=null;
+    mut(()=>{S.P[id].forEach((r,i)=>unlink(id,i+1));S.devs=S.devs.filter(d=>d.id!==id);delete S.P[id];return `已刪除 ${lb}`});
+  }
+  else if(a==='delrack'){
+    if(S.devs.some(d=>d.rack===s.id)){$('#smsg').textContent='機櫃裡還有設備，請先刪除或移到別的機櫃';return}
+    const id=s.id;ui.sel=null;mut(()=>{S.racks=S.racks.filter(r=>r.id!==id);return '已刪除機櫃'});
+  }
+  else if(a==='delarea'){
+    const id=ui.view;
+    if(S.racks.some(r=>r.area===id)){$('#smsg').textContent='區域裡還有機櫃，請先刪除或移到別的區域';return}
+    if(S.areas.length<2){$('#smsg').textContent='至少要保留一個區域';return}
+    if(ui.del!=='area:'+id){ui.del='area:'+id;renderSide();return}
+    ui.del=null;ui.view='all';mut(()=>{S.areas=S.areas.filter(x=>x.id!==id);return '已刪除區域'},'fly');
+  }
+});
+const val=id=>$('#'+id).value.trim();
+const fail=m=>{const el=$('#smsg');if(el)el.textContent=m};
+$('#side').addEventListener('change',e=>{
+  const el=e.target;
+  if(el.id==='f-ports'){$('#l-pc').hidden=el.value!=='c';return}
+  if(el.id==='f-h'){$('#l-hc').hidden=el.value!=='c';return}
+  if(el.id==='f-kind'){const nk=$('#nk');if(nk){nk.hidden=el.value!=='__new';if(el.value==='__new'){$('#f-kn').focus();return}}
+    const ll=$('#l-label');if(ll)ll.hidden=el.value==='shelf';const lp=$('#l-ports');if(lp){lp.hidden=el.value==='shelf';if(el.value==='shelf')$('#l-pc').hidden=true}
+    if(ui.sel&&ui.sel.k==='newdev'&&!ui.sel.shelf&&$('#f-h')){const h=kdOf(el.value)[2]||1;$('#f-h').value=String(Math.min(h,4));$('#l-hc').hidden=true}return}
+  if(el.id==='f-kh'&&ui.sel&&ui.sel.k==='newdev'&&!ui.sel.shelf&&$('#f-h')){const h=Math.round(+el.value);if(h>=1&&h<=4){$('#f-h').value=String(h);$('#l-hc').hidden=true}else if(h>4){$('#f-h').value='c';$('#l-hc').hidden=false;$('#f-hc').value=h}return}
+  const f=el.dataset.f;if(!f||!ui.sel||ui.sel.k!=='port')return;
+  const {d,p}=ui.sel,r=rec(d,p),v=el.value.trim();
+  if(f==='pd'||f==='pp'){
+    const d2=$('#sp-pd').value,p2=Math.round(+$('#sp-pp').value)||1;if(!d2)return;
+    const err=canPeer(d,p,d2,p2);if(err){fail(err);return}
+    linkAsk(d,p,d2,p2);return;
+  }
+  mut(()=>{
+    if(f==='t'){unlink(d,p);Object.assign(r,{t:v,peer:null,name:'',st:v?'up':r.st==='bad'?'bad':'empty'});return isRT(v)?'請選對端設備和 port，或直接在畫面上拖線':''}
+    r[f]=v;return '';
+  });
+});
+$('#side').addEventListener('submit',e=>{
+  e.preventDefault();const id=e.target.id;
+  if(id==='fdev'){
+    const s=ui.sel;let cur=s.k==='dev'?s.id:null,shelfId=cur?dv(cur).shelf:s.shelf;
+    let kind0=val('f-kind'),newKind=null;
+    if(kind0==='__new'){const kn=val('f-kn'),khv=$('#f-kh')?val('f-kh'):'',kh=khv===''?null:Math.round(+khv);
+      if(!kn){fail('請填新類別的名稱');return}
+      if(Object.values(KDX()).some(v=>v[0]===kn)){fail(`已經有「${kn}」這個類別`);return}
+      if(kh!==null&&!(kh>=1&&kh<=20)){fail('類別的 U 數要在 1 到 20 之間，或留空當桌上型');return}
+      newKind={id:'c'+uid('k'),name:kn,color:val('f-kc')||'#4fb3a9',h:shelfId?null:kh};kind0=newKind.id;
+      if(newKind.h===null&&!shelfId){fail(`「${kn}」沒填 U 數，是桌上型設備，請先在機櫃加一個「機櫃層板」，再到層板上按「＋ 放設備」`);return}}
+    const addKind=()=>{if(newKind){S.kinds=S.kinds||[];S.kinds.push(newKind)}};
+    const pv0=val('f-ports'),ports=kind0==='shelf'?0:pv0==='c'?Math.round(+val('f-pc')):+pv0;
+    if(shelfId){
+      const label=val('f-label'),sf=dv(shelfId),rr=rk(sf.rack);
+      const m=!label?'請填標籤':!(ports>=1&&ports<=52)?'Port 數要在 1 到 52 之間':'';if(m){fail(m);return}
+      const data={kind:kind0,brand:val('f-brand')||'未填廠牌',model:val('f-model'),label,ports,shelf:shelfId,rack:sf.rack,u:sf.u,h:1};
+      mut(()=>{ui.view=rr.area;addKind();
+        if(!cur){const nid=uid('d');S.devs.push({id:nid,...data});S.P[nid]=Array.from({length:ports},blank);ui.sel={k:'dev',id:nid};return `已把 ${label} 放到 ${shN(sf)}上`}
+        const d=dv(cur),a=S.P[d.id];for(let p=ports+1;p<=a.length;p++)unlink(d.id,p);if(ports<a.length)a.length=ports;while(a.length<ports)a.push(blank());
+        Object.assign(d,data);a.forEach(r=>{if(r.peer){const o=rec(r.peer.d,r.peer.p);if(o)o.t=d.kind}});return `已儲存 ${label}`});
+      return;
+    }
+    const rack=val('f-rack'),u=Math.round(+val('f-u')),label=val('f-label'),rr=rk(rack);
+    const hv=val('f-h'),h=hv==='c'?Math.round(+val('f-hc')):+hv;
+    const isSh=kind0==='shelf',m=!label&&!isSh?'請填標籤':!isSh&&!(ports>=1&&ports<=52)?'Port 數要在 1 到 52 之間':cur&&kind0!=='shelf'&&kids(cur).length?'層板上還有設備，請先移走或刪除再改類型':!(h>=1&&h<=20)?'高度要在 1 到 20U 之間':!(u>=1&&u<=rr.u)?`U 位置要在 1 到 ${rr.u} 之間`:fits(rack,u,h,cur,val('f-face'));
+    if(m){fail(m);return}
+    const data={kind:val('f-kind'),brand:val('f-brand')||'未填廠牌',model:val('f-model'),label:isSh?'':label,ports,rack,u,h,face:val('f-face')==='b'?'b':'f'};
+    mut(()=>{
+      ui.view=rr.area;addKind();
+      if(!cur){const nid=uid('d');S.devs.push({id:nid,...data});S.P[nid]=Array.from({length:ports},blank);ui.sel={k:'dev',id:nid};return `已把 ${isSh?'層板':label} 加進 ${rr.name} ${uRange(data)}${data.face==='b'?' 背面':''}`}
+      const d=dv(cur),a=S.P[d.id];
+      for(let p=ports+1;p<=a.length;p++)unlink(d.id,p);
+      if(ports<a.length)a.length=ports;while(a.length<ports)a.push(blank());
+      Object.assign(d,data);syncKids(d);a.forEach(r=>{if(r.peer){const o=rec(r.peer.d,r.peer.p);if(o)o.t=d.kind}});
+      return `已儲存 ${isSh?'層板':label}`;
+    });
+  }else if(id==='frack'){
+    const s=ui.sel,cur=s.k==='rack'?s.id:null,name=val('r-name'),area=val('r-area'),u=Math.round(+val('r-u'));
+    const hi=cur?Math.max(0,...S.devs.filter(d=>d.rack===cur).map(d=>d.u)):0;
+    const m=!name?'請填機櫃名稱':!(u>=6&&u<=60)?'高度要在 6 到 60U 之間':u<hi?`有設備放在 U${hi}，高度不能低於它`:'';
+    if(m){fail(m);return}
+    ui.sel=null;
+    mut(()=>{ui.view=area;if(!cur){S.racks.push({id:uid('r'),name,area,u});return `已新增機櫃 ${name}`}Object.assign(rk(cur),{name,area,u});return `已儲存機櫃 ${name}`},'fly');
+  }else if(id==='farea'){
+    const name=val('ar-name');if(!name){fail('請填區域名稱');return}
+    mut(()=>{ar(ui.view).name=name;return '已改名'});
+  }else if(id==='fna'){
+    const name=val('na');if(!name){fail('請填區域名稱');return}
+    mut(()=>{const nid=uid('a');S.areas.push({id:nid,name});ui.view=nid;ui.sel={k:'newrack',area:nid};return `已新增區域 ${name}，接著加第一座機櫃`},'fly');
+  }
+});
+cv.addEventListener('keydown',e=>{
+  if(!e.target.closest('.cmg'))return;
+  const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!k)return;
+  e.preventDefault();const g=e.target.closest('.cmg'),xi=g.dataset.xi!=null?+g.dataset.xi:null,m=xi!=null?g.closest('.xbox'):$('#cm'),l=(parseFloat(m.style.left)||0)+k[0]*30,t=(parseFloat(m.style.top)||0)+k[1]*30;
+  m.style.left=l+'px';m.style.top=t+'px';boxAt(xi,{x:l-10,y:t-10});
+});
+cv.addEventListener('keydown',e=>{
+  if(!e.target.closest('#cmf'))return;
+  if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();cmSave()}
+  else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ui.cmForm=null;renderCM();focusCM('.cme')}
+});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(ui.xc&&ui.xc.length&&!(cabSel()&&$('#cm')&&!$('#cm').hidden)){clearXC();return}if(ui.multi){ui.multi=null;ui.mname=null;renderMulti();paint();return}if(ui.link){ui.link=null;renderLink()}else if($('#cm')&&!$('#cm').hidden)closeCM()});
+function cabClick(e){
+  const b=e.target.closest('button');if(!b)return;const s=ui.sel;
+  if(b.dataset.cgo){const [d,p]=b.dataset.cgo.split(':');go(d,+p);return}
+  const a=b.dataset.act;
+  if(a==='xclose'){ui.xc.splice(+b.dataset.xi,1);renderXC();paint();return}
+  if(a==='xpromote'||a==='xmore'){const x=ui.xc[+b.dataset.xi];if(!x)return;const m=cabSel();ui.xc.splice(+b.dataset.xi,1);
+    if(m&&ui.cmOff!==m.d+':'+m.p){let at=ui.cmAt;if(!at){const el=pel(m.d,m.p),c=el?pc(el):{x:0,y:0};at={x:c.x-6,y:c.y+22}}ui.xc.push({d:m.d,p:m.p,at})}
+    ui.sel={k:'cab',d:x.d,p:x.p};ui.cmOff=null;ui.cmAt=x.at;ui.cmKey=x.d+':'+x.p;
+    if(a==='xmore'){ui.cmForm=null;ui.cmEdit=true;renderSide();paint();toSide();const f=$('#c-cn');if(f)f.focus({preventScroll:true});return}
+    ui.cmEdit=false;ui.cmForm=x.d+':'+x.p;renderSide();paint();focusCM('[data-mf="cn"]');return}
+  if(!cabSel())return;
+  if(a==='cmclose'){ui.cmEdit=false;closeCM()}
+  else if(a==='cmfit')fitCable();
+  else if(a==='cmform'){ui.cmForm=s.d+':'+s.p;renderCM();focusCM('[data-mf="cn"]')}
+  else if(a==='cmcancel'){ui.cmForm=null;renderCM();focusCM('.cme')}
+  else if(a==='cmsave')cmSave();
+  else if(a==='cmedit'){ui.sel={k:'cab',d:s.d,p:s.p};ui.cmEdit=true;renderSide();toSide();const f=$('#c-cn');if(f)f.focus({preventScroll:true})}
+  else if(a==='unplugc'){
+    if(ui.del!=='cab'){ui.del='cab';renderSide();return}
+    const A=dv(s.d),r=rec(s.d,s.p),B=dv(r.peer.d),pb=r.peer.p;ui.sel=null;ui.del=null;
+    mut(()=>{unlink(s.d,s.p);Object.assign(r,{t:'',peer:null,name:'',st:'empty',cn:'',ct:'',cl:''});return `已拔掉 ${A.label} ${pn(A,s.p)} ↔ ${B.label} ${pn(B,pb)} 這條線`});
+  }
+}
+cv.addEventListener('click',cabClick);$('#side').addEventListener('click',cabClick);
+function cabChange(e){
+  const s=ui.sel;if(!s||s.k!=='cab')return;
+  const en=e.target.dataset.e;
+  if(en){const r=rec(s.d,s.p);if(!r||!r.peer)return;const t=en==='a'?r:rec(r.peer.d,r.peer.p),v=e.target.value.trim();mut(()=>{t.lag=v;return v?`已設定 Trunk 群組 ${v}`:'已取消這個 port 的 Trunk 群組'});return}
+  const c=e.target.dataset.c;if(!c)return;
+  const r=rec(s.d,s.p);if(!r||!r.peer)return;const o=rec(r.peer.d,r.peer.p),v=e.target.value.trim();
+  mut(()=>{r[c]=o[c]=v;return '已更新這條線的資料'});
+}
+cv.addEventListener('change',cabChange);$('#side').addEventListener('change',cabChange);
+
+/* ---------- search ---------- */
+let found=[];
+function find(q){
+  q=q.trim().toLowerCase();if(!q)return[];
+  const out=[];
+  for(const d of S.devs){
+    if([d.label,d.brand,d.model].join(' ').toLowerCase().includes(q))out.push({d:d.id,p:null,t:d.label,s:`${d.brand} ${d.model}`});
+    S.P[d.id].forEach((r,i)=>{if(!r.t&&r.st!=='bad'&&!r.note)return;if([desc(r),r.loc,r.vlan,r.note,r.cn,r.cl,r.lag].join(' ').toLowerCase().includes(q))out.push({d:d.id,p:i+1,t:`${d.label} · ${pn(d,i+1)}`,s:`→ ${desc(r)}${r.loc?' · '+r.loc:''}`})});
+  }
+  return out.slice(0,12);
+}
+$('#q').addEventListener('input',e=>{
+  found=find(e.target.value);const qr=$('#qr'),has=e.target.value.trim();
+  qr.innerHTML=found.length?found.map((f,i)=>`<li><button type="button" data-i="${i}"><b>${esc(f.t)}</b><small>${esc(f.s)}</small></button></li>`).join(''):(has?'<li class="mut" style="padding:10px">找不到符合的設備或 port</li>':'');
+  qr.hidden=!has;
+});
+function searchOpen(on){const sp=$('#srp'),b=$('#sbtn');sp.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');if(on){$('#q').focus()}else{$('#q').value='';$('#qr').hidden=true;$('#qr').innerHTML=''}}
+$('#sbtn').addEventListener('click',()=>{const on=$('#srp').hidden;searchOpen(on);if(!on)$('#sbtn').focus()});
+$('#srp').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();searchOpen(false);$('#sbtn').focus()}});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&found.length){e.preventDefault();const f=found[0];searchOpen(false);go(f.d,f.p)}});
+$('#qr').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const f=found[+b.dataset.i];searchOpen(false);go(f.d,f.p)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sr')&&!$('#srp').hidden)searchOpen(false)});
+
+/* ---------- VLAN ---------- */
+/* VLAN field suggestions: always lists every VLAN, unlike a datalist that hides the rest once a value is chosen */
+let vlsIn=null,vlsOrig='',vlsDirty=false,vlsBusy=false;
+function vlsParse(v){v=String(v||'');if(/全部/.test(v))return{all:true,ids:[]};const ids=(v.match(/\d+/g)||[]).map(Number);return{all:false,ids:/trunk/i.test(v)?ids:ids.slice(0,1)}}
+function vlsFmt(all,ids){if(all)return'Trunk 全部';ids=[...new Set(ids)].sort((a,b)=>a-b);if(!ids.length)return'';if(ids.length===1){const e=VLS().list.find(x=>x.id===ids[0]);return e?`${e.id} ${e.n}`:String(ids[0])}return'Trunk '+ids.join(',')}
+function vlsOpts(){return VLS().list.slice().sort((a,b)=>a.id-b.id).map(e=>({v:`${e.id} ${e.n}`,c:e.c,id:e.id})).concat([{v:'Trunk 全部',c:VLS().trunk,all:true}])}
+function vlsShow(inp,filter){
+  const box=$('#vlsug'),raw=(inp.value||'').trim(),q=raw.toLowerCase(),all=vlsOpts(),cur=vlsParse(raw);
+  const isSel=!raw||vlsFmt(cur.all,cur.ids)===raw,list=filter&&q&&!isSel?all.filter(o=>o.v.toLowerCase().includes(q)):all;
+  if(!list.length){box.hidden=true;return}
+  const on=o=>o.all?cur.all:(!cur.all&&cur.ids.includes(o.id));
+  box.innerHTML=`<div class="vlh">可複選，選兩個以上會用 Trunk 顏色</div>`+list.map(o=>`<button type="button" role="option" data-vv="${esc(o.v)}"${o.all?' data-all="1"':` data-id="${o.id}"`} aria-selected="${on(o)}"${on(o)?' class="on"':''}><span class="ck" aria-hidden="true">${on(o)?'✓':''}</span><i style="background:${o.c}"></i>${esc(o.v)}</button>`).join('');
+  const b=inp.getBoundingClientRect(),h=Math.min(280,list.length*42+40);Object.assign(box.style,{left:b.left+'px',top:(b.bottom+4)+'px',minWidth:Math.max(220,b.width)+'px'});
+  if(b.bottom+h+10>innerHeight&&b.top>h+10)box.style.top=(b.top-4-h)+'px';
+  if(vlsIn!==inp){vlsOrig=inp.value;vlsDirty=false}
+  box.hidden=false;vlsIn=inp;
+}
+function vlsHide(){const inp=vlsIn;$('#vlsug').hidden=true;vlsIn=null;if(inp&&vlsDirty&&inp.value!==vlsOrig&&inp.isConnected)inp.dispatchEvent(new Event('change',{bubbles:true}));vlsDirty=false}
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input[data-vls]'))vlsShow(e.target,false)});
+document.addEventListener('click',e=>{if(e.target.matches&&e.target.matches('input[data-vls]')&&$('#vlsug').hidden)vlsShow(e.target,false)});
+document.addEventListener('input',e=>{if(!vlsBusy&&e.target.matches&&e.target.matches('input[data-vls]'))vlsShow(e.target,true)});
+document.addEventListener('focusout',e=>{if(e.target===vlsIn)setTimeout(()=>{if(vlsIn&&document.activeElement!==vlsIn)vlsHide()},0)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&vlsIn&&!$('#vlsug').hidden){vlsHide();e.stopPropagation()}},true);
+$('#vlsug').addEventListener('mousedown',e=>e.preventDefault());
+$('#vlsug').addEventListener('click',e=>{const b=e.target.closest('[data-vv]');if(!b||!vlsIn)return;const inp=vlsIn,cur=vlsParse(inp.value);
+  let v;if(b.dataset.all)v=cur.all?'':vlsFmt(true,[]);else{const id=+b.dataset.id,ids=cur.all?[]:cur.ids.slice(),i=ids.indexOf(id);if(i>=0)ids.splice(i,1);else ids.push(id);v=vlsFmt(false,ids)}
+  inp.value=v;vlsDirty=true;vlsBusy=true;inp.dispatchEvent(new Event('input',{bubbles:true}));vlsBusy=false;inp.focus();vlsShow(inp,false)});
+let vlEd=null,vlDel=0;
+const FXN={trunk:'Trunk',other:'其他',cxr:'跨區域 RJ45',cxf:'跨區域 光纖'};
+function openVl(k){
+  const V=VLS(),fx=['trunk','other','cxr','cxf'].includes(k),e=k==='new'||fx?null:V.list.find(x=>String(x.id)===k);
+  vlEd=k;vlDel=0;$('#vlp-msg').textContent='';$('#vlp-dq').hidden=true;
+  const fixed=fx;
+  $('#vlp-h').textContent=k==='new'?'新增 VLAN':fixed?`改「${FXN[k]}」的顏色`:`VLAN ${e.id} ${e.n}`;
+  $('#vlp-idr').hidden=k!=='new';$('#vlp-nr').hidden=fixed;$('#vlp-del').hidden=k==='new'||fixed;$('#vlp-del').textContent='刪除這個 VLAN';
+  $('#vlp-id').value='';$('#vlp-n').value=e?e.n:'';$('#vlp-c').value=k==='new'?autoCol():fixed?V[k]:e.c;
+  $('#vlp').hidden=false;(k==='new'?$('#vlp-id'):fixed?$('#vlp-c'):$('#vlp-n')).focus();
+}
+function closeVl(){$('#vlp').hidden=true;vlEd=null;vlDel=0}
+$('#vlp-x').addEventListener('click',closeVl);
+$('#cxp').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===$('#cxp')||(b&&b.id==='cxp-x')){cxClose();toast('沒有接這條線',false);return}
+  if(!b||!b.dataset.ct||!cxPend)return;const {d,p,d2,p2}=cxPend,ct=b.dataset.ct;cxClose();
+  mut(()=>{const m=setPeer(d,p,d2,p2);rec(d,p).ct=rec(d2,p2).ct=ct;return m+`（${ct}）`})});
+$('#cxp').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();cxClose();toast('沒有接這條線',false)}});
+$('#vlp').addEventListener('click',e=>{if(e.target.id==='vlp')closeVl()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&vlEd!=null)closeVl()});
+$('#vlp-auto').addEventListener('click',()=>{const k=vlEd,V=VLS(),cur=k&&V.list.find(x=>String(x.id)===k);const keep=cur?cur.c:null;if(cur)cur.c='#000000';$('#vlp-c').value=autoCol();if(cur)cur.c=keep});
+/* cables whose end port is set to exactly this VLAN (trunks that only carry it are left alone) */
+function vlCables(id){const out=[],seen=new Set();
+  Object.entries(S.P).forEach(([d,ps])=>ps.forEach((r,i)=>{if(!r.peer||/trunk/i.test(r.vlan||'')||parseInt(r.vlan,10)!==id)return;
+    const k=d+':'+(i+1),k2=r.peer.d+':'+r.peer.p,key=k<k2?k+'|'+k2:k2+'|'+k;if(seen.has(key))return;seen.add(key);out.push([d,i+1])}));return out}
+$('#vlp-del').addEventListener('click',()=>{
+  const k=vlEd,V=VLS(),e=V.list.find(x=>String(x.id)===k);if(!e)return;
+  const n=Object.values(S.P).reduce((a,ps)=>a+ps.filter(r=>parseInt(r.vlan,10)===e.id&&!/trunk/i.test(r.vlan||'')).length,0),cs=vlCables(e.id);
+  if(cs.length){$('#vlp-del').hidden=true;$('#vlp-dq').hidden=false;
+    $('#vlp-msg').textContent=`有 ${cs.length} 條線用 VLAN ${e.id} ${e.n}（${n} 個 port）。要一起拔掉這些線嗎？Trunk 線不算在內，不會被拔。`;
+    $('#vlp-delc').textContent=`刪除 VLAN，並拔掉這 ${cs.length} 條線`;$('#vlp-delk').textContent='只刪 VLAN，線留著改成「其他」';$('#vlp-delk').focus();return}
+  if(!vlDel){vlDel=1;$('#vlp-del').textContent='再按一次確認刪除';$('#vlp-msg').textContent=n?`有 ${n} 個 port 設成 VLAN ${e.id}，目前沒有接線。刪除後 port 上的 VLAN 不會被清掉。`:'';return}
+  vlDrop(e,false);
+});
+function vlDrop(e,cut){const V=VLS(),k=String(e.id);closeVl();ui.flt=fltKeys().filter(x=>x!==k);
+  mut(()=>{let m=0;if(cut){const cs=vlCables(e.id);cs.forEach(([d,p])=>unlink(d,p));m=cs.length}V.list=V.list.filter(x=>x!==e);return `已刪除 VLAN ${e.id} ${e.n}`+(cut?`，拔掉 ${m} 條線`:'，線改成「其他」顏色')})}
+$('#vlp-delc').addEventListener('click',()=>{const e=VLS().list.find(x=>String(x.id)===vlEd);if(e)vlDrop(e,true)});
+$('#vlp-delk').addEventListener('click',()=>{const e=VLS().list.find(x=>String(x.id)===vlEd);if(e)vlDrop(e,false)});
+$('#vlf').addEventListener('submit',ev=>{
+  ev.preventDefault();const k=vlEd,V=VLS(),c=$('#vlp-c').value,n=$('#vlp-n').value.trim();
+  if(FXN[k]&&k!=='new'){closeVl();mut(()=>{V[k]=c;return `已改 ${FXN[k]} 的顏色`});return}
+  if(k==='new'){const id=parseInt($('#vlp-id').value,10);
+    if(!(id>=1&&id<=4094)){$('#vlp-msg').textContent='VLAN 編號要是 1 到 4094';$('#vlp-id').focus();return}
+    if(V.list.some(x=>x.id===id)){$('#vlp-msg').textContent=`VLAN ${id} 已經有了，長按圖例上的它就能改`;$('#vlp-id').focus();return}
+    if(!n){$('#vlp-msg').textContent='請填名稱';$('#vlp-n').focus();return}
+    closeVl();mut(()=>{V.list.push({id,n,c});return `已新增 VLAN ${id} ${n}`});return}
+  const e=V.list.find(x=>String(x.id)===k);if(!e)return closeVl();
+  if(!n){$('#vlp-msg').textContent='請填名稱';$('#vlp-n').focus();return}
+  closeVl();mut(()=>{e.n=n;e.c=c;return `已更新 VLAN ${e.id} ${n}`});
+});
+/* ---------- boot ---------- */
+function route(){
+  const h=location.hash.slice(1);
+  const v=h.startsWith('area-')&&ar(h.slice(5))?h.slice(5):'all';
+  if(v!==ui.view)setView(v);
+}
+/* ---------- server storage: GET/PUT /api/state with a version number so two editors don't overwrite each other ---------- */
+const emptyState=()=>({areas:[{id:'a1',name:'機房'}],racks:[],devs:[],P:{}});
+let ver=0,dirty=false,saving=false,saveT=0,warned=false;
+function save(){dirty=true;$('#savest')&&($('#savest').textContent='儲存中…');clearTimeout(saveT);saveT=setTimeout(flush,400)}
+async function flush(){
+  if(saving){saveT=setTimeout(flush,300);return}
+  if(!dirty)return;saving=true;dirty=false;
+  try{
+    const r=await fetch('api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:ver,S})});
+    if(r.status===409){const j=await r.json();ver=j.version;S=j.S||emptyState();undo.length=0;ui.sel=null;ui.link=null;if(ui.view!=='all'&&!ar(ui.view))ui.view='all';render(true);toast('別人剛剛也改了資料，已載入最新的版本，你剛才那一步沒有存，請再做一次',false)}
+    else if(!r.ok)throw new Error(r.status);
+    else{ver=(await r.json()).version;warned=false;$('#savest')&&($('#savest').textContent='已儲存')}
+  }catch(e){dirty=true;if(!warned){warned=true;toast('沒存到伺服器，連線恢復後會自動再存',false)}saveT=setTimeout(flush,3000)}
+  finally{saving=false}
+}
+async function poll(){
+  if(dirty||saving||document.hidden)return;
+  try{const r=await fetch('api/version');if(!r.ok)return;const v=(await r.json()).version;
+    if(v!==ver&&!dirty&&!saving){const j=await (await fetch('api/state')).json();if(dirty||saving)return;ver=j.version;S=j.S||emptyState();if(ui.view!=='all'&&!ar(ui.view))ui.view='all';if(ui.sel&&ui.sel.id&&ui.sel.k==='dev'&&!dv(ui.sel.id))ui.sel=null;render();toast('已載入其他人更新的資料',false)}}catch(e){}
+}
+addEventListener('beforeunload',e=>{if(dirty||saving){e.preventDefault();e.returnValue=''}});
+async function start(){
+  try{const j=await (await fetch('api/state')).json();ver=j.version||0;S=j.S||emptyState()}
+  catch(e){S=emptyState();toast('連不到伺服器，現在看到的是空白畫面，改了也存不起來',false)}
+  const h=location.hash.slice(1);ui.view=h.startsWith('area-')&&ar(h.slice(5))?h.slice(5):'all';
+  render('instant');
+  addEventListener('hashchange',route);
+  if(document.fonts)document.fonts.ready.then(()=>{layoutRacks();sizeSvg();drawCables();paint();focusArea(ui.view,true)});
+  setInterval(poll,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+}
+start();
+}
+</script>
+</body>
+</html>

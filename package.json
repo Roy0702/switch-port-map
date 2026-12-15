@@ -1,0 +1,9 @@
+{
+  "name": "switch-port-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Switch 接口地圖：機櫃 2.5D 視圖與 port 對應管理",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node --disable-warning=ExperimentalWarning server.js" }
+}

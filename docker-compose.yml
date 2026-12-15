@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    image: switch-port-map:latest
+    restart: unless-stopped
+    environment:
+      - DATA_DIR=/data
+    volumes:
+      - spm-data:/data
+    ports:
+      # 內網直接開 http://192.168.200.4 ；外部走 Cloudflare Tunnel
+      - "80:3000"
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    depends_on:
+      - app
+
+volumes:
+  spm-data:

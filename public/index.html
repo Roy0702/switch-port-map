@@ -1016,8 +1016,13 @@ function moveDev(){['#dropbox','#dropbox2'].forEach(q=>{const e=$(q);if(e)e.hidd
 const tol=e=>e&&e.pointerType==='touch'?12:6;
 function portUnder(x,y){return document.elementsFromPoint(x,y).find(n=>n.classList&&n.classList.contains('port'))||null}
 const hitOf=t=>t&&t.closest?t.closest('path.hit'):null;
-let hovT=0,hovF=0;const paintSoon=()=>{if(!hovF)hovF=requestAnimationFrame(()=>{hovF=0;paint()})};
-function setHover(h){clearTimeout(hovT);if(!h){if(ui.hover)hovT=setTimeout(()=>{ui.hover=null;paintSoon()},180);return}const k=h.d+':'+h.p,k0=ui.hover?ui.hover.d+':'+ui.hover.p:'';ui.hover=h;if(k!==k0)paintSoon()}
+/* hover only lights a cable/port once the pointer rests on it (HOVER_IN ms), so a quick sweep across many cables changes nothing on screen */
+const HOVER_IN=100,HOVER_OUT=180;
+let hovT=0,hovF=0,hovP='';const paintSoon=()=>{if(!hovF)hovF=requestAnimationFrame(()=>{hovF=0;paint()})};
+function setHover(h){const k=h?h.d+':'+h.p:'',k0=ui.hover?ui.hover.d+':'+ui.hover.p:'';
+  if(k===k0){clearTimeout(hovT);hovT=0;hovP=k;return}
+  if(hovT&&k===hovP)return;
+  clearTimeout(hovT);hovP=k;hovT=setTimeout(()=>{hovT=0;ui.hover=h;paintSoon()},h?HOVER_IN:HOVER_OUT)}
 cv.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch'||drag||pan||pinch)return;
   let el=e.target.closest('.port');const hit=hitOf(e.target);
@@ -1026,7 +1031,7 @@ cv.addEventListener('pointermove',e=>{
   if(hit){const [d,p]=hit.dataset.h.split(':');setHover({d,p:+p});tipCable(d,+p,e);return}
   setHover(null);tip(null);
 });
-cv.addEventListener('pointerleave',()=>{clearTimeout(hovT);if(ui.hover){ui.hover=null;paint()}tip(null)});
+cv.addEventListener('pointerleave',()=>{clearTimeout(hovT);hovT=0;hovP='';if(ui.hover){ui.hover=null;paint()}tip(null)});
 cv.addEventListener('pointerdown',e=>{
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pts.size===2){

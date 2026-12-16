@@ -43,6 +43,7 @@ input,select{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(
 .sidehd button{min-height:36px;padding:0 10px;border:0;background:none;color:var(--mut);font-weight:600;cursor:pointer;border-radius:8px}
 .sidehd button:hover{background:var(--pale);color:var(--ink)}
 @media(max-width:980px){.sideopen,.sidehd{display:none}}
+
 @media(min-width:981px){
   html,body{height:100%}
   body{display:flex;flex-direction:column;overflow:hidden}
@@ -330,6 +331,40 @@ body.dragr .gcell{display:block}body.dragr .racks>.gk{display:none}
 .uside:hover,.uside:focus-visible{border-style:solid;border-color:#c792ff;color:#fff;background:rgba(199,146,255,.28)}
 .rk.v .uside{left:50%;top:calc(100% + 90px);transform:translateX(-50%)}
 .oth{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 12px}.oth small{color:var(--mut);width:100%}
+/* phone / tablet layout */
+.asel,.mmenu,.monly,.shd{display:none}
+@media(min-width:981px){
+  .bmore{display:contents}
+  .bar>.chips{order:0}.bmore>.tools{order:1}.bar>.sr{order:2}.bar>#savest{order:3}.bmore>.vk{order:4}
+}
+@media(max-width:980px){
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  .app{flex:1;min-height:0;display:flex;flex-direction:column}
+  main{flex:1;min-height:0;display:flex;flex-direction:column}
+  .cvw{flex:1;min-height:0}
+  #cv{height:100%!important;min-height:0}
+  .bar{flex-wrap:nowrap;position:relative;z-index:30;padding:6px 10px;gap:8px;min-height:0}
+  .bar>.chips{flex:1;min-width:0;margin:0}
+  .chips>button{display:none}
+  .asel{display:block;width:100%;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px}
+  .bar .sbtn{width:40px;height:40px}
+  .bar>#savest{font-size:12px}
+  .mmenu{display:block;min-height:40px;padding:0 12px;flex:none}
+  .mmenu[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}
+  .bmore{display:none;position:absolute;top:100%;left:0;right:0;max-height:70dvh;overflow:auto;background:var(--pale);border-bottom:1px solid var(--line);box-shadow:0 16px 32px rgba(0,0,0,.35);padding:10px 12px 14px;gap:10px}
+  body.mopen .bmore{display:grid}
+  .bmore .tools .monly{display:inline-flex;align-items:center}
+  .bmore .tools .btn,.bmore .zm button,.bmore .tg{min-height:40px}
+  .hint{display:none}
+  #side{position:fixed;left:0;right:0;bottom:0;z-index:35;max-height:58dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line)!important;border-bottom:0!important;border-radius:16px 16px 0 0;box-shadow:0 -14px 40px rgba(0,0,0,.45);padding:0 14px 18px;gap:12px}
+  #side:not(.open){display:none}
+  #side.drag{transition:none}
+  .shd{display:flex;position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -14px;padding:6px 8px 4px 14px;align-items:center;justify-content:flex-end;touch-action:none;cursor:grab;min-height:44px}
+  .shd::before{content:"";position:absolute;left:50%;top:7px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--line)}
+  .shd button{min-height:36px;padding:0 12px;border:0;background:none;color:var(--mut);font-weight:600;cursor:pointer;border-radius:8px}
+  #mbar{bottom:12px}
+}
 </style>
 </head>
 <body>
@@ -504,22 +539,23 @@ function render(refocus){lagCache=null;
   requestAnimationFrame(()=>{if(fixPos())return;layoutRacks();sizeSvg();drawCables();paint();if(refocus)focusArea(ui.view,refocus==='instant')});
   renderLink();renderSide();
 }
-function chips(){return `<div class="chips" role="group" aria-label="區域"><button type="button" data-view="all" aria-pressed="${ui.view==='all'}">全部</button>${S.areas.map(a=>`<button type="button" data-view="${a.id}" aria-pressed="${ui.view===a.id}">${esc(a.name)}</button>`).join('')}<button type="button" class="addc" data-act="newarea">＋ 新增區域</button></div>`}
+function chips(){return `<div class="chips" role="group" aria-label="區域"><button type="button" data-view="all" aria-pressed="${ui.view==='all'}">全部</button>${S.areas.map(a=>`<button type="button" data-view="${a.id}" aria-pressed="${ui.view===a.id}">${esc(a.name)}</button>`).join('')}<button type="button" class="addc" data-act="newarea">＋ 新增區域</button><select class="asel" aria-label="區域"><option value="all"${ui.view==='all'?' selected':''}>全部區域</option>${S.areas.map(a=>`<option value="${a.id}"${ui.view===a.id?' selected':''}>${esc(a.name)}</option>`).join('')}</select></div>`}
 function renderBar(){
   {const k=$('#keep'),sr=document.querySelector('.sr'),st=$('#savest');if(sr)k.appendChild(sr);if(st)k.appendChild(st)}
-  $('#bar').innerHTML=`${chips()}
-  <div class="tools"><label class="tg"><input type="checkbox" id="cbl"${ui.cables?' checked':''}>顯示線路</label>
+  $('#bar').innerHTML=`${chips()}<i id="srslot" hidden></i><button type="button" class="btn mmenu" data-act="mmenu" aria-expanded="${ui.mmenu?'true':'false'}" aria-controls="bmore">選單</button><div class="bmore" id="bmore">
+  <div class="tools"><button class="btn monly" type="button" data-act="newarea">＋ 新增區域</button><button class="btn monly" type="button" data-act="mside">區域總覽</button><label class="tg"><input type="checkbox" id="cbl"${ui.cables?' checked':''}>顯示線路</label>
   <button class="btn" type="button" data-act="arealay" aria-pressed="${S.areasV?'true':'false'}">${S.areasV?'區域：上下排':'區域：左右排'}</button>
   <div class="zm" role="group" aria-label="縮放"><button type="button" data-z="-1" aria-label="縮小">−</button><button type="button" data-z="0">符合畫面</button><button type="button" data-z="1" aria-label="放大">＋</button></div>
   <button class="btn" type="button" data-act="undo"${undo.length?'':' disabled'}>復原</button></div>
-  <div class="vk">VLAN：${VLS().list.slice().sort((a,b)=>a.id-b.id).map(e=>`<button type="button" class="vi" data-vl="${e.id}" title="點一下只看 VLAN ${e.id}，長按改名稱或顏色"><i style="background:${e.c}"></i>${e.id} ${esc(e.n)}</button>`).join('')}<button type="button" class="vi" data-vl="trunk" title="點一下只看 Trunk，長按改顏色"><i style="background:${VLS().trunk}"></i>Trunk</button><button type="button" class="vi" data-vl="other" title="點一下只看其他，長按改顏色"><i style="background:${VLS().other}"></i>其他</button><button type="button" class="vadd" data-vl="new">＋ VLAN</button></div><div class="vk">跨區域連線：<button type="button" class="vi" data-vl="cxr" data-flt="cxr" title="點一下只看跨區域 RJ45，長按改顏色"><i class="vx" style="border-top-color:${VLS().cxr}" aria-hidden="true"></i>RJ45</button><button type="button" class="vi" data-vl="cxf" data-flt="cxf" title="點一下只看跨區域光纖，長按改顏色"><i class="vx" style="border-top-color:${VLS().cxf}" aria-hidden="true"></i>光纖</button></div><div class="vk lgrow">Port Trunk：${lagLegend()}</div>`;
-  {const t=$('#bar .tools'),k=$('#keep');t.appendChild(k.querySelector('.sr'));t.appendChild(k.querySelector('#savest'))}
+  <div class="vk">VLAN：${VLS().list.slice().sort((a,b)=>a.id-b.id).map(e=>`<button type="button" class="vi" data-vl="${e.id}" title="點一下只看 VLAN ${e.id}，長按改名稱或顏色"><i style="background:${e.c}"></i>${e.id} ${esc(e.n)}</button>`).join('')}<button type="button" class="vi" data-vl="trunk" title="點一下只看 Trunk，長按改顏色"><i style="background:${VLS().trunk}"></i>Trunk</button><button type="button" class="vi" data-vl="other" title="點一下只看其他，長按改顏色"><i style="background:${VLS().other}"></i>其他</button><button type="button" class="vadd" data-vl="new">＋ VLAN</button></div><div class="vk">跨區域連線：<button type="button" class="vi" data-vl="cxr" data-flt="cxr" title="點一下只看跨區域 RJ45，長按改顏色"><i class="vx" style="border-top-color:${VLS().cxr}" aria-hidden="true"></i>RJ45</button><button type="button" class="vi" data-vl="cxf" data-flt="cxf" title="點一下只看跨區域光纖，長按改顏色"><i class="vx" style="border-top-color:${VLS().cxf}" aria-hidden="true"></i>光纖</button></div><div class="vk lgrow">Port Trunk：${lagLegend()}</div></div>`;
+  {const t=$('#srslot'),k=$('#keep');t.replaceWith(k.querySelector('.sr'),k.querySelector('#savest'))}
   fltMark();
   $('#vlans').innerHTML=VLS().list.slice().sort((a,b)=>a.id-b.id).map(e=>`<option value="${e.id} ${esc(e.n)}">`).join('')+'<option value="Trunk 全部">';
 }
 function markCur(){
   document.querySelectorAll('.zone').forEach(z=>z.classList.toggle('cur',z.dataset.area===ui.view));
   document.querySelectorAll('#bar [data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===ui.view));
+  {const q=$('#bar .asel');if(q)q.value=ui.view}
   const want=ui.view==='all'?'#all':'#area-'+ui.view;if(location.hash!==want)history.replaceState(null,'',want);
 }
 /* ---------- Ctrl multi-select -> Trunk ---------- */
@@ -726,7 +762,8 @@ function renderSide(){
   else if(s&&(s.k==='rack'&&rk(s.id)||s.k==='newrack'&&ar(s.area)))kind='rack';
   else if(s&&s.k==='newarea')kind='newarea';
   const key=kind+':'+JSON.stringify(s&&!OVERVIEW.has(kind)?s:null);
-  if(!OVERVIEW.has(kind)&&key!==ui.sideKey)ui.sideHide=false;ui.sideKey=key;
+  if(!OVERVIEW.has(kind)&&key!==ui.sideKey){ui.sideHide=false;ui.sheetKey=key}ui.sideKey=key;
+  el.classList.toggle('open',ui.sheetKey===key);
   el.hidden=!!ui.sideHide;$('#sideopen').hidden=!ui.sideHide;
   if(s&&s.k==='cab'&&ui.cmEdit&&rec(s.d,s.p)&&rec(s.d,s.p).peer)el.innerHTML=sideCable(s.d,s.p);
   else if(s&&s.k==='port'&&rec(s.d,s.p))el.innerHTML=sidePort(s.d,s.p);
@@ -734,7 +771,7 @@ function renderSide(){
   else if(s&&(s.k==='rack'&&rk(s.id)||s.k==='newrack'&&ar(s.area)))el.innerHTML=sideRack();
   else if(s&&s.k==='newarea')el.innerHTML=sideNewArea();
   else el.innerHTML=ui.view==='all'||!ar(ui.view)?sideAll():sideArea();
-  el.insertAdjacentHTML('afterbegin','<div class="sidehd"><button type="button" data-act="sidehide" title="收起面板，讓地圖更大">收起 ›</button></div>');
+  el.insertAdjacentHTML('afterbegin','<div class="shd"><button type="button" data-act="sheetx">關閉</button></div><div class="sidehd"><button type="button" data-act="sidehide" title="收起面板，讓地圖更大">收起 ›</button></div>');
   renderCM();
 }
 function faultList(devs){
@@ -856,7 +893,7 @@ function clearXC(){if(ui.xc&&ui.xc.length){ui.xc=[];renderXC();paint()}}
 function renderCM(){
   renderXC();
   const m=$('#cm'),s=cabSel();if(!m)return;
-  if(!s||ui.cmOff===s.d+':'+s.p){m.hidden=true;return}
+  if(!s||ui.cmOff===s.d+':'+s.p||innerWidth<981){m.hidden=true;return}
   const r=rec(s.d,s.p),first=ui.cmKey!==s.d+':'+s.p;
   m.innerHTML=cableHTML(s.d,s.p);m.style.setProperty('--vc',vcol(r.vlan));m.hidden=false;
   let at=ui.cmAt;
@@ -942,7 +979,7 @@ function sideRack(){
 }
 
 /* ---------- interactions ---------- */
-function selectCable(d,p,pt){ui.cmOff=null;ui.cmForm=null;if(pt){const b=$('#inner').getBoundingClientRect();pt={x:(pt.x-b.left)/cam.z,y:(pt.y-b.top)/cam.z}}const same=ui.sel&&ui.sel.k==='cab'&&ui.sel.d===d&&ui.sel.p===p;ui.sel={k:'cab',d,p};if(!same)ui.cmEdit=false;ui.cmAt=pt||null;ui.cmKey=null;ui.del=null;ui.link=null;renderLink();tip(null);renderSide();paint()}
+function selectCable(d,p,pt){ui.cmOff=null;ui.cmForm=null;if(pt){const b=$('#inner').getBoundingClientRect();pt={x:(pt.x-b.left)/cam.z,y:(pt.y-b.top)/cam.z}}const same=ui.sel&&ui.sel.k==='cab'&&ui.sel.d===d&&ui.sel.p===p;ui.sel={k:'cab',d,p};if(!same)ui.cmEdit=false;if(innerWidth<981)ui.cmEdit=true;ui.cmAt=pt||null;ui.cmKey=null;ui.del=null;ui.link=null;renderLink();tip(null);ui.sideKey=null;renderSide();paint()}
 function closeCM(){ui.cmEdit=false;ui.cmForm=null;if(ui.sel&&ui.sel.k==='port'){ui.cmOff=ui.sel.d+':'+ui.sel.p;renderCM();const el=pel(ui.sel.d,ui.sel.p);if(el)el.focus({preventScroll:true});return}if(ui.sel&&ui.sel.k==='cab'){const k=ui.sel;ui.sel=null;ui.del=null;renderSide();paint();const el=pel(k.d,k.p);if(el)el.focus({preventScroll:true})}}
 function fitCable(){const s=cabSel();if(!s)return;const r=rec(s.d,s.p),a=pel(s.d,s.p),b=r&&r.peer&&pel(r.peer.d,r.peer.p);if(!a||!b)return;
   const A=pc(a),B=pc(b),x=Math.min(A.x,B.x),y=Math.min(A.y,B.y)-(areaOf(dv(s.d))!==areaOf(dv(r.peer.d))?260:40);
@@ -950,7 +987,7 @@ function fitCable(){const s=cabSel();if(!s)return;const r=rec(s.d,s.p),a=pel(s.d
 function setView(id,instant){ui.view=id;ui.del=null;markCur();renderSide();focusArea(id,instant)}
 function go(d,p){
   const dev=dv(d);if(!dev)return;
-  ui.view=areaOf(dev);ui.sel=p?{k:'port',d,p}:{k:'dev',id:d};ui.link=null;ui.hover=null;
+  ui.view=areaOf(dev);ui.sel=p?{k:'port',d,p}:{k:'dev',id:d};ui.link=null;ui.hover=null;ui.sideKey=null;
   markCur();renderLink();renderSide();paint();
   if(p)focusPort(d,p);else focusArea(ui.view);
 }
@@ -960,12 +997,12 @@ function portClick(d,p){
     const L=ui.link;ui.link=null;
     if(L.d===d&&L.p===p){renderLink();return}
     const err=canPeer(L.d,L.p,d,p);if(err){toast(err,false);renderLink();return}
-    ui.sel={k:'port',d:L.d,p:L.p};
+    ui.sel={k:'port',d:L.d,p:L.p};ui.sideKey=null;
     linkAsk(L.d,L.p,d,p);return;
   }
   ui.sel={k:'port',d,p};ui.cmAt=null;ui.cmKey=null;ui.cmOff=null;ui.cmEdit=false;ui.cmForm=null;
   const a=areaOf(dv(d));if(a!==ui.view){ui.view=a;markCur()}
-  renderSide();paint();
+  ui.sideKey=null;renderSide();paint();
 }
 function tip(el,e){
   const t=$('#tip');if(!el){t.hidden=true;return}
@@ -1153,7 +1190,7 @@ function endPtr(e){
     const still=e.type!=='pointercancel'&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<tol(e);
     if(g.cab&&still){if(g.lp)return;const [d,p]=g.cab.split(':');if(g.mod)addXC(d,+p,{x:e.clientX,y:e.clientY});else{ui.xc=[];selectCable(d,+p,{x:e.clientX,y:e.clientY})}}
     else if(g.dev&&still){if(ui.multi){ui.multi=null;renderMulti()}locateDev(g.dev)}
-    else if(still)clearFocus()
+    else if(still)(innerWidth<981?sheetClose:clearFocus)()
     return}
   clearTimeout(lpT);if(!drag)return;const g=drag;drag=null;
   const tmp=$('#tmp');if(tmp)tmp.setAttribute('d','');
@@ -1176,7 +1213,7 @@ cv.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.pin){const id=b.dataset.pin;ui.unpin=ui.unpin===id?null:id;paint();toast(ui.unpin?`已解開 ${dv(id).label}，按住它拖到別的 U 或機櫃`:`已固定 ${dv(id).label}`,false);const nb=document.querySelector(`.pin[data-pin="${id}"]`);if(nb)nb.focus({preventScroll:true});return}
   if(b.dataset.loc){locateDev(b.dataset.loc);return}
-  if(b.dataset.dev){ui.sel={k:'dev',id:b.dataset.dev};ui.del=null;ui.link=null;const a=areaOf(dv(b.dataset.dev));if(a!==ui.view){ui.view=a;markCur()}renderSide();paint();return}
+  if(b.dataset.dev){ui.sel={k:'dev',id:b.dataset.dev};ui.del=null;ui.link=null;const a=areaOf(dv(b.dataset.dev));if(a!==ui.view){ui.view=a;markCur()}ui.sideKey=null;renderSide();paint();return}
   if(b.dataset.shelfadd){const sf=dv(b.dataset.shelfadd);ui.sel={k:'newdev',shelf:sf.id,r:sf.rack,u:sf.u};ui.link=null;const a=rk(sf.rack).area;if(a!==ui.view){ui.view=a;markCur()}renderSide();toSide();return}
   if(b.dataset.add){const [r,u,f]=b.dataset.add.split(':');ui.sel={k:'newdev',r,u:+u,face:f==='b'?'b':'f'};ui.link=null;const a=rk(r).area;if(a!==ui.view){ui.view=a;markCur()}renderSide();toSide();return}
   if(b.dataset.showu){const id=b.dataset.showu,r=rk(id);ui.showU[id]=!ui.showU[id];render();toast(`${r.name} ${ui.showU[id]?'已顯示':'已隱藏'}未使用的 U`,false);const nb=document.querySelector(`[data-showu="${id}"]`);if(nb)nb.focus({preventScroll:true});return}
@@ -1186,10 +1223,12 @@ cv.addEventListener('click',e=>{
   if(b.dataset.act==='newarea'){ui.sel={k:'newarea'};renderSide();toSide()}
 });
 $('#sideopen').addEventListener('click',()=>{ui.sideHide=false;renderSide();const b=$('#side .sidehd button');if(b)b.focus()});
-function toSide(){ui.sideHide=false;$('#side').hidden=false;$('#sideopen').hidden=true;if(innerWidth<981)$('#side').scrollIntoView({behavior:reduce?'auto':'smooth'});const f=$('#side input');if(f&&innerWidth>=981)f.focus({preventScroll:true})}
+function toSide(){ui.sideHide=false;$('#side').hidden=false;$('#sideopen').hidden=true;if(innerWidth<981){ui.sheetKey=ui.sideKey;$('#side').classList.add('open');$('#side').scrollTop=0;mMenu(false)}const f=$('#side input');if(f&&innerWidth>=981)f.focus({preventScroll:true})}
 $('#bar').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.view){ui.sel=null;ui.link=null;renderLink();setView(b.dataset.view);return}
+  if(b.dataset.act==='mmenu'){mMenu(!ui.mmenu);return}
+  if(b.dataset.act==='mside'){ui.sel=null;ui.link=null;renderLink();renderSide();paint();toSide();return}
   if(b.dataset.act==='newarea'){ui.sel={k:'newarea'};renderSide();toSide();return}
   if(b.dataset.act==='undo'){doUndo();return}
   if(b.dataset.vl==='new'){openVl('new');return}
@@ -1200,7 +1239,17 @@ $('#bar').addEventListener('click',e=>{
 $('#bar').addEventListener('pointerdown',e=>{const b=e.target.closest('.vk .vi[data-vl]');if(!b)return;clearTimeout(vlLpT);vlLpDone=false;vlLpT=setTimeout(()=>{vlLpDone=true;openVl(b.dataset.vl)},550)});
 ['pointerup','pointerleave','pointercancel'].forEach(t=>$('#bar').addEventListener(t,()=>clearTimeout(vlLpT)));
 $('#bar').addEventListener('contextmenu',e=>{const b=e.target.closest('.vk .vi[data-vl]');if(!b)return;e.preventDefault();clearTimeout(vlLpT);if(!vlLpDone)openVl(b.dataset.vl);vlLpDone=false});
-$('#bar').addEventListener('change',e=>{if(e.target.id==='cbl'){ui.cables=e.target.checked;drawCables();paint()}});
+$('#bar').addEventListener('change',e=>{if(e.target.id==='cbl'){ui.cables=e.target.checked;drawCables();paint()}
+  if(e.target.classList.contains('asel')){mMenu(false);ui.sel=null;ui.link=null;renderLink();setView(e.target.value)}});
+function mMenu(on){on=!!on;if(!!ui.mmenu===on)return;ui.mmenu=on;document.body.classList.toggle('mopen',on);const b=$('#bar .mmenu');if(b)b.setAttribute('aria-expanded',on)}
+document.addEventListener('pointerdown',e=>{if(ui.mmenu&&!e.target.closest('#bar'))mMenu(false)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.mmenu){mMenu(false);const b=$('#bar .mmenu');if(b)b.focus()}});
+function sheetClose(){ui.sheetKey=null;if(ui.sel||ui.unpin||ui.link||ui.multi||(ui.xc&&ui.xc.length))clearFocus();else renderSide()}
+{let sy=null,sdy=0;const sd=$('#side');
+ sd.addEventListener('pointerdown',e=>{if(!e.target.closest('.shd')||e.target.closest('button'))return;sy=e.clientY;sdy=0;sd.classList.add('drag');try{sd.setPointerCapture(e.pointerId)}catch(_){}});
+ sd.addEventListener('pointermove',e=>{if(sy==null)return;sdy=Math.max(0,e.clientY-sy);sd.style.transform=sdy?`translateY(${sdy}px)`:''});
+ const end=()=>{if(sy==null)return;sy=null;sd.classList.remove('drag');sd.style.transform='';if(sdy>70)sheetClose();sdy=0};
+ sd.addEventListener('pointerup',end);sd.addEventListener('pointercancel',end)}
 $('#linkbar').addEventListener('click',e=>{if(e.target.closest('[data-act=cancellink]')){ui.link=null;renderLink()}});
 $('#side').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -1214,8 +1263,9 @@ $('#side').addEventListener('click',e=>{
   if(b.dataset.add){const [r,u,f]=b.dataset.add.split(':');ui.sel={k:'newdev',r,u:+u,face:f==='b'?'b':'f'};ui.link=null;renderSide();toSide();return}
   const a=b.dataset.act;if(!a)return;
   const s=ui.sel;
+  if(a==='sheetx'){sheetClose();return}
   if(a==='close'){ui.sel=null;ui.del=null;renderSide();paint()}
-  else if(a==='link'){ui.link={d:s.d,p:s.p};renderLink();toast('請點要接過去的 port',false)}
+  else if(a==='link'){ui.link={d:s.d,p:s.p};renderLink();if(innerWidth<981){ui.sheetKey=null;$('#side').classList.remove('open')}toast('請點要接過去的 port',false)}
   else if(a==='clrport'){clrOpen(s.d,s.p,b)}
   else if(a==='clrdev'){clrDevOpen(s.id,b)}
   else if(a==='unplug'){mut(()=>{const r=rec(s.d,s.p);unlink(s.d,s.p);Object.assign(r,{t:'',peer:null,name:'',st:r.st==='bad'?'bad':'empty'});return `已拔掉 ${dv(s.d).label} ${pn(dv(s.d),s.p)} 的線`})}

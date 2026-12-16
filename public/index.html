@@ -168,6 +168,7 @@ body.dragr .gcell{display:block}body.dragr .racks>.gk{display:none}
 .nk{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;border:1px dashed var(--line);border-radius:8px;padding:8px 12px 10px;margin:0}
 .nk legend{font-size:14px;font-weight:600;color:var(--acc);padding:0 4px}
 .nk small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.nk .acts{grid-column:1/-1;margin:2px 0 0}
 .nk input[type=color]{padding:2px;height:44px}
 .rk.moving{z-index:30;opacity:.88;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
 .rk.insb::before{content:'';position:absolute;left:-114px;top:0;bottom:0;width:8px;border-radius:4px;background:#ffd24a;box-shadow:0 0 18px #ffd24a}
@@ -877,7 +878,7 @@ function sideDev(){
   const s=ui.sel,d=s.k==='dev'?dv(s.id):null;
   const v=d||(s.shelf?{kind:'nas',brand:'',model:'',label:'',ports:2,shelf:s.shelf,rack:dv(s.shelf).rack,u:dv(s.shelf).u}:{kind:'sw',brand:'',model:'',label:'',ports:24,rack:s.r,u:s.u,face:s.face});
   const std=[1,2,4,8,16,24,48],cus=!std.includes(v.ports),hcus=H(v)>4,desk=!!v.shelf,sh=v.kind==='shelf';
-  const kinds=desk?deskKinds():rackKinds(),newk=`<option value="__new">＋ 新增類別…</option>`,newf=`<fieldset class="full nk" id="nk" hidden><legend>新類別</legend><label>類別名稱<input id="f-kn" placeholder="例如 攝影機主機"></label><label>顏色<input id="f-kc" type="color" value="#4fb3a9"></label>${desk?'':'<label>預設佔幾 U<input id="f-kh" type="number" min="1" max="20" placeholder="空白＝桌上型"></label>'}<small>沒填 U 數就是桌上型，跟一般 NAS 一樣放在機櫃層板上。</small></fieldset>`;
+  const kinds=desk?deskKinds():rackKinds(),newk=`<option value="__new">＋ 新增類別…</option>`,newf=`<fieldset class="full nk" id="nk" hidden><legend>新類別</legend><label>類別名稱<input id="f-kn" placeholder="例如 攝影機主機"></label><label>顏色<input id="f-kc" type="color" value="#4fb3a9"></label>${desk?'':'<label>預設佔幾 U<input id="f-kh" type="number" min="1" max="20" placeholder="空白＝桌上型"></label>'}<small>沒填 U 數就是桌上型，跟一般 NAS 一樣放在機櫃層板上。</small><div class="acts full"><button class="btn pri" type="button" data-act="addkind">新增類別</button><button class="btn" type="button" data-act="nkcancel">取消</button></div></fieldset>`;
   if(desk)return `<h2>${d?esc(d.label):'放設備到層板'}</h2>
   <p class="msg" style="color:var(--mut)">放在 ${esc(shN(dv(v.shelf)))}上</p>
   <form class="fg" id="fdev">
@@ -1184,6 +1185,8 @@ $('#bar').addEventListener('change',e=>{if(e.target.id==='cbl'){ui.cables=e.targ
 $('#linkbar').addEventListener('click',e=>{if(e.target.closest('[data-act=cancellink]')){ui.link=null;renderLink()}});
 $('#side').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.act==='addkind'){addKindNow();return}
+  if(b.dataset.act==='nkcancel'){const k=$('#f-kind');if(k){k.selectedIndex=0;k.dispatchEvent(new Event('change',{bubbles:true}))}fail('');return}
   if(b.dataset.act==='sidehide'){ui.sideHide=true;renderSide();$('#sideopen').focus();return}
   if(b.dataset.go){const [d,p]=b.dataset.go.split(':');go(d,+p);return}
   if(b.dataset.cab){const [d,p]=b.dataset.cab.split(':');selectCable(d,+p);return}
@@ -1214,6 +1217,23 @@ $('#side').addEventListener('click',e=>{
   }
 });
 const val=id=>$('#'+id).value.trim();
+/* "新增類別" button inside the new-category box: save the category on its own, then pick it in the device form and keep what was already typed */
+function addKindNow(){
+  const s=ui.sel;if(!s)return;const cur=s.k==='dev'?s.id:null,shelfId=cur?dv(cur).shelf:s.shelf;
+  const kn=val('f-kn'),khv=$('#f-kh')?val('f-kh'):'',kh=khv===''?null:Math.round(+khv);
+  if(!kn){fail('請填新類別的名稱');$('#f-kn').focus();return}
+  if(Object.values(KDX()).some(v=>v[0]===kn)){fail(`已經有「${kn}」這個類別`);return}
+  if(kh!==null&&!(kh>=1&&kh<=20)){fail('類別的 U 數要在 1 到 20 之間，或留空當桌上型');return}
+  const nk={id:'c'+uid('k'),name:kn,color:val('f-kc')||'#4fb3a9',h:shelfId?null:kh};
+  const keep={};document.querySelectorAll('#fdev input[id],#fdev select[id]').forEach(el=>{if(!['f-kind','f-kn','f-kc','f-kh'].includes(el.id))keep[el.id]=el.value});
+  mut(()=>{S.kinds=S.kinds||[];S.kinds.push(nk);return `已新增類別「${kn}」`});
+  Object.entries(keep).forEach(([id,v])=>{const el=$('#'+id);if(el)el.value=v});
+  const k=$('#f-kind'),fit=k&&[...k.options].some(o=>o.value===nk.id);
+  if(fit){k.value=nk.id;k.dispatchEvent(new Event('change',{bubbles:true}))}
+  ['f-ports','f-h'].forEach(id=>{const el=$('#'+id);if(el)el.dispatchEvent(new Event('change',{bubbles:true}))});
+  if(!fit)fail(`「${kn}」是桌上型類別，要先在機櫃加「機櫃層板」，再到層板上按「＋ 放設備」選它`);
+}
+
 const fail=m=>{const el=$('#smsg');if(el)el.textContent=m};
 $('#side').addEventListener('change',e=>{
   const el=e.target;

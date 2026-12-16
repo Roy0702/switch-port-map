@@ -824,6 +824,14 @@ function addXC(d,p,pt){
   renderXC();paint();
 }
 function boxAt(xi,at){if(xi==null)ui.cmAt=at;else if(ui.xc&&ui.xc[xi])ui.xc[xi].at=at}
+/* a plain click on empty map: drop every focus (selected device / port / cable, extra cables, Trunk pick, pending link, unlocked device) */
+function clearFocus(){
+  const had=ui.sel||ui.unpin||ui.link||ui.multi||(ui.xc&&ui.xc.length);if(!had)return;
+  ui.sel=null;ui.del=null;ui.unpin=null;ui.xc=[];ui.cmEdit=false;ui.cmForm=null;ui.cmAt=null;ui.cmKey=null;ui.cmOff=null;
+  if(ui.link){ui.link=null;renderLink()}
+  if(ui.multi){ui.multi=null;ui.mname=null;renderMulti()}
+  tip(null);renderSide();paint();
+}
 function clearXC(){if(ui.xc&&ui.xc.length){ui.xc=[];renderXC();paint()}}
 function renderCM(){
   renderXC();
@@ -1125,7 +1133,7 @@ function endPtr(e){
     const still=e.type!=='pointercancel'&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<tol(e);
     if(g.cab&&still){if(g.lp)return;const [d,p]=g.cab.split(':');if(g.mod)addXC(d,+p,{x:e.clientX,y:e.clientY});else{ui.xc=[];selectCable(d,+p,{x:e.clientX,y:e.clientY})}}
     else if(g.dev&&still){if(ui.multi){ui.multi=null;renderMulti()}locateDev(g.dev)}
-    else if(still&&(ui.xc&&ui.xc.length||cabSel()&&$('#cm')&&!$('#cm').hidden)){clearXC();if(cabSel()&&$('#cm')&&!$('#cm').hidden)closeCM()}
+    else if(still)clearFocus()
     return}
   clearTimeout(lpT);if(!drag)return;const g=drag;drag=null;
   const tmp=$('#tmp');if(tmp)tmp.setAttribute('d','');

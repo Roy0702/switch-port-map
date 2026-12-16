@@ -303,6 +303,8 @@ body.dragr .gcell{display:block}body.dragr .racks>.gk{display:none}
 #dropbox2.off,#dropbox.off{opacity:.55;border-width:3px;background:transparent}
 #upk{position:fixed;inset:0;z-index:200;background:rgba(5,8,15,.6);display:grid;place-items:center;padding:16px}
 #upk[hidden]{display:none}
+#clrp{position:fixed;inset:0;z-index:200;background:rgba(5,8,15,.6);display:grid;place-items:center;padding:16px}#clrp[hidden]{display:none}
+.upkb .dngb{border-color:#ff6b62;color:#ff8a82}.upkb .dngb:hover,.upkb .dngb:focus-visible{border-color:#ff6b62;background:#5a1f1c;color:#fff}
 #vlsug{position:fixed;z-index:250;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55);max-height:280px;overflow:auto;padding:4px;min-width:200px}#vlsug[hidden]{display:none}
 #vlsug button{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;border:0;background:none;color:var(--ink);font:500 15px Inter,"Noto Sans TC",sans-serif;text-align:left;padding:0 10px;border-radius:7px;cursor:pointer}
 #vlsug button:hover,#vlsug button.on{background:var(--pale)}#vlsug .vlh{font:500 13px Inter,"Noto Sans TC",sans-serif;color:#aab4d4;padding:6px 10px 4px}#vlsug .ck{width:18px;height:18px;border:1.5px solid var(--line);border-radius:4px;flex:none;display:grid;place-items:center;font-size:13px;line-height:1}#vlsug button.on .ck{border-color:var(--ink)}#vlsug i{width:16px;height:4px;border-radius:2px;flex:none}
@@ -347,6 +349,7 @@ body.dragr .gcell{display:block}body.dragr .racks>.gk{display:none}
 </div>
 <div id="tip" hidden></div>
 <div id="toast" hidden></div>
+<div id="clrp" hidden><div class="upk" role="dialog" aria-modal="true" aria-labelledby="clrp-h"><h3 id="clrp-h">確定要清除這個孔位的設定？</h3><p id="clrp-s"></p><div class="upkb"><button type="button" class="dngb" data-clr="yes">清除</button></div><button type="button" class="upkx" data-clr="no">取消</button></div></div>
 <div id="upk" hidden><div class="upk" role="dialog" aria-modal="true" aria-labelledby="upk-h"><h3 id="upk-h"></h3><p id="upk-p"></p><div class="upkb" id="upk-b"></div><button type="button" class="upkx" data-upk="x">取消</button></div></div>
 <datalist id="brands"><option value="Aruba"><option value="Cisco"><option value="UniFi"><option value="HPE"><option value="Juniper"><option value="Fortinet"><option value="TP-Link"><option value="Zyxel"><option value="Panduit"></datalist>
 <datalist id="vlans"></datalist><div id="vlsug" role="listbox" aria-multiselectable="true" hidden></div>
@@ -430,6 +433,16 @@ function linkAsk(d,p,d2,p2){
   $('#cxp').querySelectorAll('.cxi').forEach(i=>i.style.setProperty('--cxc',i.dataset.m==='f'?VLS().cxf:VLS().cxr));
   $('#cxp').hidden=false;$('#cxp button[data-ct]').focus();
 }
+/* 清除設定: wipe one port (VLAN, location, note, status, type, connection) after a confirm dialog */
+let clrPend=null;
+function clrOpen(d,p,from){const dev=dv(d),r=rec(d,p);if(!dev||!r)return;clrPend={d,p,f:from};
+  $('#clrp-s').textContent=`${dev.label} ${pn(dev,p)} 的狀態、連接類型、位置、VLAN、備註都會清空${r.peer?'，接著的線也會拔掉':''}。清除後可以按「復原」救回。`;
+  $('#clrp').hidden=false;$('#clrp [data-clr=no]').focus()}
+function clrClose(){const f=clrPend&&clrPend.f;$('#clrp').hidden=true;clrPend=null;if(f&&f.isConnected)f.focus({preventScroll:true})}
+$('#clrp').addEventListener('click',e=>{if(e.target.id==='clrp'){clrClose();return}const b=e.target.closest('[data-clr]');if(!b)return;
+  if(b.dataset.clr!=='yes'){clrClose();return}const {d,p}=clrPend||{};clrClose();if(!d)return;
+  mut(()=>{const r=rec(d,p);if(!r)return false;unlink(d,p);Object.assign(r,blank());return `已清除 ${dv(d).label} ${pn(dv(d),p)} 的設定`})});
+$('#clrp').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();clrClose()}});
 function cxClose(){const f=cxPend&&cxPend.f;$('#cxp').hidden=true;cxPend=null;if(f&&f.isConnected)f.focus({preventScroll:true})}
 function mut(fn,fly){
   const before=JSON.stringify(S);
@@ -872,7 +885,7 @@ function sidePort(d,p){
     <label class="full">備註<input id="sp-note" data-f="note" value="${esc(r.note)}"></label>
     <span class="msg full" id="smsg" role="status"></span>
   </form>
-  <div class="acts"><button class="btn" type="button" data-dev="${d}">這台設備的設定</button><button class="btn" type="button" data-act="close">關閉</button></div>`;
+  <div class="acts"><button class="btn dng" type="button" data-act="clrport">清除設定</button><button class="btn" type="button" data-act="close">關閉</button></div>`;
 }
 function sideDev(){
   const s=ui.sel,d=s.k==='dev'?dv(s.id):null;
@@ -1197,6 +1210,7 @@ $('#side').addEventListener('click',e=>{
   const s=ui.sel;
   if(a==='close'){ui.sel=null;ui.del=null;renderSide();paint()}
   else if(a==='link'){ui.link={d:s.d,p:s.p};renderLink();toast('請點要接過去的 port',false)}
+  else if(a==='clrport'){clrOpen(s.d,s.p,b)}
   else if(a==='unplug'){mut(()=>{const r=rec(s.d,s.p);unlink(s.d,s.p);Object.assign(r,{t:'',peer:null,name:'',st:r.st==='bad'?'bad':'empty'});return `已拔掉 ${dv(s.d).label} ${pn(dv(s.d),s.p)} 的線`})}
   else if(a==='deldev'){
     if(kids(s.id).length){$('#smsg').textContent='層板上還有設備，請先刪除或移到別的層板';return}

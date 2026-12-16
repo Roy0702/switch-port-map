@@ -436,11 +436,17 @@ function linkAsk(d,p,d2,p2){
 /* 清除設定: wipe one port (VLAN, location, note, status, type, connection) after a confirm dialog */
 let clrPend=null;
 function clrOpen(d,p,from){const dev=dv(d),r=rec(d,p);if(!dev||!r)return;clrPend={d,p,f:from};
+  $('#clrp-h').textContent='確定要清除這個孔位的設定？';
   $('#clrp-s').textContent=`${dev.label} ${pn(dev,p)} 的狀態、連接類型、位置、VLAN、備註都會清空${r.peer?'，接著的線也會拔掉':''}。清除後可以按「復原」救回。`;
+  $('#clrp').hidden=false;$('#clrp [data-clr=no]').focus()}
+function clrDevOpen(d,from){const dev=dv(d);if(!dev)return;const a=S.P[d]||[],n=a.filter(r=>r.peer).length;clrPend={d,all:true,f:from};
+  $('#clrp-h').textContent='確定要清除這台設備所有 port 的設定？';
+  $('#clrp-s').textContent=`${dev.label} 的 ${a.length} 個 port 的狀態、連接類型、位置、VLAN、備註、Trunk 都會清空${n?`，接著的 ${n} 條線也會一起拔掉`:''}。設備本身會留著。清除後可以按「復原」救回。`;
   $('#clrp').hidden=false;$('#clrp [data-clr=no]').focus()}
 function clrClose(){const f=clrPend&&clrPend.f;$('#clrp').hidden=true;clrPend=null;if(f&&f.isConnected)f.focus({preventScroll:true})}
 $('#clrp').addEventListener('click',e=>{if(e.target.id==='clrp'){clrClose();return}const b=e.target.closest('[data-clr]');if(!b)return;
-  if(b.dataset.clr!=='yes'){clrClose();return}const {d,p}=clrPend||{};clrClose();if(!d)return;
+  if(b.dataset.clr!=='yes'){clrClose();return}const {d,p,all}=clrPend||{};clrClose();if(!d)return;
+  if(all){mut(()=>{const a=S.P[d];if(!a||!dv(d))return false;a.forEach((r,i)=>{unlink(d,i+1);Object.assign(r,blank())});ui.xc=[];return `已清除 ${dv(d).label} 所有 port 的設定`});return}
   mut(()=>{const r=rec(d,p);if(!r)return false;unlink(d,p);Object.assign(r,blank());return `已清除 ${dv(d).label} ${pn(dv(d),p)} 的設定`})});
 $('#clrp').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();clrClose()}});
 function cxClose(){const f=cxPend&&cxPend.f;$('#cxp').hidden=true;cxPend=null;if(f&&f.isConnected)f.focus({preventScroll:true})}
@@ -901,7 +907,7 @@ function sideDev(){
     <label>型號<input id="f-model" value="${esc(v.model)}" placeholder="例如 DS923+"></label>
     <label>Port 數<select id="f-ports">${std.map(n=>`<option value="${n}"${!cus&&v.ports===n?' selected':''}>${n} 埠</option>`).join('')}<option value="c"${cus?' selected':''}>自訂</option></select></label>
     <label id="l-pc"${cus?'':' hidden'}>自訂 Port 數<input id="f-pc" type="number" min="1" max="52" value="${v.ports}"></label>
-    <div class="acts full"><button class="btn pri" type="submit">${d?'儲存':'放到層板上'}</button><button class="btn" type="button" data-act="close">取消</button>${d?`<button class="btn dng" type="button" data-act="deldev">${ui.del==='dev:'+d.id?'再按一次確認刪除':'刪除設備'}</button>`:''}</div>
+    <div class="acts full"><button class="btn pri" type="submit">${d?'儲存':'放到層板上'}</button><button class="btn" type="button" data-act="close">取消</button>${d&&d.ports>0?'<button class="btn dng" type="button" data-act="clrdev">清除設定</button>':''}${d?`<button class="btn dng" type="button" data-act="deldev">${ui.del==='dev:'+d.id?'再按一次確認刪除':'刪除設備'}</button>`:''}</div>
     <span class="msg full" id="smsg" role="status"></span>
   </form>`;
   let other='';if(d){const of=FB(d)==='b'?'f':'b',ol=of==='b'?'背面':'正面',os=S.devs.filter(x=>x.rack===d.rack&&!x.shelf&&x.id!==d.id&&FB(x)===of&&x.u>=d.u-H(d)+1&&x.u-H(x)+1<=d.u);
@@ -919,7 +925,7 @@ function sideDev(){
     <label>機櫃<select id="f-rack">${S.areas.map(a=>`<optgroup label="${esc(a.name)}">${S.racks.filter(r=>r.area===a.id).map(r=>`<option value="${r.id}"${r.id===v.rack?' selected':''}>${esc(r.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
     <label>最上面的 U<input id="f-u" type="number" min="1" max="60" value="${v.u}"></label>
     <label>正面／背面<select id="f-face"><option value="f"${FB(v)==='f'?' selected':''}>正面</option><option value="b"${FB(v)==='b'?' selected':''}>背面</option></select></label>
-    <div class="acts full"><button class="btn pri" type="submit">${d?'儲存':'加進機櫃'}</button><button class="btn" type="button" data-act="close">取消</button>${d?`<button class="btn dng" type="button" data-act="deldev">${ui.del==='dev:'+d.id?'再按一次確認刪除':'刪除設備'}</button>`:''}</div>
+    <div class="acts full"><button class="btn pri" type="submit">${d?'儲存':'加進機櫃'}</button><button class="btn" type="button" data-act="close">取消</button>${d&&d.ports>0?'<button class="btn dng" type="button" data-act="clrdev">清除設定</button>':''}${d?`<button class="btn dng" type="button" data-act="deldev">${ui.del==='dev:'+d.id?'再按一次確認刪除':'刪除設備'}</button>`:''}</div>
     <span class="msg full" id="smsg" role="status"></span>
   </form>`;
 }
@@ -1211,6 +1217,7 @@ $('#side').addEventListener('click',e=>{
   if(a==='close'){ui.sel=null;ui.del=null;renderSide();paint()}
   else if(a==='link'){ui.link={d:s.d,p:s.p};renderLink();toast('請點要接過去的 port',false)}
   else if(a==='clrport'){clrOpen(s.d,s.p,b)}
+  else if(a==='clrdev'){clrDevOpen(s.id,b)}
   else if(a==='unplug'){mut(()=>{const r=rec(s.d,s.p);unlink(s.d,s.p);Object.assign(r,{t:'',peer:null,name:'',st:r.st==='bad'?'bad':'empty'});return `已拔掉 ${dv(s.d).label} ${pn(dv(s.d),s.p)} 的線`})}
   else if(a==='deldev'){
     if(kids(s.id).length){$('#smsg').textContent='層板上還有設備，請先刪除或移到別的層板';return}

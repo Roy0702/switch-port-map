@@ -209,6 +209,12 @@ body.dragr .gcell{display:block}body.dragr .racks>.gk{display:none}
 @media(min-width:981px){#mbar{max-width:calc(100% - 430px);left:calc(50% - 200px)}}
 .port.lg,.pp .port.lg{background:var(--lgb);color:#fff}
 .port.lagm{outline:3px dashed #ffd24a;outline-offset:2px;z-index:6}
+.port .xm,.vi .xm{width:14px;height:14px;border-radius:3px;display:inline-grid;place-items:center;color:#fff;pointer-events:none;flex:none}
+.port .xm{position:absolute;left:1px;top:1px;width:12px;height:12px;border-radius:2px}
+.port .xm svg{width:9px;height:9px}
+.xm svg{width:10px;height:10px;display:block}
+.vk .xm{margin-right:4px;vertical-align:middle}
+.xm-vpn{background:#9b6cff}.xm-inet{background:#1f9bd6}
 .slot,.gap{width:1720px;border:1px dashed #333d5a;background:transparent;color:#6d789b;border-radius:3px;font-size:28px}
 .ul.uloc{background:#2c375c;border:2px dashed #6a78a8;border-radius:10px;color:#e3e8f7;font:600 26px Inter,"Noto Sans TC",sans-serif;padding:6px 14px;cursor:pointer;top:50%;transform:translateY(-50%)}
 .ul.uloc:hover,.ul.uloc:focus-visible{border-style:solid;border-color:#8aa6ff;color:#fff;background:#3a4a7c}
@@ -411,8 +417,15 @@ const KDX=()=>Object.assign({},KD0,...((S&&S.kinds)||[]).map(k=>({[k.id]:[k.name
 const kdOf=k=>KDX()[k]||KD0.oth;
 const rackKinds=()=>Object.entries(KDX()).filter(([,v])=>v[2]!=null);
 const deskKinds=()=>Object.entries(KDX()).filter(([k])=>k!=='shelf'&&k!=='pp');
-const TY=()=>({'':'未接',...Object.fromEntries(Object.entries(KDX()).map(([k,v])=>[k,v[0]])),dev:'終端設備'});
-const isRT=t=>!!t&&t!=='dev';
+const TY=()=>({'':'未接',...Object.fromEntries(Object.entries(KDX()).map(([k,v])=>[k,v[0]])),dev:'終端設備',vpn:XT.vpn[0],inet:XT.inet[0]});
+/* 對外連線：[選單名稱, 簡稱, 欄位[key, 標籤, 提示]] */
+const XT={vpn:['Site-to-Site VPN','VPN',[['site','外點名稱','例如 台中外點'],['rip','對端 IP','例如 203.0.113.10'],['rnet','對端網段','例如 192.168.50.0/24']]],inet:['網際網路','網際網路',[['isp','ISP','例如 中華電信'],['cid','線路編號','例如 帳單上的線路編號'],['pip','公網 IP','例如 203.0.113.5'],['bw','頻寬','例如 500M/500M']]]};
+const XK=Object.values(XT).flatMap(v=>v[2].map(f=>f[0]));
+const clrX=r=>XK.forEach(k=>delete r[k]);
+const XICO={vpn:'<svg viewBox="0 0 16 16"><rect x="2.5" y="7" width="11" height="7.5" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',inet:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.8" ry="6.4"/><path d="M1.6 8h12.8M2.6 4.8h10.8M2.6 11.2h10.8"/></svg>'};
+const xMark=t=>XT[t]?`<b class="xm xm-${t}" aria-hidden="true">${XICO[t]}</b>`:'';
+const xInfo=r=>XT[r.t]?XT[r.t][2].slice(1).filter(([k])=>r[k]).map(([k,l])=>`${l}：${r[k]}`):[];
+const isRT=t=>!!t&&t!=='dev'&&!XT[t];
 const kids=id=>S.devs.filter(x=>x.shelf===id);
 const syncKids=d=>kids(d.id).forEach(x=>{x.rack=d.rack;x.u=d.u});
 const H=d=>Math.max(1,d.h||1);const FB=d=>d&&d.face==='b'?'b':'f';const BK=d=>FB(d)==='b'?'（背面）':'';const dL=d=>d.label+BK(d);const shN=d=>`${rk(d.rack)?rk(d.rack).name+' ':''}${uRange(d)} 的層板${BK(d)}`;const dN=d=>d.kind==='shelf'?shN(d):dL(d);
@@ -437,6 +450,8 @@ const pn=(d,p)=>`${d.kind==='pp'?'孔':'Port'} ${p}`;
 function desc(r){
   if(!r||!r.t)return '未接';
   if(r.t==='dev')return r.name||'終端設備（未命名）';
+  if(r.t==='vpn')return `VPN · ${r.site||'外點未命名'}`;
+  if(r.t==='inet')return `網際網路 · ${r.isp||'ISP 未填'}`;
   const o=r.peer&&dv(r.peer.d);
   return o?`${o.label} · ${pn(o,r.peer.p)}`:'（尚未指定對端）';
 }
@@ -455,7 +470,7 @@ function setPeer(d,p,d2,p2){
   const o=dv(d2),B=rec(d2,p2),A0=rec(d,p);
   const note=B.t&&!(B.peer&&B.peer.d===d&&B.peer.p===p)?'，對方原本的線已拔掉':'';
   unlink(d,p);unlink(d2,p2);
-  const A=rec(d,p);
+  const A=rec(d,p);clrX(A);clrX(B);
   Object.assign(A,{t:o.kind,peer:{d:d2,p:p2},name:'',st:'up',cn:'',ct:'',cl:''});
   Object.assign(B,{t:dv(d).kind,peer:{d,p},name:'',st:'up',loc:B.loc||A0.loc,vlan:B.vlan||A0.vlan,note:B.note,cn:'',ct:'',cl:''});
   return `已接好：${dv(d).label} ${pn(dv(d),p)} → ${o.label} ${pn(o,p2)}${note}`;
@@ -481,8 +496,8 @@ function clrDevOpen(d,from){const dev=dv(d);if(!dev)return;const a=S.P[d]||[],n=
 function clrClose(){const f=clrPend&&clrPend.f;$('#clrp').hidden=true;clrPend=null;if(f&&f.isConnected)f.focus({preventScroll:true})}
 $('#clrp').addEventListener('click',e=>{if(e.target.id==='clrp'){clrClose();return}const b=e.target.closest('[data-clr]');if(!b)return;
   if(b.dataset.clr!=='yes'){clrClose();return}const {d,p,all}=clrPend||{};clrClose();if(!d)return;
-  if(all){mut(()=>{const a=S.P[d];if(!a||!dv(d))return false;a.forEach((r,i)=>{unlink(d,i+1);Object.assign(r,blank())});ui.xc=[];return `已清除 ${dv(d).label} 所有 port 的設定`});return}
-  mut(()=>{const r=rec(d,p);if(!r)return false;unlink(d,p);Object.assign(r,blank());return `已清除 ${dv(d).label} ${pn(dv(d),p)} 的設定`})});
+  if(all){mut(()=>{const a=S.P[d];if(!a||!dv(d))return false;a.forEach((r,i)=>{unlink(d,i+1);Object.assign(r,blank());clrX(r)});ui.xc=[];return `已清除 ${dv(d).label} 所有 port 的設定`});return}
+  mut(()=>{const r=rec(d,p);if(!r)return false;unlink(d,p);Object.assign(r,blank());clrX(r);return `已清除 ${dv(d).label} ${pn(dv(d),p)} 的設定`})});
 $('#clrp').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();clrClose()}});
 function cxClose(){const f=cxPend&&cxPend.f;$('#cxp').hidden=true;cxPend=null;if(f&&f.isConnected)f.focus({preventScroll:true})}
 function mut(fn,fly){
@@ -547,7 +562,7 @@ function renderBar(){
   <button class="btn" type="button" data-act="arealay" aria-pressed="${S.areasV?'true':'false'}">${S.areasV?'區域：上下排':'區域：左右排'}</button>
   <div class="zm" role="group" aria-label="縮放"><button type="button" data-z="-1" aria-label="縮小">−</button><button type="button" data-z="0">符合畫面</button><button type="button" data-z="1" aria-label="放大">＋</button></div>
   <button class="btn" type="button" data-act="undo"${undo.length?'':' disabled'}>復原</button></div>
-  <div class="vk">VLAN：${VLS().list.slice().sort((a,b)=>a.id-b.id).map(e=>`<button type="button" class="vi" data-vl="${e.id}" title="點一下只看 VLAN ${e.id}，長按改名稱或顏色"><i style="background:${e.c}"></i>${e.id} ${esc(e.n)}</button>`).join('')}<button type="button" class="vi" data-vl="trunk" title="點一下只看 Trunk，長按改顏色"><i style="background:${VLS().trunk}"></i>Trunk</button><button type="button" class="vi" data-vl="other" title="點一下只看其他，長按改顏色"><i style="background:${VLS().other}"></i>其他</button><button type="button" class="vadd" data-vl="new">＋ VLAN</button></div><div class="vk">跨區域連線：<button type="button" class="vi" data-vl="cxr" data-flt="cxr" title="點一下只看跨區域 RJ45，長按改顏色"><i class="vx" style="border-top-color:${VLS().cxr}" aria-hidden="true"></i>RJ45</button><button type="button" class="vi" data-vl="cxf" data-flt="cxf" title="點一下只看跨區域光纖，長按改顏色"><i class="vx" style="border-top-color:${VLS().cxf}" aria-hidden="true"></i>光纖</button></div><div class="vk lgrow">Port Trunk：${lagLegend()}</div></div>`;
+  <div class="vk">VLAN：${VLS().list.slice().sort((a,b)=>a.id-b.id).map(e=>`<button type="button" class="vi" data-vl="${e.id}" title="點一下只看 VLAN ${e.id}，長按改名稱或顏色"><i style="background:${e.c}"></i>${e.id} ${esc(e.n)}</button>`).join('')}<button type="button" class="vi" data-vl="trunk" title="點一下只看 Trunk，長按改顏色"><i style="background:${VLS().trunk}"></i>Trunk</button><button type="button" class="vi" data-vl="other" title="點一下只看其他，長按改顏色"><i style="background:${VLS().other}"></i>其他</button><button type="button" class="vadd" data-vl="new">＋ VLAN</button></div><div class="vk">跨區域連線：<button type="button" class="vi" data-vl="cxr" data-flt="cxr" title="點一下只看跨區域 RJ45，長按改顏色"><i class="vx" style="border-top-color:${VLS().cxr}" aria-hidden="true"></i>RJ45</button><button type="button" class="vi" data-vl="cxf" data-flt="cxf" title="點一下只看跨區域光纖，長按改顏色"><i class="vx" style="border-top-color:${VLS().cxf}" aria-hidden="true"></i>光纖</button></div><div class="vk">對外連線：<button type="button" class="vi" data-flt="xvpn" title="點一下只看接 Site-to-Site VPN 的 port">${xMark('vpn')}VPN</button><button type="button" class="vi" data-flt="xinet" title="點一下只看接網際網路的 port">${xMark('inet')}網際網路</button></div><div class="vk lgrow">Port Trunk：${lagLegend()}</div></div>`;
   {const t=$('#srslot'),k=$('#keep');t.replaceWith(k.querySelector('.sr'),k.querySelector('#savest'))}
   fltMark();
   $('#vlans').innerHTML=VLS().list.slice().sort((a,b)=>a.id-b.id).map(e=>`<option value="${e.id} ${esc(e.n)}">`).join('')+'<option value="Trunk 全部">';
@@ -653,7 +668,7 @@ function rackHTML(r){
   const hu=!ui.showU[r.id],emp=devs.length?'':'<div class="emp">這座機櫃還沒放設備</div>';
   return `<div class="rk${hu?' hu':''}" data-r="${r.id}" style="grid-column:${r.gc+1};grid-row:${r.gr+1}"><div class="rh"><button type="button" class="rkg" data-rkg="${r.id}" aria-label="拖動機櫃 ${esc(r.name)}" title="按住拖動整座機櫃"><i aria-hidden="true">✥</i>拖曳</button><b>${esc(r.name)}</b><small>共 ${r.u}U · 已用 ${devs.filter(d=>FB(d)==='f').reduce((a,d)=>a+H(d),0)}U · 剩 ${r.u-devs.filter(d=>FB(d)==='f').reduce((a,d)=>a+H(d),0)}U · ${all.filter(d=>d.kind!=='shelf').length} 台</small><button type="button" class="su" data-showu="${r.id}" aria-pressed="${!hu}" aria-label="${hu?'顯示':'隱藏'} ${esc(r.name)} 未使用的 U">${hu?'顯示未使用 U':'隱藏未使用 U'}</button><button type="button" data-rack="${r.id}">編輯機櫃</button></div><div class="rf">${rows}${emp}</div></div>`;
 }
-function portsHTML(d,rows){return `<div class="ports${rows===1?' r1':''}">${S.P[d.id].map((r,i)=>{const p=i+1;return `<button type="button" class="port s-${r.st}${r.lag?' lg':''}"${r.lag?` style="${lagSty(d.id,r.lag)}" title="Trunk ${esc(r.lag)}"`:''} data-d="${d.id}" data-p="${p}" aria-label="${esc(d.label)} ${pn(d,p)}，${esc(desc(r))}"><i></i>${p}</button>`}).join('')}</div>`}
+function portsHTML(d,rows){return `<div class="ports${rows===1?' r1':''}">${S.P[d.id].map((r,i)=>{const p=i+1;return `<button type="button" class="port s-${r.st}${r.lag?' lg':''}"${r.lag?` style="${lagSty(d.id,r.lag)}" title="Trunk ${esc(r.lag)}"`:''} data-d="${d.id}" data-p="${p}" aria-label="${esc(d.label)} ${pn(d,p)}，${esc(desc(r))}"><i></i>${xMark(r.t)}${p}</button>`}).join('')}</div>`}
 function deskHTML(d){
   const [bg,fg]=look(d),kd=kdOf(d.kind),sel=ui.sel&&ui.sel.k==='dev'&&ui.sel.id===d.id;
   return `<div data-dv="${d.id}" class="dv dt k-${d.kind}${sel?' sel':''}" style="background:${bg};color:${fg};--kc:${kd[1]}"><button type="button" class="dl" data-dev="${d.id}"><b>${esc(d.label)}</b><small><span class="kb">${kd[0]}</span>${esc(d.brand)} ${esc(d.model)}</small></button>${portsHTML(d,d.ports>6?2:1)}</div>`;
@@ -665,7 +680,7 @@ function shelfHTML(d,lay,rg){
 function devHTML(d,lay,rg){
   if(d.kind==='shelf')return shelfHTML(d,lay,rg);
   const [bg,fg]=look(d),rows=d.kind==='pp'||d.ports<=8?1:2;
-  const ports=S.P[d.id].map((r,i)=>{const p=i+1;return `<button type="button" class="port s-${r.st}${r.lag?' lg':''}"${r.lag?` style="${lagSty(d.id,r.lag)}" title="Trunk ${esc(r.lag)}"`:''} data-d="${d.id}" data-p="${p}" aria-label="${esc(d.label)} ${pn(d,p)}，${esc(desc(r))}"><i></i>${p}</button>`}).join('');
+  const ports=S.P[d.id].map((r,i)=>{const p=i+1;return `<button type="button" class="port s-${r.st}${r.lag?' lg':''}"${r.lag?` style="${lagSty(d.id,r.lag)}" title="Trunk ${esc(r.lag)}"`:''} data-d="${d.id}" data-p="${p}" aria-label="${esc(d.label)} ${pn(d,p)}，${esc(desc(r))}"><i></i>${xMark(r.t)}${p}</button>`}).join('');
   const sel=ui.sel&&ui.sel.k==='dev'&&ui.sel.id===d.id;
   const kd=kdOf(d.kind);
   return `<div class="row" data-rw="${d.rack}:${d.u}:${d.u-H(d)+1}:${lay||'s'}"><button type="button" class="ul uloc" data-loc="${d.id}" title="定位到 ${esc(dL(d))}">${rg||uRange(d)}</button><div data-dv="${d.id}" class="dv k-${d.kind}${d.kind==='pp'?' pp':''}${FB(d)==='b'?' back':''}${sel?' sel':''}" style="background:${bg};color:${fg};--h:${H(d)};--kc:${kd[1]}"><button type="button" class="dl" data-dev="${d.id}"><b>${esc(dL(d))}</b><small><span class="kb">${kd[0]}${H(d)>1?' · '+H(d)+'U':''}</span>${esc(d.brand)} ${esc(d.model)}</small></button><div class="ports${rows===1?' r1':''}">${ports}</div></div></div>`;
@@ -683,7 +698,7 @@ function curve(a,b,cross){
 let vlLpDone=false,vlLpT=0;
 function fltKeys(){if(!Array.isArray(ui.flt))ui.flt=ui.flt?[ui.flt]:[];return ui.flt}
 function setFlt(k){const f=fltKeys(),on=!f.includes(k);ui.flt=on?[...f,k]:f.filter(x=>x!==k);fltMark();applyFlt();const n=ui.flt.length;toast(!n?'已取消過濾':on?`加上${fltName(k)}，目前看 ${n} 個圖例，再點一下取消`:`拿掉${fltName(k)}，目前看 ${n} 個圖例`,false)}
-function fltName(k){if(k==='trunk')return' Trunk';if(k==='other')return'其他 VLAN';if(k==='cxr')return'跨區域 RJ45 連線';if(k==='cxf')return'跨區域光纖連線';if(k==='lag')return'綁成 Trunk 的孔';if(k.startsWith('lg:')){const b=lagBundles().find(x=>'lg:'+x.i===k);return ' Trunk '+(b?[...new Set(b.ks.map(x=>x[1]))].join(' ↔ '):'')}const e=VLS().list.find(x=>String(x.id)===k);return ` VLAN ${k}${e?' '+e.n:''}`}
+function fltName(k){if(k==='trunk')return' Trunk';if(k==='xvpn')return' Site-to-Site VPN';if(k==='xinet')return'網際網路';if(k==='other')return'其他 VLAN';if(k==='cxr')return'跨區域 RJ45 連線';if(k==='cxf')return'跨區域光纖連線';if(k==='lag')return'綁成 Trunk 的孔';if(k.startsWith('lg:')){const b=lagBundles().find(x=>'lg:'+x.i===k);return ' Trunk '+(b?[...new Set(b.ks.map(x=>x[1]))].join(' ↔ '):'')}const e=VLS().list.find(x=>String(x.id)===k);return ` VLAN ${k}${e?' '+e.n:''}`}
 function fltMark(){document.querySelectorAll('.vk .vi').forEach(b=>{const k=b.dataset.flt||b.dataset.vl,on=fltKeys().includes(k);b.classList.toggle('act',on);b.setAttribute('aria-pressed',on)})}
 function vlHas(v,k){v=String(v||'');const V=VLS(),tr=/trunk/i.test(v);
   if(k==='trunk')return tr;
@@ -691,6 +706,8 @@ function vlHas(v,k){v=String(v||'');const V=VLS(),tr=/trunk/i.test(v);
   const id=+k;if(/全部/.test(v))return true;const ids=(v.match(/\d+/g)||[]).map(Number);return tr?ids.includes(id):ids[0]===id}
 function portHit(d,p,k){const r=rec(d,p);if(!r)return false;
   if(k==='lag')return !!r.lag;
+  if(k==='xvpn')return r.t==='vpn';
+  if(k==='xinet')return r.t==='inet';
   if(k.startsWith('lg:')){if(!r.lag)return false;if(!lagCache)lagCache=lagGroups();return 'lg:'+lagCache[d+'\u0001'+r.lag]===k}
   if(k==='cxr'||k==='cxf')return !!(r.peer&&areaOf(dv(d))!==areaOf(dv(r.peer.d)))&&isFib(r.ct)===(k==='cxf');
   if(!r.vlan&&k==='other')return r.st!=='empty'||!!r.peer;
@@ -916,9 +933,10 @@ function focusCM(sel){const b=$('#cm')&&$('#cm').querySelector(sel);if(b)b.focus
 function sidePort(d,p){
   const dev=dv(d),r=rec(d,p),o=r.peer&&dv(r.peer.d),off=o&&areaOf(o)!==areaOf(dev);
   const peerF=isRT(r.t)?`<label>對端設備<select id="sp-pd" data-f="pd"><option value="">選擇設備</option>${S.areas.map(a=>`<optgroup label="${esc(a.name)}">${S.devs.filter(x=>areaOf(x)===a.id&&x.id!==d).map(x=>`<option value="${x.id}"${r.peer&&r.peer.d===x.id?' selected':''}>${esc(x.label)}</option>`).join('')}</optgroup>`).join('')}</select></label><label>對端 port<input id="sp-pp" data-f="pp" type="number" min="1" value="${r.peer?r.peer.p:''}"></label>`
-    :r.t==='dev'?`<label class="full">終端設備名稱<input id="sp-name" data-f="name" value="${esc(r.name)}" placeholder="例如 印表機"></label>`:'';
+    :r.t==='dev'?`<label class="full">終端設備名稱<input id="sp-name" data-f="name" value="${esc(r.name)}" placeholder="例如 印表機"></label>`
+    :XT[r.t]?XT[r.t][2].map(([k,l,ph])=>`<label>${l}<input id="sp-${k}" data-f="${k}" value="${esc(r[k])}" placeholder="${esc(ph)}" autocomplete="off"></label>`).join(''):'';
   return `<div class="ph"><small>${esc(ar(areaOf(dev)).name)} · ${esc(dev.label)} · ${esc(dev.brand)} ${esc(dev.model)}</small><h2>${pn(dev,p)}</h2><span class="badge s-${r.st}">${ST[r.st]}</span></div>
-  <p class="to">→ <b>${esc(desc(r))}</b>${r.peer&&r.cn?`<small>用途：${esc(r.cn)}</small>`:''}${off?`<small>在「${esc(ar(areaOf(o)).name)}」</small>`:''}${r.loc?`<small>${esc(r.loc)}</small>`:''}</p>
+  <p class="to">→ <b>${esc(desc(r))}</b>${r.peer&&r.cn?`<small>用途：${esc(r.cn)}</small>`:''}${xInfo(r).map(x=>`<small>${esc(x)}</small>`).join('')}${off?`<small>在「${esc(ar(areaOf(o)).name)}」</small>`:''}${r.loc?`<small>${esc(r.loc)}</small>`:''}</p>
   <div class="acts"><button class="btn pri" type="button" data-act="link">接到另一個 port</button>${r.t?'<button class="btn" type="button" data-act="unplug">拔掉這條線</button>':''}${o?`<button class="btn" type="button" data-cab="${d}:${p}">看這條線</button><button class="btn" type="button" data-go="${o.id}:${r.peer.p}">${off?'移到對端的區域':'看對端'}</button>`:''}</div>
   <form class="fg" id="fport">
     <label>狀態<select id="sp-st" data-f="st">${Object.entries(ST).map(([k,l])=>`<option value="${k}"${r.st===k?' selected':''}>${l}</option>`).join('')}</select></label>
@@ -1008,7 +1026,7 @@ function portClick(d,p){
 function tip(el,e){
   const t=$('#tip');if(!el){t.hidden=true;return}
   const d=dv(el.dataset.d),p=+el.dataset.p,r=rec(d.id,p),o=r.peer&&dv(r.peer.d),off=o&&areaOf(o)!==areaOf(d);
-  t.innerHTML=`<b>${esc(dL(d))} · ${pn(d,p)}</b><span>→ ${esc(desc(r))}${off?`（${esc(ar(areaOf(o)).name)}）`:''}</span><span>${ST[r.st]}${r.vlan?' · VLAN '+esc(r.vlan):''}</span>${r.loc?`<span>${esc(r.loc)}</span>`:''}${r.peer&&r.cn?`<span>用途：${esc(r.cn)}</span>`:''}${r.note?`<span style="color:#aab4d4">${esc(r.note)}</span>`:''}`;
+  t.innerHTML=`<b>${esc(dL(d))} · ${pn(d,p)}</b><span>→ ${esc(desc(r))}${off?`（${esc(ar(areaOf(o)).name)}）`:''}</span><span>${ST[r.st]}${r.vlan?' · VLAN '+esc(r.vlan):''}</span>${r.loc?`<span>${esc(r.loc)}</span>`:''}${r.peer&&r.cn?`<span>用途：${esc(r.cn)}</span>`:''}${xInfo(r).map(x=>`<span>${esc(x)}</span>`).join('')}${r.note?`<span style="color:#aab4d4">${esc(r.note)}</span>`:''}`;
   place(t,e);
 }
 function tipCable(d,p,e){
@@ -1273,7 +1291,7 @@ $('#side').addEventListener('click',e=>{
   else if(a==='link'){ui.link={d:s.d,p:s.p};renderLink();if(innerWidth<981){ui.sheetKey=null;$('#side').classList.remove('open')}toast('請點要接過去的 port',false)}
   else if(a==='clrport'){clrOpen(s.d,s.p,b)}
   else if(a==='clrdev'){clrDevOpen(s.id,b)}
-  else if(a==='unplug'){mut(()=>{const r=rec(s.d,s.p);unlink(s.d,s.p);Object.assign(r,{t:'',peer:null,name:'',st:r.st==='bad'?'bad':'empty'});return `已拔掉 ${dv(s.d).label} ${pn(dv(s.d),s.p)} 的線`})}
+  else if(a==='unplug'){mut(()=>{const r=rec(s.d,s.p);unlink(s.d,s.p);clrX(r);Object.assign(r,{t:'',peer:null,name:'',st:r.st==='bad'?'bad':'empty'});return `已拔掉 ${dv(s.d).label} ${pn(dv(s.d),s.p)} 的線`})}
   else if(a==='deldev'){
     if(kids(s.id).length){$('#smsg').textContent='層板上還有設備，請先刪除或移到別的層板';return}
     if(ui.del!=='dev:'+s.id){ui.del='dev:'+s.id;renderSide();return}
@@ -1327,7 +1345,7 @@ $('#side').addEventListener('change',e=>{
     linkAsk(d,p,d2,p2);return;
   }
   mut(()=>{
-    if(f==='t'){unlink(d,p);Object.assign(r,{t:v,peer:null,name:'',st:v?'up':r.st==='bad'?'bad':'empty'});return isRT(v)?'請選對端設備和 port，或直接在畫面上拖線':''}
+    if(f==='t'){unlink(d,p);clrX(r);Object.assign(r,{t:v,peer:null,name:'',st:v?'up':r.st==='bad'?'bad':'empty'});return isRT(v)?'請選對端設備和 port，或直接在畫面上拖線':''}
     r[f]=v;return '';
   });
 });
@@ -1415,7 +1433,7 @@ function cabClick(e){
   else if(a==='unplugc'){
     if(ui.del!=='cab'){ui.del='cab';renderSide();return}
     const A=dv(s.d),r=rec(s.d,s.p),B=dv(r.peer.d),pb=r.peer.p;ui.sel=null;ui.del=null;
-    mut(()=>{unlink(s.d,s.p);Object.assign(r,{t:'',peer:null,name:'',st:'empty',cn:'',ct:'',cl:''});return `已拔掉 ${A.label} ${pn(A,s.p)} ↔ ${B.label} ${pn(B,pb)} 這條線`});
+    mut(()=>{unlink(s.d,s.p);clrX(r);Object.assign(r,{t:'',peer:null,name:'',st:'empty',cn:'',ct:'',cl:''});return `已拔掉 ${A.label} ${pn(A,s.p)} ↔ ${B.label} ${pn(B,pb)} 這條線`});
   }
 }
 cv.addEventListener('click',cabClick);$('#side').addEventListener('click',cabClick);
@@ -1436,7 +1454,7 @@ function find(q){
   const out=[];
   for(const d of S.devs){
     if([d.label,d.brand,d.model].join(' ').toLowerCase().includes(q))out.push({d:d.id,p:null,t:d.label,s:`${d.brand} ${d.model}`});
-    S.P[d.id].forEach((r,i)=>{if(!r.t&&r.st!=='bad'&&!r.note)return;if([desc(r),r.loc,r.vlan,r.note,r.cn,r.cl,r.lag].join(' ').toLowerCase().includes(q))out.push({d:d.id,p:i+1,t:`${d.label} · ${pn(d,i+1)}`,s:`→ ${desc(r)}${r.loc?' · '+r.loc:''}`})});
+    S.P[d.id].forEach((r,i)=>{if(!r.t&&r.st!=='bad'&&!r.note)return;if([desc(r),r.loc,r.vlan,r.note,r.cn,r.cl,r.lag,...XK.map(k=>r[k])].join(' ').toLowerCase().includes(q))out.push({d:d.id,p:i+1,t:`${d.label} · ${pn(d,i+1)}`,s:`→ ${desc(r)}${r.loc?' · '+r.loc:''}`})});
   }
   return out.slice(0,12);
 }

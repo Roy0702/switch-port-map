@@ -1136,9 +1136,11 @@ cv.addEventListener('pointerdown',e=>{
   const hit=hitOf(e.target);
   const port=e.target.closest('.port')||(hit&&portUnder(e.clientX,e.clientY));
   if(port&&e.button===0){e.preventDefault();drag={d:port.dataset.d,p:+port.dataset.p,x:e.clientX,y:e.clientY,moved:false,el:port,over:null,mod:e.ctrlKey||e.metaKey};const g0=drag;clearTimeout(lpT);if(e.pointerType!=='mouse')lpT=setTimeout(()=>{if(drag!==g0||g0.moved)return;drag=null;port.classList.add('lp');setTimeout(()=>port.classList.remove('lp'),250);if(navigator.vibrate)navigator.vibrate(30);ui.mTouch=true;multiToggle(g0.d,g0.p)},LP);return}
-  if(e.target.closest('button,input,select,label,a'))return;
+  /* buttons on the map (device name, U number, ＋, lock…) still pan when dragged; a press that does not move stays a click */
+  if(e.target.closest('input,select,textarea,label,a'))return;
   if(e.button!==0&&e.pointerType==='mouse')return;
-  pan={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,mod:e.ctrlKey||e.metaKey,cab:hit?hit.dataset.h:null,dev:!hit&&e.target.closest('.dv[data-dv]')?e.target.closest('.dv[data-dv]').dataset.dv:null};cancelAnimationFrame(anim);cv.classList.add('grabbing');
+  const btn=!!e.target.closest('button');
+  pan={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,mod:e.ctrlKey||e.metaKey,btn,cab:hit?hit.dataset.h:null,dev:!hit&&!btn&&e.target.closest('.dv[data-dv]')?e.target.closest('.dv[data-dv]').dataset.dv:null};cancelAnimationFrame(anim);cv.classList.add('grabbing');
   clearTimeout(lpC);if(pan.cab&&e.pointerType!=='mouse'){const p0=pan;lpC=setTimeout(()=>{if(pan!==p0)return;p0.lp=true;if(navigator.vibrate)navigator.vibrate(30);const [d,p]=p0.cab.split(':');addXC(d,+p,{x:p0.x,y:p0.y})},LP)}
 });
 document.addEventListener('pointermove',e=>{
@@ -1148,7 +1150,7 @@ document.addEventListener('pointermove',e=>{
     const [a,b]=[...pts.values()],r=cv.getBoundingClientRect(),d=Math.hypot(a.x-b.x,a.y-b.y);
     zoomAt(pinch.z*d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);return;
   }
-  if(pan){if(pan.cab&&Math.hypot(e.clientX-pan.x,e.clientY-pan.y)>=tol(e))clearTimeout(lpC);cam.x=pan.cx+e.clientX-pan.x;cam.y=pan.cy+e.clientY-pan.y;applyCam();return}
+  if(pan){if(!pan.moved&&Math.hypot(e.clientX-pan.x,e.clientY-pan.y)>=tol(e)){pan.moved=true;clearTimeout(lpC)}if(!pan.moved&&pan.btn)return;cam.x=pan.cx+e.clientX-pan.x;cam.y=pan.cy+e.clientY-pan.y;applyCam();return}
   if(devDrag){
     const g=devDrag;if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<tol(e))return;
     if(!g.moved&&!dv(g.id).shelf){const a=g.el.getBoundingClientRect();document.body.classList.add('dragu');layoutRacks();const b=g.el.getBoundingClientRect();g.dx=b.left-a.left;g.dy=b.top-a.top;cam.x-=g.dx;cam.y-=g.dy;applyCam();sizeSvg();drawCables();paint()}
@@ -1210,7 +1212,9 @@ function endPtr(e){
   }
   if(pinch){if(pts.size<2)pinch=null;return}
   if(pan){clearTimeout(lpC);const g=pan;pan=null;cv.classList.remove('grabbing');
-    const still=e.type!=='pointercancel'&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<tol(e);
+    const still=e.type!=='pointercancel'&&!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<tol(e);
+    if(g.moved)panEnd=performance.now();
+    if(g.btn)return;
     if(g.cab&&still){if(g.lp)return;const [d,p]=g.cab.split(':');if(g.mod)addXC(d,+p,{x:e.clientX,y:e.clientY});else{ui.xc=[];selectCable(d,+p,{x:e.clientX,y:e.clientY})}}
     else if(g.dev&&still){if(ui.multi){ui.multi=null;renderMulti()}locateDev(g.dev)}
     else if(still)(innerWidth<981?sheetClose:clearFocus)()
@@ -1230,6 +1234,8 @@ function endPtr(e){
 document.addEventListener('pointerup',endPtr);
 document.addEventListener('pointercancel',endPtr);
 cv.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);const r=cv.getBoundingClientRect();zoomAt(cam.z*Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+/* a drag that panned the map must not also click the button it started on */
+let panEnd=-1e9;cv.addEventListener('click',e=>{if(performance.now()-panEnd<400&&e.detail!==0){e.stopPropagation();e.preventDefault()}},true);
 cv.addEventListener('click',e=>{
   const port=e.target.closest('.port');
   if(port){if(e.detail===0){if(e.ctrlKey||e.metaKey){ui.mTouch=false;multiToggle(port.dataset.d,+port.dataset.p)}else portClick(port.dataset.d,+port.dataset.p)}return}

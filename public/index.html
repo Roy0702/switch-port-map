@@ -881,12 +881,13 @@ function addXC(d,p,pt){
   renderXC();paint();
 }
 function boxAt(xi,at){if(xi==null)ui.cmAt=at;else if(ui.xc&&ui.xc[xi])ui.xc[xi].at=at}
-/* a plain click on empty map: drop every focus (selected device / port / cable, extra cables, Trunk pick, pending link, unlocked device) */
+/* a plain click on empty map: drop every focus (selected device / port / cable, extra cables, Trunk pick, pending link, unlocked device) and fold the panel away */
 function clearFocus(){
   const had=ui.sel||ui.unpin||ui.link||ui.multi||(ui.xc&&ui.xc.length);if(!had)return;
   ui.sel=null;ui.del=null;ui.unpin=null;ui.xc=[];ui.cmEdit=false;ui.cmForm=null;ui.cmAt=null;ui.cmKey=null;ui.cmOff=null;
   if(ui.link){ui.link=null;renderLink()}
   if(ui.multi){ui.multi=null;ui.mname=null;renderMulti()}
+  if(innerWidth>=981)ui.sideHide=true; /* desktop: fold the side panel away too (phone sheet is closed by sheetClose) */
   tip(null);renderSide();paint();
 }
 function clearXC(){if(ui.xc&&ui.xc.length){ui.xc=[];renderXC();paint()}}
